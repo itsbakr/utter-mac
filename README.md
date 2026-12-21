@@ -11,6 +11,7 @@
   <a href="#install-the-preview">Install</a> ·
   <a href="#take-meeting-notes">Meeting notes</a> ·
   <a href="#what-leaves-your-mac">Privacy</a> ·
+  <a href="https://github.com/itsbakr/utter-mac/issues/new?template=sentence.yml">Suggest a sentence</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="LICENSE">MIT license</a>
 </p>
@@ -20,6 +21,9 @@ Utter lives in the macOS menu bar. Hold **Right Option** and say “Let’s meet
 **0.2.0 preview** · Apple silicon · macOS 26 or later · English · Bring your own [Groq API key](https://console.groq.com/keys)
 
 ## Install the preview
+
+> [!IMPORTANT]
+> **Already using another app named Utter?** This preview uses `~/Library/Application Support/Utter`. [Another Mac app](https://github.com/h3x-levi/Utter/blob/6d752fee439166b1b71f3a200726e159d77228b1/PRIVACY.md#deleting-everything) uses the same folder and can delete it during a reset. If you use that app, skip this preview. If you've used both, back up the folder before resetting or removing either app.
 
 1. [Download Utter.dmg](https://github.com/itsbakr/utter-mac/releases/download/v0.2.0-preview.1/Utter.dmg) and open the disk image. The [release page](https://github.com/itsbakr/utter-mac/releases/tag/v0.2.0-preview.1) includes the checksum.
 2. Quit any running copy of Utter. Drag **Utter** to **Applications**, eject the disk image and open **Utter** from Applications.
@@ -117,6 +121,8 @@ Utter keeps its library in `~/Library/Application Support/Utter`. By default, au
 Long recordings can use several requests. The Hub estimates what remains for each model. When cleanup runs low, Utter uses local rules more often. When transcription is rate-limited, it can try the other Whisper model or save audio for retry. Compare **Settings → Models** with [your account limits](https://console.groq.com/settings/limits). See [how the budget works](docs/FEATURES.md#4-free-plan-budget) for examples.
 
 ## Give feedback
+
+**What should a dictation app leave alone?** In “I said that that was fine,” both instances of “that” make sense. In “Send the the deck,” one “the” can go. [Give Utter a tricky sentence](https://github.com/itsbakr/utter-mac/issues/new?template=sentence.yml) that could become an [offline test](Tests/UtterCoreTests/Fixtures/cleanup_fixtures.json). Use a made-up example. You can contribute from any browser.
 
 [Open an issue](https://github.com/itsbakr/utter-mac/issues/new/choose) with the app version, macOS version, steps to reproduce and what you expected. A made-up sentence that triggers the same problem is especially helpful. Leave out API keys, real dictation, meeting details, audio and unredacted screenshots.
 
