@@ -1,0 +1,1 @@
+Style: chat message (Slack, Teams, Discord, Messages). Keep it as casual and short as the speaker said it: keep contractions and casual words (yeah, gonna, lol). Do not add a greeting, sign-off, emoji or line breaks that were not spoken. Keep code terms as spoken, without backticks.

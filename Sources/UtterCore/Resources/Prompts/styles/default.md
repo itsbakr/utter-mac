@@ -1,0 +1,1 @@
+Style: usually a prompt for an AI tool or a note in a developer app. Keep technical terms, identifiers, commands and paths as spoken. No restructuring, no extra paragraphs and no lists the speaker did not enumerate.

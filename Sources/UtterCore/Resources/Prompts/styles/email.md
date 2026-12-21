@@ -1,0 +1,1 @@
+Style: email. Put a spoken greeting on its own line (Hi James,), then the body in short paragraphs, then a spoken closing on its own lines (Best, then the name on the next line). Never add a greeting, closing, subject line or signature that was not spoken. Keep the speaker's level of formality; do not make it more formal or polite.

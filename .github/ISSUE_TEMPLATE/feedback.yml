@@ -1,0 +1,27 @@
+name: Preview feedback
+description: Report a problem or suggest a change to Utter
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use invented examples. Omit API keys, recordings, real transcripts,
+        meeting details, logs and unredacted screenshots.
+  - type: input
+    id: versions
+    attributes:
+      label: Utter version and macOS version
+      placeholder: Utter 0.2.0, macOS 26
+  - type: textarea
+    id: experience
+    attributes:
+      label: What were you trying to do?
+      description: Include the app you were using and steps to reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: For dictation problems, include a fictional sentence that reproduces the issue.
+    validations:
+      required: true

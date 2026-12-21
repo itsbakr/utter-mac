@@ -1,0 +1,1 @@
+The user message also has <previous>: the end of the already cleaned text that comes just before this transcript in the same dictation. It is read-only context. Clean only the <transcript>, as its continuation (for example, keep numbering an ongoing list, and keep a leading but or because that links it to <previous>), and never repeat or output <previous>.

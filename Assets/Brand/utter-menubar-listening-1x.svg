@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges">
+  <title>Utter, listening</title>
+  <!-- Listening state, pixel-fitted for 18 px (@1x): flat tops and a per-column bowl, as in utter-menubar-1x.svg. -->
+  <g fill="#000000">
+    <path d="M2 2H4V13H3V12H2Z"/>
+    <path d="M5 5H7V16H6V15H5Z"/>
+    <path d="M8 4H10V16H8Z"/>
+    <path d="M11 6H13V15H12V16H11Z"/>
+    <path d="M14 2H16V12H15V13H14Z"/>
+  </g>
+</svg>

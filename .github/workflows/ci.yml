@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    # The package builds with Xcode 27 (Swift 6.4). GitHub's macos-26 image stops at Xcode 26,
+    # so this uses the xcode-27 image (macOS 27 with Xcode 27.x).
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          version="$(ls -d /Applications/Xcode_*.app \
+            | sed -nE 's#^/Applications/Xcode_([0-9]+(\.[0-9]+)*)\.app$#\1#p' \
+            | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)"
+          xcode="/Applications/Xcode_${version}.app"
+          sudo xcode-select -s "$xcode"
+          # The scripts read DEVELOPER_DIR, so later steps use the same Xcode.
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+          swift --version
+
+      - name: Build
+        run: swift build --build-tests
+
+      - name: Test
+        timeout-minutes: 15
+        env:
+          UTTER_TEST_TIMEOUT: "600"
+        # Serial, so the latency assertions in the suite are not skewed by a busy shared runner.
+        run: scripts/run-tests.sh --no-parallel

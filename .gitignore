@@ -1,0 +1,28 @@
+# local secrets
+.env*
+!.env.example
+
+# local developer data (never committed)
+.context/
+*.wav
+*.flac
+*.m4a
+*.sqlite*
+*.p12
+*.p8
+*.pem
+/turns.json
+/transcript.json
+/answers.json
+
+# build output
+.build/
+dist/
+*.app
+
+# local vocabulary list and browser automation artifacts
+/vocab.txt
+.playwright-mcp/
+
+# macOS
+.DS_Store

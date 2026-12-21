@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "notes": "StyleResolver cases (SPEC 7.6): bundle ID, optional domain and window title, expected style and traits.",
+ "cases": [
+  {
+   "bundleID": "com.google.Chrome",
+   "domain": "claude.ai",
+   "style": "aiChat",
+   "traits": [
+    "browser",
+    "electron"
+   ]
+  },
+  {
+   "bundleID": "com.google.Chrome",
+   "domain": "mail.google.com",
+   "style": "email",
+   "traits": [
+    "browser",
+    "electron"
+   ]
+  },
+  {
+   "bundleID": "com.tinyspeck.slackmacgap",
+   "style": "chat",
+   "traits": [
+    "electron"
+   ]
+  },
+  {
+   "bundleID": "com.apple.Terminal",
+   "style": "code",
+   "traits": [
+    "terminal"
+   ]
+  },
+  {
+   "bundleID": "com.conductor.app",
+   "style": "general",
+   "traits": [
+    "electron"
+   ]
+  },
+  {
+   "bundleID": "com.example.unknown",
+   "style": "general",
+   "traits": []
+  },
+  {
+   "bundleID": "com.todesktop.230313mzl4w4u92",
+   "style": "code",
+   "traits": [
+    "codeEditor",
+    "electron"
+   ]
+  },
+  {
+   "bundleID": "dev.zed.Zed",
+   "style": "code",
+   "traits": [
+    "codeEditor"
+   ]
+  },
+  {
+   "bundleID": "com.anthropic.claudefordesktop",
+   "style": "aiChat",
+   "traits": [
+    "electron"
+   ]
+  },
+  {
+   "bundleID": "com.apple.Safari",
+   "domain": "github.com",
+   "style": "code",
+   "traits": [
+    "browser"
+   ]
+  },
+  {
+   "bundleID": "com.apple.Safari",
+   "domain": "www.app.slack.com",
+   "style": "chat",
+   "traits": [
+    "browser"
+   ]
+  },
+  {
+   "bundleID": "company.thebrowser.Browser",
+   "windowTitle": "Inbox (3) - Gmail",
+   "style": "email",
+   "traits": [
+    "browser",
+    "electron"
+   ]
+  }
+ ]
+}

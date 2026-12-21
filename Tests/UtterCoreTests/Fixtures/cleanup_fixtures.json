@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "notes": "RulesPass input and expected output pairs with an empty dictionary and press enter on (SPEC 5.6).",
+ "cases": [
+  {
+   "input": "Um, so we agreed, uh, to cache it in Redis.",
+   "expected": "So we agreed to cache it in Redis.",
+   "why": "fillers with commas, sentence start re-capitalized"
+  },
+  {
+   "input": "Uh, yes.",
+   "expected": "Yes.",
+   "why": "leading filler"
+  },
+  {
+   "input": "That's it, um.",
+   "expected": "That's it.",
+   "why": "trailing filler"
+  },
+  {
+   "input": "The gap is 5 mm wide.",
+   "expected": "The gap is 5 mm wide.",
+   "why": "mm after a digit is a unit"
+  },
+  {
+   "input": "Send the the deck to to Sarah.",
+   "expected": "Send the deck to Sarah.",
+   "why": "doubled function words"
+  },
+  {
+   "input": "I said that that was fine.",
+   "expected": "I said that that was fine.",
+   "why": "that that is kept"
+  },
+  {
+   "input": "She had had enough.",
+   "expected": "She had had enough.",
+   "why": "had had is kept"
+  },
+  {
+   "input": "Ship it Monday \u2014 no, Tuesday.",
+   "expected": "Ship it Monday, no, Tuesday.",
+   "why": "em dash to comma"
+  },
+  {
+   "input": "Pages 10\u201315 are done.",
+   "expected": "Pages 10-15 are done.",
+   "why": "en dash between digits becomes a hyphen"
+  },
+  {
+   "input": "We could - maybe - cache it.",
+   "expected": "We could, maybe, cache it.",
+   "why": "spaced hyphens used as dashes"
+  },
+  {
+   "input": "Run it with --force please.",
+   "expected": "Run it with --force please.",
+   "why": "flags keep their hyphens"
+  },
+  {
+   "input": "So... I think we're done...",
+   "expected": "So, I think we're done.",
+   "why": "inner and trailing ellipses"
+  },
+  {
+   "input": "Check the .env file.",
+   "expected": "Check the .env file.",
+   "why": "a leading dot in a file name survives"
+  },
+  {
+   "input": "Hmm. Let me think about it.",
+   "expected": "Let me think about it.",
+   "why": "lone filler sentence"
+  },
+  {
+   "input": "The range 0...5 is inclusive.",
+   "expected": "The range 0...5 is inclusive.",
+   "why": "a code range is not an ellipsis"
+  }
+ ]
+}

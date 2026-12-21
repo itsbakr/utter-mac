@@ -1,0 +1,246 @@
+{
+ "version": 1,
+ "notes": "Skip-the-LLM fixtures (SPEC 5.7, 11.2). Texts are Whisper-style transcripts of everyday dictation including chat replies, emails, status updates and developer prompts. The test runs RulesPass with a fixed test dictionary, then SkipRule with cleanup on and lean mode off.",
+ "cases": [
+  {
+   "text": "yeah sounds good i'll push the fix tonight",
+   "style": "chat",
+   "expected": "skip",
+   "why": "short Slack reply"
+  },
+  {
+   "text": "Yeah, sounds good. I'll push the fix tonight.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "same reply, punctuated by Whisper"
+  },
+  {
+   "text": "Run the test suite again.",
+   "style": "code",
+   "expected": "skip",
+   "why": "short agent instruction"
+  },
+  {
+   "text": "The PR is ready for review.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "short status"
+  },
+  {
+   "text": "Thanks, I'll take a look after lunch.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "short reply"
+  },
+  {
+   "text": "Merge it when the checks pass.",
+   "style": "code",
+   "expected": "skip",
+   "why": "short instruction"
+  },
+  {
+   "text": "Can you rebase this branch on main?",
+   "style": "general",
+   "expected": "skip",
+   "why": "short question to an agent"
+  },
+  {
+   "text": "The Supabase migration is done.",
+   "style": "general",
+   "expected": "skip",
+   "why": "dictionary term already spelled right"
+  },
+  {
+   "text": "Open the README and update the install steps.",
+   "style": "code",
+   "expected": "skip",
+   "why": "README spelled right"
+  },
+  {
+   "text": "I pushed the fix to GitHub.",
+   "style": "general",
+   "expected": "skip",
+   "why": "GitHub spelled right"
+  },
+  {
+   "text": "Deploy the preview to Vercel.",
+   "style": "code",
+   "expected": "skip",
+   "why": "Vercel spelled right"
+  },
+  {
+   "text": "Let's ship it tomorrow morning.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "short plan"
+  },
+  {
+   "text": "Restart the dev server and try again.",
+   "style": "code",
+   "expected": "skip",
+   "why": "short instruction"
+  },
+  {
+   "text": "Add a loading state to the ChatPanel component.",
+   "style": "code",
+   "expected": "skip",
+   "why": "identifier spelled right"
+  },
+  {
+   "text": "What does this error mean?",
+   "style": "aiChat",
+   "expected": "skip",
+   "why": "short AI question, never answered"
+  },
+  {
+   "text": "Explain the difference between useEffect and useSWR in two sentences.",
+   "style": "aiChat",
+   "expected": "skip",
+   "why": "terms spelled right"
+  },
+  {
+   "text": "Please review my pull request when you have a minute.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "short request"
+  },
+  {
+   "text": "Okay.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "one word reply"
+  },
+  {
+   "text": "Good morning, everyone.",
+   "style": "chat",
+   "expected": "skip",
+   "why": "greeting"
+  },
+  {
+   "text": "I would like the dark theme by default.",
+   "style": "general",
+   "expected": "skip",
+   "why": "'would like' is a verb, not a filler"
+  },
+  {
+   "text": "It looks like the deploy failed.",
+   "style": "general",
+   "expected": "skip",
+   "why": "'looks like' is not a filler"
+  },
+  {
+   "text": "Um, so I think we should move the cron job to Supabase.",
+   "style": "general",
+   "expected": "call",
+   "why": "filler um"
+  },
+  {
+   "text": "So the build is failing on CI again.",
+   "style": "code",
+   "expected": "call",
+   "why": "leading so"
+  },
+  {
+   "text": "um so like the contract is ready, can you send it Tuesday, no wait, Wednesday morning, because um legal still needs to sign off first",
+   "style": "chat",
+   "expected": "call",
+   "why": "fillers and a correction"
+  },
+  {
+   "text": "Ping Sarah, actually ping Omar instead.",
+   "style": "chat",
+   "expected": "call",
+   "why": "correction marker actually"
+  },
+  {
+   "text": "Make that three replicas instead of two.",
+   "style": "code",
+   "expected": "call",
+   "why": "correction marker make that"
+  },
+  {
+   "text": "Scratch that, leave the table name as is.",
+   "style": "code",
+   "expected": "call",
+   "why": "correction marker scratch that"
+  },
+  {
+   "text": "Add a new line after the header.",
+   "style": "general",
+   "expected": "call",
+   "why": "spoken formatting new line"
+  },
+  {
+   "text": "Send it to maya dot chen at acme labs dot io.",
+   "style": "email",
+   "expected": "call",
+   "why": "email style always calls"
+  },
+  {
+   "text": "Rename the file to user underscore service.",
+   "style": "code",
+   "expected": "call",
+   "why": "spoken underscore"
+  },
+  {
+   "text": "Run it with dash dash force.",
+   "style": "code",
+   "expected": "call",
+   "why": "spoken dash"
+  },
+  {
+   "text": "I pushed the super base migration.",
+   "style": "general",
+   "expected": "call",
+   "why": "near-miss of Supabase"
+  },
+  {
+   "text": "The grok calls time out.",
+   "style": "general",
+   "expected": "call",
+   "why": "near-miss of Groq"
+  },
+  {
+   "text": "Ask clawed code to add retries.",
+   "style": "code",
+   "expected": "call",
+   "why": "phonetic near-miss of Claude Code"
+  },
+  {
+   "text": "Fix the tail wind config.",
+   "style": "code",
+   "expected": "call",
+   "why": "split spelling of Tailwind"
+  },
+  {
+   "text": "It's kind of slow on the first load.",
+   "style": "general",
+   "expected": "call",
+   "why": "hedge kind of"
+  },
+  {
+   "text": "Basically the token refresh is broken.",
+   "style": "general",
+   "expected": "call",
+   "why": "hedge basically"
+  },
+  {
+   "text": "Please update the onboarding flow so the welcome screen only asks for the email address and the password and then move the phone number field into the account settings page for later.",
+   "style": "general",
+   "expected": "call",
+   "why": "32 words, over the 25-word limit"
+  },
+  {
+   "text": "I pushed the Supabase migration from Conductor this morning, and Claude Code is running the test suite now. If Groq stays under 400 milliseconds, we keep it as the fallback and drop Gemini.",
+   "style": "general",
+   "expected": "call",
+   "why": "33 words, over the 25-word limit"
+  },
+  {
+   "text": "Okay, so run the test suite again and if everything passes, uh, commit it with the message fix login redirect and push to the dev branch. Press enter.",
+   "style": "code",
+   "expected": "call",
+   "why": "fillers and press enter"
+  }
+ ]
+}

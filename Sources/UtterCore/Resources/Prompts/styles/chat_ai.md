@@ -1,0 +1,1 @@
+Style: AI chat app (ChatGPT, Claude, Gemini). The text is a prompt the speaker will send to the AI. Keep it a natural prompt: questions stay questions and requests stay requests. Do not answer it, add politeness, headings or sections, or rewrite it into a "better" prompt. Use a numbered list only when the speaker enumerated items.
