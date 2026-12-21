@@ -1,0 +1,36 @@
+name: Suggest a dictation test
+description: Give Utter one tricky, fictional sentence. Anyone can help, even without a Mac.
+title: "[Sentence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Invent an example that can appear in Utter's open-source test suite.
+        Keep real conversations, names, keys, recordings, screenshots and private links out of the issue.
+  - type: input
+    id: spoken
+    attributes:
+      label: What did the speaker say?
+      description: Type a fictional sentence, including any stumbles.
+      placeholder: "I I said that that was fine."
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What should Utter type?
+      placeholder: "I said that that was fine."
+    validations:
+      required: true
+  - type: input
+    id: reason
+    attributes:
+      label: What makes this tricky?
+      placeholder: "The first repetition is a stumble. The second one belongs there."
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: If you tried this invented example in Utter, what did it type?
+      description: Optional. Include the app version if you know it.

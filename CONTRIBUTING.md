@@ -1,5 +1,11 @@
 # Contributing to Utter
 
+## Suggest a dictation test
+
+Can you think of a sentence where deleting a repeated word would change the meaning? [Submit a fictional example](https://github.com/itsbakr/utter-mac/issues/new?template=sentence.yml) with what the speaker said, what Utter should type and why. You can do this from any browser.
+
+To contribute a test directly, look in [cleanup_fixtures.json](Tests/UtterCoreTests/Fixtures/cleanup_fixtures.json) for a similar case. Add one new `input`, `expected` and `why` entry for the local cleanup rules. Run `scripts/run-tests.sh --filter RulesPassTests` on a Mac using the setup below. If the case fails, include the failure in an issue or propose a fix with your test. Keep examples invented and avoid changes that require a cloud model to pass the offline suite.
+
 ## Report a problem
 
 Include the Utter version, macOS version, target app and steps that reproduce the problem. If a sentence comes out wrong, make up a short example and include both the expected and actual text. For a meeting issue, describe whether you used Apple Speech or cloud transcription.
