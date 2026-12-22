@@ -1,14 +1,14 @@
 # Third-party notices
 
-Utter is MIT licensed (see `LICENSE`). Some files copy or adapt code from Talkify, Yap, Megaphone, Blitztext and FreeFlow for dictation, and from Yogurt, audiotap, SystemAudioKit and AudioCap for Notetaker. The sections below list the source files and license texts. Source headers and the Notetaker entries give donor commits. The build script copies this file to `Utter.app/Contents/Resources/THIRD_PARTY_NOTICES.md` before signing.
+Yapnip is MIT licensed (see `LICENSE`). Some files copy or adapt code from Talkify, Yap, Megaphone, Blitztext and FreeFlow for dictation, and from Yogurt, audiotap, SystemAudioKit and AudioCap for Notetaker. The sections below list the source files and license texts. Source headers and the Notetaker entries give donor commits. The build script copies this file to `Yapnip.app/Contents/Resources/THIRD_PARTY_NOTICES.md` before signing.
 
-Only permissively licensed code is included. VoiceInk and TypeWhisper (GPL-3) were studied for behaviour only; Utter contains none of their code. Blitztext is named here only as the source of adapted code; Utter does not use its name or branding. Notetaker's prompts are written for Utter.
+Only permissively licensed code is included. VoiceInk and TypeWhisper (GPL-3) were studied for behaviour only; Yapnip contains none of their code. Blitztext is named here only as the source of adapted code; Yapnip does not use its name or branding. Notetaker's prompts are written for Yapnip.
 
 ## Talkify (https://github.com/tornikegomareli/Talkify)
 
 License: MIT. Copyright (c) 2026 Tornike Gomareli.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterCore/Gesture/GestureMachine.swift (`TriggerKeyTracker`) | Talkify/Input/KeyBindings.swift (`deviceMasks`), Talkify/Input/GlobalKeyEventMonitor.swift (`isModifierKeyDown`) | adapted |
 | Sources/UtterApp/Hotkey/EventTapMonitor.swift | Talkify/Input/GlobalKeyEventMonitor.swift (`start`, `process`: tap creation and re-enable on tap-disabled events) | adapted |
@@ -41,7 +41,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Frigade, Inc.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterApp/Insertion/PasteboardSnapshot.swift | Sources/Services/TextInjector.swift (`PasteboardSnapshot.capture`, `restore`; session marker check in `scheduleRestore`) | adapted |
 | Sources/UtterApp/Insertion/SyntheticKeys.swift | Sources/Services/TextInjector.swift (`postSyntheticPaste`: private event source, four-event Command sequence, `NX_DEVICELCMDKEYMASK`; `waitForModifiersToClear`) | adapted |
@@ -78,7 +78,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Kuber Mehta (Megaphone); Copyright (c) 2026 Zach Latta (FreeFlow).
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterApp/Insertion/KeyboardLayout.swift | Sources/AppState.swift (`keyCodeForCharacter`: `UCKeyTranslate` search over key codes) | adapted |
 | Sources/UtterApp/Insertion/PasteInserter.swift | Sources/AppState.swift (`writeTranscriptToPasteboard`: clipboard-manager marker types) | adapted |
@@ -115,7 +115,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Blitztext contributors.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterApp/Persistence/KeychainStore.swift | BlitztextMac/Services/KeychainService.swift (`baseQuery`, `readStoredKey`, `addKey`: generic password query shape, found, missing or unavailable read, add with `kSecAttrAccessible`) | adapted |
 | Sources/UtterCore/Text/HallucinationGuard.swift | BlitztextShared/Transcription/HallucinationFilter.swift (English `credits` and `doubtfulPhrases` lists, whole-sentence credit removal, `phraseKey` normalization) | adapted |
@@ -149,7 +149,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Zach Latta.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterApp/Audio/LevelMeter.swift | Sources/LiveAudioLevelNormalizer.swift (noise floor and peak ceiling tracking, gate and attack and release blends; Megaphone ships the same file) | adapted |
 | Sources/UtterCore/Groq/RateLimitParsing.swift (`parseDuration`, `cooldownAfterRateLimit`) | Sources/LLMCooldownManager.swift (`parseGroqDuration`; the daily reset before `retry-after` in `rateLimitCooldown`) | adapted |
@@ -183,7 +183,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Frigade. Read at commit e48167c434312f9f0eef9889229e63b1485107db.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterApp/Meeting/Capture/SystemAudioTap.swift | app/native/yogurt-audio/main.swift (`yogurtProcesses`, `SystemAudio`: a global tap with the app's own process left out, a private aggregate device clocked by the default output with the output as main sub-device, tap auto start off and drift compensation, the last buffer whose channel count matches the tap, the aggregate's nominal rate trusted over the tap's, rebuilds on rate and format changes, the teardown) | adapted |
 | Sources/UtterApp/Meeting/Capture/AudioCapturePermission.swift | app/native/yogurt-audio/main.swift (`audioCapturePermission`, `requestAudioCapture`, lines 330 to 342: TCC preflight and request for `kTCCServiceAudioCapture` through `dlopen`) | adapted |
@@ -223,7 +223,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Daniel Kosten. Read at commit c5a7d4affc9991cf7af4a1d69a63ac32c9992015.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterApp/Meeting/Detect/CallMonitor.swift | audioprocs.swift (per-process listeners, registered again whenever the process list changes) | adapted |
 | Sources/UtterApp/Meeting/Capture/SystemAudioTap.swift | audiotap.swift (a fresh aggregate device UID for every build; rebuilds when the default output changes) | adapted |
@@ -258,7 +258,7 @@ SOFTWARE.
 
 License: MIT. Copyright (c) 2026 Lukasz Piera. Read at commit f3c76931a618dc7a960950aee2ec93362f0f92fb.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
 | Sources/UtterCore/Meeting/Capture/TrackAligner.swift | Sources/SystemAudioKit/AlignedTrackWriter.swift (the 80 ms gap tolerance, silence up to the host-time position of a late buffer, every track padded to the stop time) | adapted |
 
@@ -290,9 +290,9 @@ SOFTWARE.
 
 License: BSD-2-Clause. Copyright (c) 2024 Guilherme Rambo. Read at commit 6f609e8ad1b1e11fa0e8edbe91864cb099f00de3.
 
-| Utter file | Donor file | Copied or adapted |
+| Yapnip file | Donor file | Copied or adapted |
 |---|---|---|
-| Sources/UtterApp/Meeting/Capture/AudioCapturePermission.swift | AudioCap/ProcessTap/AudioRecordingPermission.swift (`TCCAccessPreflight` and `TCCAccessRequest` for `kTCCServiceAudioCapture` through `dlopen`; the Utter file keeps this notice in its header) | adapted |
+| Sources/UtterApp/Meeting/Capture/AudioCapturePermission.swift | AudioCap/ProcessTap/AudioRecordingPermission.swift (`TCCAccessPreflight` and `TCCAccessRequest` for `kTCCServiceAudioCapture` through `dlopen`; the Yapnip file keeps this notice in its header) | adapted |
 
 ```
 Copyright (c) 2024 Guilherme Rambo

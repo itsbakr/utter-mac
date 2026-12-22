@@ -1,5 +1,5 @@
 name: Preview feedback
-description: Report a problem or suggest a change to Utter
+description: Report a problem or suggest a change to Yapnip
 body:
   - type: markdown
     attributes:
@@ -9,8 +9,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Utter version and macOS version
-      placeholder: Utter 0.2.0, macOS 26
+      label: Yapnip version and macOS version
+      placeholder: Yapnip 0.2.0, macOS 26
   - type: textarea
     id: experience
     attributes:

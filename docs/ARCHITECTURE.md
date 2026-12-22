@@ -1,6 +1,6 @@
-# Utter architecture
+# Yapnip architecture
 
-Utter is a small menu bar dictation app for macOS. Hold Right Option, talk, let go, and the cleaned text is pasted where the cursor is. Dictation uses Groq Whisper and Qwen on the user's own key. Notetaker records both sides of a call on the Mac, prefers Apple Speech on device with Whisper as a fallback and writes the notes with Groq's gpt-oss models (Notetaker, below). English only. This page is the short tour; `docs/FEATURES.md` describes every feature and `docs/SPEC.md` has the implementation details.
+Yapnip is a small menu bar dictation app for macOS. Hold Right Option, talk, let go, and the cleaned text is pasted where the cursor is. Dictation uses Groq Whisper and Qwen on the user's own key. Notetaker records both sides of a call on the Mac, prefers Apple Speech on device with Whisper as a fallback and writes the notes with Groq's gpt-oss models (Notetaker, below). English only. This page is the short tour; `docs/FEATURES.md` describes every feature and `docs/SPEC.md` has the implementation details.
 
 ## The pieces
 
@@ -29,13 +29,13 @@ Utter is a small menu bar dictation app for macOS. Hold Right Option, talk, let 
    HistoryStore          SQLite history with timings, retry and stats
 ```
 
-`utter-cli` runs the same `TranscriptionSession` and `DictationPipeline` on audio files, which is how the pipeline is tested end to end with the real key; `utter-cli meeting` does the same for a two-track meeting (chunks, budget, transcript and summary).
+`yapnip-cli` runs the same `TranscriptionSession` and `DictationPipeline` on audio files, which is how the pipeline is tested end to end with the real key; `yapnip-cli meeting` does the same for a two-track meeting (chunks, budget, transcript and summary).
 
-`UtterUI` holds the Hub's views, theme and components, driven by plain values, and `utter-render` draws every Hub page from a synthetic fixture to PNG without launching the app, including the Notetaker page, the meeting window, the meeting pill and the cards.
+`UtterUI` holds the Hub's views, theme and components, driven by plain values, and `yapnip-render` draws every Hub page from a synthetic fixture to PNG without launching the app, including the Notetaker page, the meeting window, the meeting pill and the cards.
 
 ## The Hub
 
-Everything beyond dictation lives in one window, the Hub: Home, Insights, History and Notetaker, then Library (Dictionary, Snippets, Styles, Scratchpad), and Settings. Open Utter in the menu bar opens it; pill notices, the menu and onboarding open it on the page they are about (History at a failed take, Settings > Models for a missing key). The shell is a `NavigationSplitView` whose toolbar is bridged into the window, so each page has a real title, subtitle and search field.
+Everything beyond dictation lives in one window, the Hub: Home, Insights, History and Notetaker, then Library (Dictionary, Snippets, Styles, Scratchpad), and Settings. Open Yapnip in the menu bar opens it; pill notices, the menu and onboarding open it on the page they are about (History at a failed take, Settings > Models for a missing key). The shell is a `NavigationSplitView` whose toolbar is bridged into the window, so each page has a real title, subtitle and search field.
 
 ```
  UtterApp/Hub                                   UtterUI
@@ -46,7 +46,7 @@ Everything beyond dictation lives in one window, the Hub: Home, Insights, Histor
    AppModel; does the writes            actions
 ```
 
-Utter stays a menu bar app: it shows a Dock icon only while the Hub, onboarding or a Scratchpad note is open, and hands focus back to the app you were in when the last one closes. Scratchpad notes open in their own small windows, so dictating into a note is just dictating into another app.
+Yapnip stays a menu bar app: it shows a Dock icon only while the Hub, onboarding or a Scratchpad note is open, and hands focus back to the app you were in when the last one closes. Scratchpad notes open in their own small windows, so dictating into a note is just dictating into another app.
 
 ## One take
 
@@ -59,7 +59,7 @@ Utter stays a menu bar app: it shows a Dock icon only while the Hub, onboarding 
 7. **Insert.** Spacing and capitalization are fitted to the text around the caret, the clipboard is saved, the text is pasted with a layout-correct Cmd+V, Return is pressed if asked, and the clipboard is restored.
 8. **History.** The take is stored with its timings, models and token use; the audio is kept for retry and compressed later.
 
-Double-tap Right Option for hands-free; press it again to stop. Shift + Right Option is Command Mode (rewrite the selection by voice). Esc cancels while Utter is busy, and only then.
+Double-tap Right Option for hands-free; press it again to stop. Shift + Right Option is Command Mode (rewrite the selection by voice). Esc cancels while Yapnip is busy, and only then.
 
 ## Notetaker
 
@@ -70,7 +70,7 @@ Notes for calls, in any call app: the call side comes from a Core Audio process 
    CallMonitor            which apps use the mic and the output (HAL process list, no permission)
    CallProbe              actor: a browser's page and titles, Zoom's meeting window (Accessibility)
    MeetingCardController  main actor: one card at a time, top right, with its countdown
-   SystemAudioTap         global tap without Utter, in a private aggregate on the output clock
+   SystemAudioTap         global tap without Yapnip, in a private aggregate on the output clock
    MeetingMicSource       the meeting mic, without voice processing
    MeetingRecorder        both sources -> one timeline -> me.pcm, them.pcm, VAD, marks
    AppleSpeechTranscriber actor: installed US English speech model, optional download, local recognition
@@ -115,28 +115,30 @@ Everything shared across threads sits behind a `Mutex`, inside an actor, or on o
 
 ## Data on disk
 
-Everything lives in `~/Library/Application Support/Utter` (mode 0700): `history.sqlite`, `dictionary.json` and `snippets.json` (hand-editable, reloaded on change), `quota.json`, `learned.json` (Teach Utter decisions), `Scratchpad/` (one JSON file per note) and `Audio/`. Settings are one JSON blob in UserDefaults. The Scratchpad shortcut and resting bar switch are a second blob (`scratchpad.v1`), and `scratchpad.marks.v1` notes kept polishes and the last app each note went into. The Groq key is only in the Keychain.
+On first launch, if the old Utter library is recognized and the new folder does not exist, Yapnip offers to copy the library or start fresh. The original folder is left intact.
+
+The active library lives in `~/Library/Application Support/io.github.itsbakr.utter` (mode 0700): `history.sqlite`, `dictionary.json` and `snippets.json` (hand-editable, reloaded on change), `quota.json`, `learned.json` (Teach Yapnip decisions), `Scratchpad/` (one JSON file per note) and `Audio/`. Settings are one JSON blob in UserDefaults. The Scratchpad shortcut and resting bar switch are a second blob (`scratchpad.v1`), and `scratchpad.marks.v1` notes kept polishes and the last app each note went into. The Groq key is only in the Keychain.
 
 Meetings live in `Meetings/` inside the same folder: `meetings.sqlite` (with its `-wal` and `-shm` files; WAL, `synchronous=FULL`, `secure_delete` and foreign keys. A separate read-only connection searches the FTS5 stemmed and prefix indexes for titles, My thoughts, summaries and transcripts) and one folder per meeting, named by its ID, holding `me.pcm` and `them.pcm` (16 kHz mono Int16 while recording and until transcribed), `me.m4a` and `them.m4a` (32 kbps AAC once transcribed) and `diagnostics.json` (formats, rates, tap builds and rebuilds, output routes, padding and coarse levels; never audio, text, device names or paths). Folders are 0700 and files 0600. `quota.json` also keeps the Whisper requests of the rolling hour, which meetings route on, and the Notetaker settings are part of the settings blob.
 
 ## What leaves the Mac
 
-Trimmed dictation audio with the dictionary prompt, the rules-cleaned transcript with the style fragment and glossary, in Command Mode the selection and instruction, and a Scratchpad note when you click Polish. The app uses caret context, window titles and browser addresses locally. A URL included in a selection or dictated text can be part of a request. Utter blocks dictation in password fields and denylisted apps.
+Trimmed dictation audio with the dictionary prompt, the rules-cleaned transcript with the style fragment and glossary, in Command Mode the selection and instruction, and a Scratchpad note when you click Polish. The app uses caret context, window titles and browser addresses locally. A URL included in a selection or dictated text can be part of a request. Yapnip blocks dictation in password fields and denylisted apps.
 
 Only cloud meeting chunks send audio to Whisper. Either track may include other people's voices. The prompt can include dictionary terms, the meeting's title, renamed speakers and the previous chunk's last words. Even with local recognition, `openai/gpt-oss-20b` and `openai/gpt-oss-120b` receive meeting text for notes and answers, including transcript lines with times and speaker names, My thoughts, the meeting's title, app and people, its summary and your questions. Call detection reads which processes use audio and, with Accessibility, a browser's page address and titles and Zoom's meeting window, on the Mac only; it never stores, logs or sends them. Meetings never call qwen.
 
 ## Build and run
 
-To try the preview on an Apple silicon Mac with macOS 26 or later, open `Utter.dmg`, drag Utter to Applications and open the installed copy. macOS may block the preview because it lacks Developer ID signing and notarization.
+To try the preview on an Apple silicon Mac with macOS 26 or later, open `Yapnip.dmg`, drag Yapnip to Applications and open the installed copy. macOS may block the preview because it lacks Developer ID signing and notarization.
 
 For development, select Xcode 27. Set `DEVELOPER_DIR` if you have multiple installations. Run these commands from the project root.
 
 ```bash
 swift build                       # debug build of everything
 scripts/run-tests.sh              # unit tests (Swift Testing) under a hard time limit
-swift run utter-render .build/hub # Hub pages to PNG, light and dark
+swift run yapnip-render .build/hub # Hub pages to PNG, light and dark
 scripts/make-signing-identity.sh  # optional local signing identity for rebuilds
 scripts/build-app.sh --install --open
 ```
 
-Then grant Microphone and Accessibility to `~/Applications/Utter.app` and add the Groq key in Settings > Models (Open Utter in the menu bar). Notetaker's setup on its Hub page also asks for System Audio Recording (Privacy & Security > Screen & System Audio Recording > System Audio Recording Only).
+Then grant Microphone and Accessibility to `~/Applications/Yapnip.app` and add the Groq key in Settings > Models (Open Yapnip in the menu bar). Notetaker's setup on its Hub page also asks for System Audio Recording (Privacy & Security > Screen & System Audio Recording > System Audio Recording Only).

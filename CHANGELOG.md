@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes to Utter are recorded here, newest first. Versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to Yapnip are recorded here, newest first. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.2.0 preview 1](https://github.com/itsbakr/utter-mac/releases/tag/v0.2.0-preview.1)
+## [0.2.0 preview 2](https://github.com/itsbakr/yapnip/releases/tag/v0.2.0-preview.2)
+
+- Utter by itsbakr is now **Yapnip**. Look for the cat with a waveform in the menu bar. The installer is `Yapnip.dmg` for Apple silicon Macs running macOS 26 or later. This preview is ad-hoc signed and has no Apple notarization.
+- Yapnip uses a separate library at `~/Library/Application Support/io.github.itsbakr.utter`. Quit the old app and disable its login item before upgrading. On first launch you can copy a recognized Utter library or start fresh. The old folder stays in place and is outside Yapnip’s retention settings.
+- The bundle ID and Keychain service are unchanged from preview 1. macOS may still ask you to grant access again. Custom meeting consent messages stay as written.
+- Say “Yapnip, start notes” or “Yapnip, stop notes” during dictation. The previous commands still work.
+- Try [the interactive examples](https://itsbakr.github.io/yapnip/) in any browser. The new [sentence form](https://github.com/itsbakr/yapnip/issues/new?template=sentence.yml) accepts fictional examples.
+- The command-line products are now `yapnip-cli` and `yapnip-render`.
+
+## [0.2.0 preview 1](https://github.com/itsbakr/yapnip/releases/tag/v0.2.0-preview.1)
 
 ### Installation
 

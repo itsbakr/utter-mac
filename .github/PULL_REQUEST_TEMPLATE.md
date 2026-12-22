@@ -4,7 +4,7 @@
 
 ## How it was tested
 
-<!-- Tests added or updated, and any manual check: a dictation in a real app, utter-cli output, before and after timings. -->
+<!-- Tests added or updated, and any manual check: a dictation in a real app, yapnip-cli output, before and after timings. -->
 
 ## Checklist
 
