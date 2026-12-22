@@ -9,7 +9,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make()
         Task {
-            await Self.quitOtherInstances()
+            guard await Self.quitOtherInstances(), await Self.prepareLibrary() else {
+                NSApp.terminate(nil)
+                return
+            }
             let coordinator = DictationCoordinator()
             self.coordinator = coordinator
             // The Notetaker shares dictation's settings, dictionary, Groq client and quota (SPEC 14). It is wired
@@ -23,20 +26,61 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private static func prepareLibrary() async -> Bool {
+        do {
+            return try await LibraryMigration.prepare {
+                let alert = NSAlert()
+                alert.messageText = "Copy your Utter library to Yapnip?"
+                alert.informativeText = "Copy recognized dictations, meetings, recordings and other saved files, or start with an empty library. "
+                    + "Pending transcriptions and summaries can resume and send audio or text to Groq.\n\nYour original files stay in place. Yapnip’s retention settings won’t remove them."
+                alert.addButton(withTitle: "Copy Library")
+                alert.addButton(withTitle: "Start Fresh")
+                alert.addButton(withTitle: "Quit").keyEquivalent = "\u{1b}"
+                NSApp.activate()
+                switch alert.runModal() {
+                case .alertFirstButtonReturn: return .copy
+                case .alertSecondButtonReturn: return .startFresh
+                default: return .quit
+                }
+            }
+        } catch {
+            let alert = NSAlert()
+            alert.messageText = "Yapnip couldn’t prepare the library"
+            alert.informativeText = "Your original files haven’t changed. Quit and check free space and folder permissions before retrying, or start with an empty library and skip importing."
+            alert.addButton(withTitle: "Quit")
+            alert.addButton(withTitle: "Start Fresh")
+            NSApp.activate()
+            guard alert.runModal() == .alertSecondButtonReturn else { return false }
+            do {
+                try LibraryMigration.startFresh()
+                return true
+            } catch {
+                NSAlert(error: error).runModal()
+                return false
+            }
+        }
+    }
+
     /// A second copy at another path (dist/ next to ~/Applications) shares the permission grants and would
-    /// install a second event tap, so every take would record, upload and paste twice. The newest launch wins:
-    /// the others are asked to quit, and forced after 4 s.
-    private static func quitOtherInstances() async {
+    /// install a second event tap. Never copy a live library or force-quit an app with unsaved notes.
+    private static func quitOtherInstances() async -> Bool {
         let me = ProcessInfo.processInfo.processIdentifier
         let others = NSRunningApplication.runningApplications(withBundleIdentifier: AppIdentity.bundleID)
             .filter { $0.processIdentifier != me }
-        guard !others.isEmpty else { return }
+        guard !others.isEmpty else { return true }
         for other in others { other.terminate() }
         let deadline = Date().addingTimeInterval(4)
         while others.contains(where: { !$0.isTerminated }), Date() < deadline {
             try? await Task.sleep(for: .milliseconds(100))
         }
-        for other in others where !other.isTerminated { other.forceTerminate() }
+        guard others.contains(where: { !$0.isTerminated }) else { return true }
+        let alert = NSAlert()
+        alert.messageText = "Another copy is still running"
+        alert.informativeText = "Save your work and quit the other copy of Yapnip or the previous Utter preview, then open Yapnip again."
+        alert.addButton(withTitle: "Quit")
+        NSApp.activate()
+        alert.runModal()
+        return false
     }
 
     /// A click on the Dock icon, shown while the Hub, Onboarding or a note is open, brings the Hub back when no
@@ -46,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
-    /// Closing the Hub keeps Utter running in the menu bar.
+    /// Closing the Hub keeps Yapnip running in the menu bar.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 
     /// Quit first stops a meeting being recorded and queues its last chunks, waiting at most 2 s (SPEC 14.7); then
@@ -63,7 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 }
                 guard draftsSaved else {
                     meeting.show(MeetingPillNotice(symbol: "exclamationmark.triangle.fill", tone: .warn,
-                                                   message: "My thoughts are still unsaved. Utter stayed open",
+                                                   message: "My thoughts are still unsaved. Yapnip stayed open",
                                                    problem: true, action: .openNotes))
                     terminationPending = false
                     NSApp.reply(toApplicationShouldTerminate: false)

@@ -1,17 +1,17 @@
 import Foundation
 
-/// ~/Library/Application Support/Utter and its children; created with mode 0700 on first use.
+/// ~/Library/Application Support/<bundle identifier> and its children; created with mode 0700 on first use.
 public enum AppPaths {
     public static var root: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent(AppIdentity.name, isDirectory: true)
+            .appendingPathComponent(AppIdentity.bundleID, isDirectory: true)
     }
     public static var history: URL { root.appendingPathComponent("history.sqlite") }
     public static var audio: URL { root.appendingPathComponent("Audio", isDirectory: true) }
     public static var dictionary: URL { root.appendingPathComponent("dictionary.json") }
     public static var snippets: URL { root.appendingPathComponent("snippets.json") }
     public static var quota: URL { root.appendingPathComponent("quota.json") }
-    /// Teach Utter decisions (SPEC 9.8).
+    /// Teach Yapnip decisions (SPEC 9.8).
     public static var learned: URL { root.appendingPathComponent("learned.json") }
     /// Scratchpad notes, one JSON file each (SPEC 9.13).
     public static var scratchpad: URL { root.appendingPathComponent("Scratchpad", isDirectory: true) }
@@ -23,7 +23,7 @@ public enum AppPaths {
     public static var skills: URL { root.appendingPathComponent("Skills", isDirectory: true) }
     public static func ensureDirectories() throws { try ensureDirectories(root: root) }
 
-    /// Audio file extensions Utter writes; anything else in the Audio directory is left alone.
+    /// Audio file extensions Yapnip writes; anything else in the Audio directory is left alone.
     public static let audioExtensions: Set<String> = ["pcm", "flac", "m4a", "wav"]
 
     /// Creates `root` and `root/Audio` with mode 0700, tightening existing directories that are more open.
@@ -67,7 +67,7 @@ public enum AppPaths {
         }
     }
 
-    /// "Delete all history": removes every audio file Utter wrote. Returns how many were removed.
+    /// "Delete all history": removes every audio file Yapnip wrote. Returns how many were removed.
     @discardableResult
     public static func deleteAllAudio(in directory: URL = audio) -> Int {
         deleteAudioFiles(named: audioFileNames(in: directory), in: directory)
