@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yapnip by itsbakr · Open-source dictation and meeting notes for Mac</title>
+  <meta name="description" content="Which repeated words would you keep? Try three dictation tests and follow a meeting note back to the transcript. No download, microphone or API key needed for the demo.">
+  <link rel="canonical" href="https://itsbakr.github.io/yapnip/">
+  <link rel="icon" href="yapnip.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itsbakr.github.io/yapnip/">
+  <meta property="og:title" content="Say it twice. Keep it twice? · Yapnip for Mac">
+  <meta property="og:description" content="Try three tricky sentences from an open-source dictation app’s test suite. Then give it one of your own.">
+  <meta property="og:image" content="https://itsbakr.github.io/yapnip/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yapnip by itsbakr. Would you keep both occurrences of “that” in “I said that that was fine”?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="yapnip.png" width="56" height="56" alt="">Yapnip <span>by itsbakr</span></a>
+    <nav aria-label="Main">
+      <a href="#meeting">Meeting notes</a>
+      <a href="#preview">Get the app</a>
+      <a class="github" href="https://github.com/itsbakr/yapnip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.6 7.1 1-5.1 5 .9 7.2-6-3.4-6 3.4.9-7.2-5.1-5 7.1-1Z"/></svg>Star on GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap spread hero" aria-labelledby="intro">
+      <div class="copy">
+        <p class="label">Open-source dictation for Mac</p>
+        <h1 id="intro">Say it twice.<br><em>Keep it twice?</em></h1>
+        <p>Hold <kbd>Right Option ⌥</kbd> to speak. Release to type. Yapnip can cut stumbles and keep the repeats you meant.</p>
+        <p>Try three sentences from the <a href="https://github.com/itsbakr/yapnip/blob/main/Tests/UtterCoreTests/Fixtures/cleanup_fixtures.json">cleanup tests</a>.</p>
+        <a class="primary" href="#preview">Get Yapnip for Mac <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="stage" id="challenge">
+        <div class="wave" aria-hidden="true"></div>
+        <div class="card">
+          <div class="row">
+            <span id="count" class="label">Dictation · 1 of 3</span>
+            <span class="steps" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <h2 id="spoken" tabindex="-1">“I said <mark>that that</mark> was fine.”</h2>
+          <div id="round" hidden>
+            <p id="question">Which version matches the cleanup test?</p>
+            <div id="answers" aria-labelledby="question" role="group"></div>
+            <p id="reason" role="status"></p>
+            <button class="primary" id="next" hidden>Next sentence →</button>
+          </div>
+          <div id="result" hidden>
+            <p>Got a sentence that could trip up Yapnip? Suggest a made-up example for the test suite.</p>
+            <a class="primary" href="https://github.com/itsbakr/yapnip/issues/new?template=sentence.yml">Suggest a sentence ↗</a>
+            <button id="reset" class="text">Play again</button>
+          </div>
+          <noscript>Yapnip keeps both words. The first introduces a clause and the second points to something. Enable JavaScript to play the three rounds.</noscript>
+        </div>
+        <div class="sharing">
+          <span>Demo needs no mic or key</span>
+          <button class="text" id="share" hidden>Copy challenge link</button>
+          <input aria-label="Copy this text to share" id="fallback" readonly hidden>
+        </div>
+      </div>
+    </section>
+
+    <section id="meeting" class="wrap spread" aria-labelledby="notes">
+      <div class="copy">
+        <p class="label">Meeting notes</p>
+        <h2 id="notes">Did we agree<br>on <em>noon?</em></h2>
+        <p>Check a decision without replaying the whole call. Yapnip links notes and action items to the transcript.</p>
+        <p>Pick a timestamp from this fictional photo club meeting to see the original words.</p>
+        <a href="https://github.com/itsbakr/yapnip#take-meeting-notes">See the Mac app ↗</a>
+      </div>
+      <div class="card club">
+        <p class="label">Photo walk · Sample notes</p>
+        <details name="moment">
+          <summary><span>Allow an hour for the walk to the old bridge and back.</span><time>09:10</time></summary>
+          <blockquote>“An hour works if we turn back at the old bridge.”</blockquote>
+        </details>
+        <details name="moment" open>
+          <summary><span>Doors open at noon on Saturday.</span><time>10:44</time></summary>
+          <blockquote>“On Saturday let's start the photo walk at ten and open the gallery at noon.”</blockquote>
+        </details>
+        <details name="moment">
+          <summary><span>Meet by the blue doors at the library.</span><time>11:31</time></summary>
+          <blockquote>“Let's meet outside the library by the blue doors.”</blockquote>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap spread" id="preview" aria-labelledby="get">
+      <div class="copy">
+        <p class="label">Mac app · 0.2.0 preview 2</p>
+        <h2 id="get">Try it on <em>your Mac.</em></h2>
+        <p>Apple silicon · macOS 26+ · English<br>Bring your own Groq API key.</p>
+        <a class="primary" href="https://github.com/itsbakr/yapnip/releases/tag/v0.2.0-preview.2">Get the preview ↗</a>
+        <a href="https://github.com/itsbakr/yapnip#install-the-preview">Setup guide</a>
+      </div>
+      <div class="requirements">
+        <h3>Before you download</h3>
+        <p>This preview is ad-hoc signed. Apple hasn’t notarized it. macOS may block it. You can also <a href="https://github.com/itsbakr/yapnip/blob/main/CONTRIBUTING.md#build-and-test">build from source</a>.</p>
+        <p>The app needs Microphone and Accessibility access. Dictation sends audio to Groq. Meeting notes use microphone and system audio. Ask everyone before recording.</p>
+        <p>For meetings, Yapnip tries Apple Speech first by default. Audio can go to Groq if local transcription is unavailable, fails or misses speech. Summaries and questions send text to Groq. <a href="https://github.com/itsbakr/yapnip#what-leaves-your-mac">Read the data guide</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Yapnip by itsbakr · <a href="https://github.com/itsbakr/yapnip/blob/main/LICENSE">MIT license</a></span>
+    <a href="https://github.com/itsbakr/yapnip/issues/new?template=sentence.yml">Suggest a sentence</a>
+    <a href="https://github.com/itsbakr/yapnip/issues/new?template=feedback.yml">Share feedback</a>
+  </footer>
+</body>
+</html>
