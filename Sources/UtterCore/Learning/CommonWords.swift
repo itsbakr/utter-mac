@@ -2,7 +2,7 @@ import Foundation
 
 /// Everyday English words that must never become a heard-as spelling on their own: a heard-as variant is
 /// replaced everywhere, so "board" alone would break "board meeting" (SPEC 9.11). The app adds the system
-/// spell checker on top of this list; tests and utter-cli use the list alone.
+/// spell checker on top of this list; tests and yapnip-cli use the list alone.
 public enum CommonWords {
     /// The word, or the word without a plural, possessive, past or -ing ending, is on the built-in lists.
     public static func isCommon(_ word: String) -> Bool {

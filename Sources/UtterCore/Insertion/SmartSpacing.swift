@@ -2,7 +2,7 @@ import Foundation
 
 public enum SmartSpacing {
     /// Adjusts leading space, first-word case, trailing space and final period to fit the caret context.
-    /// `assumePrecedingWord` is the no-AX heuristic: the previous Utter insertion went to the same window
+    /// `assumePrecedingWord` is the no-AX heuristic: the previous Yapnip insertion went to the same window
     /// and no keys or clicks happened since.
     public static func fit(_ text: String, before: String?, after: String?, protectedTerms: Set<String>,
                            assumePrecedingWord: Bool) -> String {

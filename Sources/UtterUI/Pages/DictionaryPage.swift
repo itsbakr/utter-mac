@@ -1,8 +1,8 @@
 import SwiftUI
 import UtterCore
 
-/// Dictionary (DESIGN 10.4): the toolbar with search, Import, More and Add word; the "Utter noticed" Teach Utter
-/// card; the word list with filters and a sort menu; and a side column with how Utter uses the words and where
+/// Dictionary (DESIGN 10.4): the toolbar with search, Import, More and Add word; the "Yapnip noticed" Teach Yapnip
+/// card; the word list with filters and a sort menu; and a side column with how Yapnip uses the words and where
 /// to bring them from. The page fills the window and the list scrolls inside its card.
 ///
 /// Value driven: the words, suggestions and figures come in `data`, and every change goes out through `actions`.
@@ -355,8 +355,8 @@ private struct ProblemBanner: View {
             Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(p.warn)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Utter can't read your dictionary file").font(HubFont.headline).foregroundStyle(p.text)
-                Text("\(problem). Utter keeps the words it had; fix the file to edit them here.")
+                Text("\(AppIdentity.name) can't read your dictionary file").font(HubFont.headline).foregroundStyle(p.text)
+                Text("\(problem). \(AppIdentity.name) keeps the words it had; fix the file to edit them here.")
                     .font(HubFont.subheadline).foregroundStyle(p.text2).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 8)
@@ -404,8 +404,8 @@ private struct DictionaryEmptyState: View {
 
     var body: some View {
         HubEmptyState(
-            "Teach Utter your words",
-            message: "Add the names, tools and jargon you say. Utter spells them your way in every app and fixes what Whisper mishears before cleanup runs.",
+            "Teach \(AppIdentity.name) your words",
+            message: "Add the names, tools and jargon you say. \(AppIdentity.name) spells them your way in every app and fixes what Whisper mishears before cleanup runs.",
             primary: primary, secondary: secondary, startersTitle: "Or bring them from", starters: starters
         ) {
             DictionaryHeardAsArt(heard: "zen tricks", term: "Zentrix")

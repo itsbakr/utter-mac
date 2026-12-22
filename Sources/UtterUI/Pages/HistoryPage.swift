@@ -22,7 +22,7 @@ public struct HistoryPageData: Sendable {
     public var detail: HistoryDetailData?
     /// Older takes are not loaded yet; the list loads them when it reaches its end.
     public var canLoadMore: Bool
-    /// A take to scroll to the centre and flash once (deep links from pill notices, Home and Teach Utter).
+    /// A take to scroll to the centre and flash once (deep links from pill notices, Home and Teach Yapnip).
     public var reveal: HistoryReveal?
     /// A deep link asked for a take that is no longer in History.
     public var missingTake: Bool

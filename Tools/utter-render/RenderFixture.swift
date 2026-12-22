@@ -42,7 +42,7 @@ final class RenderFixture {
                                        minute: minutes % 60, today: today, calendar: calendar))
         }
         self.records = records
-        folder = FileManager.default.temporaryDirectory.appendingPathComponent("utter-render-\(UUID().uuidString)")
+        folder = FileManager.default.temporaryDirectory.appendingPathComponent("yapnip-render-\(UUID().uuidString)")
         store = try HistoryStore(url: folder.appendingPathComponent("history.sqlite"), calendar: calendar)
     }
 

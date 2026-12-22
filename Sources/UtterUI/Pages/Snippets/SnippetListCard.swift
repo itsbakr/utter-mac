@@ -2,7 +2,7 @@ import SwiftUI
 import UtterCore
 
 /// "Your snippets" (DESIGN 8.16, 10.7): filters (All, Used this week, With variables) with counts and a sort menu,
-/// then 42 pt rows: the trigger as said, what Utter types on one line with its tags, uses, last used, and an
+/// then 42 pt rows: the trigger as said, what Yapnip types on one line with its tags, uses, last used, and an
 /// overflow menu on hover and selection. Click selects, Command-click and Shift-click extend, double-click or
 /// Return edits, Delete removes (after a confirmation), Command-C copies the text. The list scrolls inside its
 /// card and fades where it continues.
@@ -79,7 +79,7 @@ struct SnippetListCard: View {
     private func columnHeader(_ columns: SnippetColumns) -> some View {
         HStack(spacing: 0) {
             columnTitle("You say").frame(width: columns.trigger, alignment: .leading)
-            columnTitle("Utter types").frame(maxWidth: .infinity, alignment: .leading)
+            columnTitle("\(AppIdentity.name) types").frame(maxWidth: .infinity, alignment: .leading)
             columnTitle("Uses").frame(width: SnippetColumns.uses, alignment: .trailing)
             columnTitle("Last used").frame(width: columns.lastUsed, alignment: .leading).padding(.leading, SnippetColumns.gap)
             Color.clear.frame(width: SnippetColumns.overflow, height: 1)
@@ -240,7 +240,7 @@ struct SnippetListCard: View {
         if !needle.isEmpty {
             VStack(spacing: 12) {
                 CardMessage("No snippets match \(SnippetsText.quoted(needle))", symbol: "magnifyingglass",
-                            detail: "Search looks at what you say and what Utter types.")
+                            detail: "Search looks at what you say and what \(AppIdentity.name) types.")
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
                     Button(action: onClearSearch) { HubButtonLabel("Clear search") }
@@ -261,7 +261,7 @@ struct SnippetListCard: View {
                             detail: "Say a trigger in any app and its snippet shows here for a week.")
             case .withVariables:
                 CardMessage("No snippets fill anything in", symbol: "curlybraces",
-                            detail: "Put {date}, {time} or {clipboard} in a snippet and Utter fills it in as it types.")
+                            detail: "Put {date}, {time} or {clipboard} in a snippet and \(AppIdentity.name) fills it in as it types.")
             case .all:
                 CardMessage("No snippets yet", symbol: HubSection.snippets.symbol)
             }

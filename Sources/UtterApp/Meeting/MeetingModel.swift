@@ -77,7 +77,7 @@ final class MeetingModel {
     var partsTotal: [MeetingID: Int] = [:]
     /// The sentence of a summary that could not be written, until the next try.
     var summaryFailures: [MeetingID: String] = [:]
-    /// Meetings recovered after Utter quit unexpectedly, for this launch's "recovered" banner.
+    /// Meetings recovered after Yapnip quit unexpectedly, for this launch's "recovered" banner.
     var recovered: Set<MeetingID> = []
     var notice: MeetingPillNotice?
     /// The work keys of meeting calls being sent now (`LLMSchedulerState.running`), such as "<meeting>/enhance/...".

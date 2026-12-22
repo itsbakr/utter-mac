@@ -127,7 +127,7 @@ public enum MeetingAppDictation {
     }
 }
 
-/// "Utter, start notes" and "Utter, stop notes" (SPEC 14.1): what a matched take does.
+/// "Yapnip, start notes" and "Yapnip, stop notes" (SPEC 14.1): what a matched take does.
 public enum MeetingAppVoiceCommand {
     public enum Action: Sendable, Equatable {
         case start

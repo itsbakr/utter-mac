@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-/// `learned.json` (SPEC 9.8): the Teach Utter suggestions the user accepted or dismissed, so neither is
+/// `learned.json` (SPEC 9.8): the Teach Yapnip suggestions the user accepted or dismissed, so neither is
 /// suggested again. Suggestions themselves are never stored: they are mined from history each time.
 public final class LearnedStore: Sendable {
     public struct Decision: Codable, Sendable, Equatable {

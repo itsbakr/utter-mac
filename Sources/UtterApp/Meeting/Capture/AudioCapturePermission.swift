@@ -69,7 +69,7 @@ enum AudioCapturePermission {
         }
     }
 
-    /// Only from the setup card's Turn on: never at launch, in tests or in utter-cli. Without TCC's request call, a
+    /// Only from the setup card's Turn on: never at launch, in tests or in yapnip-cli. Without TCC's request call, a
     /// one-second probe tap shows the prompt instead (the first start of an aggregate device holding a tap asks).
     @MainActor
     static func request() async -> AudioCaptureStatus {
@@ -101,7 +101,7 @@ enum AudioCapturePermission {
         }
     }
 
-    /// "Test both sides": a 3 s probe with a tap that does not leave Utter out while Utter plays a soft 600 ms
+    /// "Test both sides": a 3 s probe with a tap that does not leave Yapnip out while Yapnip plays a soft 600 ms
     /// chime, and the meeting mic asking the user to say hi. Any non-zero sample from the tap means system audio
     /// works; a voiced run of 0.25 s means the mic works. It ends early once both sides were heard. It never asks for
     /// the microphone, and builds the tap only when TCC says granted or cannot say; in that last case the system may
@@ -155,7 +155,7 @@ private enum TCC {
     }()
 }
 
-/// One "Test both sides" run, confined to its own queue: a tap that hears Utter too, the meeting mic, the chime.
+/// One "Test both sides" run, confined to its own queue: a tap that hears Yapnip too, the meeting mic, the chime.
 private final class BothSidesProbe: @unchecked Sendable {
     private static let duration: TimeInterval = 3
     private static let voicedRunNeeded: TimeInterval = 0.25
@@ -237,7 +237,7 @@ private final class BothSidesProbe: @unchecked Sendable {
         self.timer = timer
     }
 
-    /// Two soft notes, 600 ms in all, through Utter's own output (which this tap hears).
+    /// Two soft notes, 600 ms in all, through Yapnip's own output (which this tap hears).
     private func playChime() {
         let notes = [ToneSynth.Segment(hz: 660, seconds: 0.3), ToneSynth.Segment(hz: 880, seconds: 0.3)]
         let wav = WAV.wrap(ToneSynth.samples(notes).withUnsafeBufferPointer { Data(buffer: $0) },

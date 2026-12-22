@@ -276,7 +276,7 @@ private final class MeetingCardPanel: NSPanel {
     override var canBecomeMain: Bool { false }
 }
 
-/// Accepts the first click so the buttons work without activating Utter, and reports the pointer over the card
+/// Accepts the first click so the buttons work without activating Yapnip, and reports the pointer over the card
 /// (not its shadow margin) through a tracking area.
 private final class MeetingCardHostingView: NSHostingView<MeetingCardPanelContent> {
     var onPointer: ((Bool) -> Void)?

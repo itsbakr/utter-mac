@@ -37,7 +37,7 @@ else
   echo "Preview only. This disk image is not notarized and macOS may block it." >&2
 fi
 
-work="$(mktemp -d "${TMPDIR:-/tmp}/utter-release.XXXXXXXX")"
+work="$(mktemp -d "${TMPDIR:-/tmp}/yapnip-release.XXXXXXXX")"
 stage="$work/image"
 app="$stage/$APP_NAME.app"
 dmg="$work/$APP_NAME.dmg"
@@ -47,6 +47,11 @@ UTTER_OUTPUT_DIR="$stage" scripts/build-app.sh --ad-hoc
 ln -s /Applications "$stage/Applications"
 cat > "$stage/Read Me.txt" <<TEXT
 $APP_NAME $VERSION for Apple silicon · macOS 26 or later
+
+If upgrading from Utter by itsbakr, quit it and disable its login item first.
+The new app offers to copy recognized library files and leaves the original
+folder in place. Pending jobs can resume and send audio or text to Groq.
+Check your copy before removing anything from the old folder.
 
 Quit any running copy of $APP_NAME. Drag $APP_NAME to Applications, eject this disk,
 then open $APP_NAME from Applications. Look for its icon in the menu bar.
@@ -68,7 +73,7 @@ if LC_ALL=C grep -aqF '/Users/' "$executable"; then
 fi
 if [[ $mode == --notarize ]]; then
   codesign --force --sign "$UTTER_DEVELOPER_ID" --options runtime --timestamp \
-    --entitlements Packaging/Utter.entitlements "$app"
+    --entitlements Packaging/Yapnip.entitlements "$app"
 fi
 codesign --verify --strict --deep "$app"
 hdiutil create -quiet -volname "$APP_NAME" -fs HFS+ -srcfolder "$stage" -format UDZO "$dmg"

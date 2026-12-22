@@ -12,7 +12,7 @@ import UtterCore
 /// The processes using audio, for call detection (SPEC 14.2): the HAL's process list with each process's running
 /// input and output. Listeners on the list and on every listed process's IsRunningInput and IsRunningOutput,
 /// re-registered whenever the list changes (the list listener alone misses a process that opens the mic later),
-/// and a 10 s poll as a safety net. Changes within 100 ms make one `AudioProcessSnapshot`. Utter's own process
+/// and a 10 s poll as a safety net. Changes within 100 ms make one `AudioProcessSnapshot`. Yapnip's own process
 /// never leaves this class, so dictation never looks like a call. Each process's enclosing or responsible app is
 /// read once per PID. Only read-only HAL properties: no permission and no prompt. All work runs on the private
 /// queue `utter.meeting.calls`. Only setup problems are logged here, as OSStatus codes; bundle IDs and counts are
@@ -183,7 +183,7 @@ final class CallMonitor: @unchecked Sendable {
 
     // MARK: Reading
 
-    /// Every process running input or output, Utter's own left out by PID, by bundle ID and by enclosing app.
+    /// Every process running input or output, Yapnip's own left out by PID, by bundle ID and by enclosing app.
     private func read() -> AudioProcessSnapshot {
         let at = Date()
         var processes: [AudioProcessInfo] = []

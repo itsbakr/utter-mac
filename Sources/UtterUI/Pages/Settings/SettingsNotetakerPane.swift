@@ -97,7 +97,7 @@ struct SettingsNotetakerPane: View {
                 HubSwitch(SettingsText.NotetakerRow.offer.rawValue, isOn: $settings.notetaker.offerWhenCallStarts)
             }
             row(.neverOffer, detail: apps.isEmpty ? "None yet. Pick Never offer for an app on its offer card"
-                    : "Utter never offers notes when these apps start a call", divider: !apps.isEmpty) {
+                    : "\(AppIdentity.name) never offers notes when these apps start a call", divider: !apps.isEmpty) {
                 EmptyView()
             }
             ForEach(Array(apps.enumerated()), id: \.element.id) { index, app in
@@ -146,7 +146,7 @@ struct SettingsNotetakerPane: View {
                     .buttonStyle(.hub(.bordered, compact: true))
                     .accessibilityLabel("Edit the consent message")
             }
-            row(.footer, detail: "Ends them with \u{201C}Notes taken with Utter\u{201D}", divider: false) {
+            row(.footer, detail: "Ends them with \u{201C}Notes taken with \(AppIdentity.name)\u{201D}", divider: false) {
                 HubSwitch(SettingsText.NotetakerRow.footer.rawValue, isOn: $settings.notetaker.exportFooter)
             }
         }
@@ -226,7 +226,7 @@ struct SettingsNotetakerPane: View {
         switch notetaker.systemAudio {
         case .allowed: "Hears the other side of the call"
         case .askable: "Off. Notes hear only your mic until you turn it on"
-        case .needed: "Turned off. Turn on Utter under System Audio Recording Only"
+        case .needed: "Turned off. Turn on \(AppIdentity.name) under System Audio Recording Only"
         case .notNeeded: "Not needed"
         }
     }
@@ -258,7 +258,7 @@ struct SettingsNotetakerPane: View {
 
     private var testDetail: String {
         let setup = notetaker.setup
-        if setup.testing { return "Playing a short sound. Say hi so Utter hears you too" }
+        if setup.testing { return "Playing a short sound. Say hi so \(AppIdentity.name) hears you too" }
         let lines = [NotetakerPageText.testLine(.me, setup.test.you), NotetakerPageText.testLine(.them, setup.test.them)]
             .compactMap { $0 }
         if !lines.isEmpty { return lines.joined(separator: ". ") }

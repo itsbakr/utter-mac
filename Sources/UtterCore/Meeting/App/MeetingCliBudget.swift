@@ -1,6 +1,6 @@
 import Foundation
 
-/// Offline Groq-only estimates for `utter-cli meeting budget` (SPEC 14.10). The fixed routes omit on-device
+/// Offline Groq-only estimates for `yapnip-cli meeting budget` (SPEC 14.10). The fixed routes omit on-device
 /// transcription, balancing, pauses, retries and extra billing for uploads under Groq's minimum duration.
 public struct MeetingCliBudget: Sendable, Equatable {
     public static let typicalMeShare = 0.4
@@ -184,7 +184,7 @@ public struct MeetingCliBudget: Sendable, Equatable {
 
     // MARK: - Report
 
-    /// The tables as `utter-cli meeting budget` prints them.
+    /// The tables as `yapnip-cli meeting budget` prints them.
     public var report: String {
         typealias T = MeetingCliText
         let limit = Double(limits.whisperAudioSecondsPerHour)
@@ -304,7 +304,7 @@ public struct MeetingCliBudget: Sendable, Equatable {
     private static func name(_ model: WhisperModel) -> String { model == .turbo ? "turbo" : "v3" }
 }
 
-/// Number and table text shared by the `utter-cli meeting` reports: fixed English formats, whatever the locale.
+/// Number and table text shared by the `yapnip-cli meeting` reports: fixed English formats, whatever the locale.
 enum MeetingCliText {
     /// "1,440 s".
     static func seconds(_ value: Double) -> String { grouped(Int(value.rounded())) + " s" }

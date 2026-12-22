@@ -1,6 +1,6 @@
 import Foundation
 
-/// Remaining calls on one model, bounded by both Utter's daily allowance and Groq's organization-wide bucket.
+/// Remaining calls on one model, bounded by both Yapnip's daily allowance and Groq's organization-wide bucket.
 /// The local count resets at midnight UTC. Groq refills gradually, even across midnight.
 public struct RequestBudget: Sendable, Equatable {
     public let limit: Int

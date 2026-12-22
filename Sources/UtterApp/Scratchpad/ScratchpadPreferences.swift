@@ -25,7 +25,7 @@ struct ScratchpadPreferences: Codable, Equatable, Sendable {
     }
 }
 
-/// What Utter remembers about a note beside its file: a kept polish and the last app the note went into. Only
+/// What Yapnip remembers about a note beside its file: a kept polish and the last app the note went into. Only
 /// dates and an app name, never note text.
 struct ScratchpadMark: Codable, Equatable, Sendable {
     var polishedAt: Date?

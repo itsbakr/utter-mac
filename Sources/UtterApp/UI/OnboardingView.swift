@@ -54,15 +54,15 @@ struct OnboardingView: View {
                 Tip(symbol: "hand.tap", text: "Hold \(triggerName) to talk, release to insert.")
                 Tip(symbol: "lock", text: "Double-tap \(triggerName) for hands-free, press it again to stop.")
                 Tip(symbol: "escape", text: "Esc cancels. Option still works for typing and shortcuts.")
-                Tip(symbol: "cloud", text: "Speech and cleanup run on your own free Groq key.")
+                Tip(symbol: "cloud", text: "Dictation and cleanup use your own Groq API key.")
             }
         }
     }
 
     private var microphone: some View {
         StepPage(symbol: "mic", title: "Microphone",
-                 text: "\(AppIdentity.name) records only while you hold the key, and sends the audio to Groq "
-                    + "for transcription.") {
+                 text: "\(AppIdentity.name) uses your microphone for dictation and meeting notes. "
+                    + "Dictation audio goes to Groq. Meetings can use Apple Speech or send audio to Groq.") {
             PermissionRow(title: "Microphone", detail: microphoneDetail, granted: probe.microphone == .authorized,
                           actionTitle: probe.microphone == .notDetermined ? "Allow" : nil,
                           pane: .microphone) {
@@ -107,7 +107,7 @@ struct OnboardingView: View {
 
     private var key: some View {
         StepPage(symbol: "key", title: "Groq API key",
-                 text: "Free at console.groq.com. The key is stored in your Keychain and never shown again.") {
+                 text: "Get a key at console.groq.com. Click Save to store it in Keychain, then Test key.") {
             GroqKeyField(model: model, actions: actions)
         }
     }

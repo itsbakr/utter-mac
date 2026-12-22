@@ -5,7 +5,7 @@ struct Multipart {
     let boundary: String
     private var body = Data()
 
-    init(boundary: String = "utter-" + UUID().uuidString) {
+    init(boundary: String = "yapnip-" + UUID().uuidString) {
         self.boundary = boundary
     }
 

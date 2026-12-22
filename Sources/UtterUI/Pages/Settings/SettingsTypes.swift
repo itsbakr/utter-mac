@@ -1,7 +1,7 @@
 import Foundation
 import UtterCore
 
-/// Why "Launch at login" cannot take effect yet: Utter is not in an Applications folder, or macOS waits for the
+/// Why "Launch at login" cannot take effect yet: Yapnip is not in an Applications folder, or macOS waits for the
 /// user's approval in System Settings.
 public enum SettingsLoginNote: Sendable, Equatable {
     case notInstalled
@@ -84,7 +84,7 @@ public struct DenylistApp: Identifiable, Sendable, Equatable {
     }
 }
 
-/// The app in front before Utter: "Add Conductor" in Styles and Privacy.
+/// The app in front before Yapnip: "Add Conductor" in Styles and Privacy.
 public struct LastApp: Sendable, Equatable {
     public var bundleID: String
     public var name: String
@@ -95,7 +95,7 @@ public struct LastApp: Sendable, Equatable {
     }
 }
 
-/// A macOS permission Utter asks for.
+/// A macOS permission Yapnip asks for.
 public enum SettingsPermission: String, CaseIterable, Sendable {
     case microphone, accessibility, inputMonitoring
 }

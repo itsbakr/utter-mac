@@ -347,7 +347,7 @@ public enum SnippetsText {
     }
 
     /// A single word that people say in passing, so as a trigger it would expand mid-sentence: the everyday words
-    /// Teach Utter avoids, plus words common in dictation to coding tools and chat.
+    /// Teach Yapnip avoids, plus words common in dictation to coding tools and chat.
     public static func isEverydayWord(_ word: String, isCommonWord: (String) -> Bool = CommonWords.isCommon) -> Bool {
         let key = SnippetImport.triggerKey(word)
         return !key.isEmpty && !key.contains(" ") && (isCommonWord(key) || everydayTriggerWords.contains(key))
@@ -461,7 +461,7 @@ public enum SnippetsText {
 
 // MARK: - Add and edit
 
-/// The add and edit sheet's form: what you say and what Utter types.
+/// The add and edit sheet's form: what you say and what Yapnip types.
 public struct SnippetEditorDraft: Identifiable, Sendable, Equatable {
     /// The snippet being edited; nil adds one.
     public var snippetID: Snippet.ID?
@@ -548,14 +548,14 @@ public enum SnippetDraftIssue: Sendable, Equatable, Hashable {
         case .expansionTooLong(let count):
             return "Keep the text to \(SnippetEditorDraft.maxExpansion.formatted()) characters or fewer. It has \(count.formatted())."
         case .unknownVariable(let token):
-            return "\(token) isn't a fill-in, so it is typed as written. Utter fills in {date}, {time} and {clipboard}."
+            return "\(token) isn't a fill-in, so it is typed as written. \(AppIdentity.name) fills in {date}, {time} and {clipboard}."
         }
     }
 }
 
 // MARK: - Live preview
 
-/// What Utter types for a spoken phrase with one snippet, from the same rules pass the pipeline runs (SPEC 5.6).
+/// What Yapnip types for a spoken phrase with one snippet, from the same rules pass the pipeline runs (SPEC 5.6).
 /// Mid-sentence, cleanup then tidies the words around the snippet and keeps the snippet as written.
 public struct SnippetTryResult: Sendable, Equatable {
     public enum Kind: Sendable, Equatable {

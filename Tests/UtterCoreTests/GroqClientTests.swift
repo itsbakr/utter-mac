@@ -57,7 +57,7 @@ import Testing
         #expect(form["language"] == "en" && form["temperature"] == "0" && form["response_format"] == "json")
         #expect(form["prompt"] == "Supabase, Groq.")
         let file = try #require(form["file"])
-        #expect(file.contains("filename=\"utter.flac\"") && file.contains("Content-Type: audio/flac"))
+        #expect(file.contains("filename=\"yapnip.flac\"") && file.contains("Content-Type: audio/flac"))
         #expect(sent.body.range(of: audio.data) != nil)
     }
 
@@ -260,9 +260,9 @@ import Testing
         _ = try await client.transcribe(whisperRequest())
         let sent = try #require(host.captured.first)
         let boundary = try #require(sent.headers["Content-Type"]?.components(separatedBy: "boundary=").last)
-        #expect(boundary.hasPrefix("utter-"))
+        #expect(boundary.hasPrefix("yapnip-"))
         let disposition = "Content-Disposition: form-data; name="
-        var expected = Data("--\(boundary)\r\n\(disposition)\"file\"; filename=\"utter.flac\"\r\n".utf8)
+        var expected = Data("--\(boundary)\r\n\(disposition)\"file\"; filename=\"yapnip.flac\"\r\n".utf8)
         expected.append(Data("Content-Type: audio/flac\r\n\r\n".utf8))
         expected.append(audio.data)
         expected.append(Data("\r\n".utf8))

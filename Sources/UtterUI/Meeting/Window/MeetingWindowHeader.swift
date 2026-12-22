@@ -235,7 +235,7 @@ struct MeetingWindowTitleBlock: View {
 
     private var titleHelp: String {
         switch header.titleSource {
-        case .auto: "Utter named this meeting from the transcript. Click to rename it"
+        case .auto: "\(AppIdentity.name) named this meeting from the transcript. Click to rename it"
         case .calendar: "From your calendar. Click to rename it"
         case .user: "Click to rename the meeting"
         }

@@ -1,7 +1,7 @@
 import SwiftUI
 import UtterCore
 
-/// Add or edit one snippet (DESIGN 8.11 form card in a sheet): what you say, what Utter types (multi-line, up to
+/// Add or edit one snippet (DESIGN 8.11 form card in a sheet): what you say, what Yapnip types (multi-line, up to
 /// 4,000 characters, with a menu of fill-ins), and a live preview of what lands when you say it, from the same
 /// rules pass a take runs. Problems show under the form before saving. Return in the trigger field saves; Escape
 /// cancels.
@@ -79,7 +79,7 @@ struct SnippetEditorSheet: View {
 
     /// "Used 14 times · last used today", or what adding does.
     private var subtitle: String {
-        guard let original else { return "Say the trigger in any app and Utter types the text, word for word." }
+        guard let original else { return "Say the trigger in any app and \(AppIdentity.name) types the text, word for word." }
         let uses = switch original.useCount {
         case 0: "Not used yet"
         case 1: "Used once"
@@ -97,7 +97,7 @@ struct SnippetEditorSheet: View {
                     .onSubmit(save)
             }
             HubDivider().padding(.vertical, 12)
-            SnippetFormField(title: "Utter types", detail: "Typed exactly as written, line breaks included.") {
+            SnippetFormField(title: "\(AppIdentity.name) types", detail: "Typed exactly as written, line breaks included.") {
                 VStack(alignment: .leading, spacing: 6) {
                     SnippetTextEditor(text: $draft.expansion, selection: $cursor,
                                       prompt: "Check the size and margins before printing.")
@@ -233,12 +233,12 @@ struct SnippetTryCard<Field: Hashable>: View {
                 ] + (hasOwnWords ? [HubSegment(.custom, "Your words")] : []))
             }
             HStack(spacing: 8) {
-                Text("You say").font(HubFont.subheadlineMedium).foregroundStyle(p.text3).frame(width: 66, alignment: .leading)
+                Text("You say").font(HubFont.subheadlineMedium).foregroundStyle(p.text3).frame(width: 80, alignment: .leading)
                 SnippetTextField(text: $text, prompt: "Say the trigger, alone or in a sentence", symbol: "waveform", spoken: true)
                     .focused(focus, equals: field)
             }
             HStack(alignment: .top, spacing: 8) {
-                Text("Utter types").font(HubFont.subheadlineMedium).foregroundStyle(p.text3).frame(width: 66, alignment: .leading)
+                Text("\(AppIdentity.name) types").font(HubFont.subheadlineMedium).foregroundStyle(p.text3).frame(width: 80, alignment: .leading)
                     .padding(.top, 9)
                 SnippetTryOutput(result: result)
             }
@@ -247,7 +247,7 @@ struct SnippetTryCard<Field: Hashable>: View {
                 Text(caption(result.kind)).font(HubFont.subheadline).foregroundStyle(p.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.leading, 74)
+            .padding(.leading, 88)
         }
         .padding(14)
         .background(WellBackground())
@@ -270,7 +270,7 @@ struct SnippetTryCard<Field: Hashable>: View {
         case .onItsOwn: "Said on its own, it skips the cleanup call."
         case .inSentence: "Cleanup tidies the words around it."
         case .noMatch: "The trigger isn't said here. Triggers match whole words, ignoring case and punctuation."
-        case .empty: "Fill in what you say and what Utter types to see it here."
+        case .empty: "Fill in what you say and what \(AppIdentity.name) types to see it here."
         }
     }
 }
@@ -474,7 +474,7 @@ struct SnippetTextEditor: View {
                                 .accessibilityHidden(true)
                         }
                     }
-                    .accessibilityLabel("Utter types")
+                    .accessibilityLabel("\(AppIdentity.name) types")
             }
         }
         .font(HubFont.body)

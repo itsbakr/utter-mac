@@ -286,7 +286,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 }
 
-/// The Utter menu bar glyph: template images rendered from Assets/Brand by scripts/make-icons.sh.
+/// Yapnip's cat raises its ears and shows a waveform while listening.
+/// scripts/make-icons.sh renders both template images from Assets/Brand.
 /// Each loads its @1x (pixel-fitted) and @2x representations together.
 @MainActor
 private enum MenuBarIcon {

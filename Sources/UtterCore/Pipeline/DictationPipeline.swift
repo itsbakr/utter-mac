@@ -11,7 +11,7 @@ public struct DictationPipeline: Sendable {
     let prompts: PromptLibrary
     private let clipboard: @Sendable () -> String?
 
-    /// `clipboard` fills the {clipboard} snippet variable; the app passes an NSPasteboard read, utter-cli nil.
+    /// `clipboard` fills the {clipboard} snippet variable; the app passes an NSPasteboard read, yapnip-cli nil.
     public init(cleaner: any CleanupService, quota: QuotaTracker, prompts: PromptLibrary,
                 clipboard: @escaping @Sendable () -> String? = { nil }) {
         self.cleaner = cleaner

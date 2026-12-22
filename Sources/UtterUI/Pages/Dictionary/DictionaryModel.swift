@@ -3,7 +3,7 @@ import UtterCore
 
 // MARK: - Page data
 
-/// Where the "Utter noticed" suggestions stand (DESIGN 8.13, SPEC 9.11).
+/// Where the "Yapnip noticed" suggestions stand (DESIGN 8.13, SPEC 9.11).
 public enum TeachUtterState: Sendable, Equatable {
     /// Mined from history; the list may be empty.
     case ready
@@ -282,13 +282,13 @@ public enum DictionaryList {
 public enum DictionaryText {
     /// "147 words · 14 heard-as spellings".
     public static func subtitle(_ counts: DictionaryCounts) -> String {
-        guard counts.words > 0 else { return "Words Utter spells your way" }
+        guard counts.words > 0 else { return "Words \(AppIdentity.name) spells your way" }
         let words = HubFormat.words(counts.words)
         guard counts.spellings > 0 else { return words }
         return "\(words) · \(HubFormat.count(counts.spellings, "heard-as spelling", "heard-as spellings"))"
     }
 
-    /// Where a word came from. `learned` is the Teach Utter source in newer builds.
+    /// Where a word came from. `learned` is the Teach Yapnip source in newer builds.
     public static func sourceLabel(_ source: DictionaryEntry.Source) -> String {
         switch source.rawValue {
         case "seed": "Starter"
@@ -296,7 +296,7 @@ public enum DictionaryText {
         case "csvImport": "Import"
         case "historyFix": "Fix in History"
         case "selection": "Selection"
-        case "learned": "Teach Utter"
+        case "learned": "Teach \(AppIdentity.name)"
         default: "Manual"
         }
     }
@@ -344,7 +344,7 @@ public enum DictionaryText {
         return parts.joined(separator: ", ")
     }
 
-    // Teach Utter
+    // Teach Yapnip
 
     static func quoted(_ text: String) -> String { "\u{201C}\(text)\u{201D}" }
 
@@ -429,8 +429,8 @@ public enum DictionaryExport {
         }
     }
 
-    /// "utter-dictionary.csv".
-    public static func fileName(_ kind: DictionaryFileKind, appName: String = "Utter") -> String {
+    /// "yapnip-dictionary.csv".
+    public static func fileName(_ kind: DictionaryFileKind, appName: String = AppIdentity.name) -> String {
         "\(appName.lowercased())-dictionary.\(kind.fileExtension)"
     }
 
@@ -531,7 +531,7 @@ public enum DictionaryDraftIssue: Sendable, Equatable, Hashable {
     case heardAsIsWord(String)
     /// A heard-as spelling that belongs to another word now; saving moves it here.
     case movesFrom(String, String)
-    /// A single everyday word, which Utter would replace in every take.
+    /// A single everyday word, which Yapnip would replace in every take.
     case everydayWord(String)
 
     public var blocksSave: Bool {
@@ -559,7 +559,7 @@ public enum DictionaryDraftIssue: Sendable, Equatable, Hashable {
         case .heardAsIsWord(let variant): return "\(q(variant)) is a word in your dictionary, so it can't be a heard-as spelling."
         case .movesFrom(let variant, let term): return "\(q(variant)) moves here from \(q(term))."
         case .everydayWord(let variant):
-            return "\(q(variant)) is an everyday word, so Utter would change it in every take. Add the phrase you say instead, with the word before or after it."
+            return "\(q(variant)) is an everyday word, so \(AppIdentity.name) would change it in every take. Add the phrase you say instead, with the word before or after it."
         }
     }
 }

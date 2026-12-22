@@ -54,7 +54,7 @@ public struct HubShell<Page: View>: View {
     }
 }
 
-/// A Hub window drawn into an image (utter-render): the canvas, the drawn sidebar panel and the page, at a fixed
+/// A Hub window drawn into an image (yapnip-render): the canvas, the drawn sidebar panel and the page, at a fixed
 /// window size, with the window's rounded edge. Everything AppKit would draw is drawn here instead.
 public struct HubRenderWindow<Page: View>: View {
     let selection: HubSection

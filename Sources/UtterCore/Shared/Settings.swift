@@ -103,7 +103,7 @@ public struct Settings: Codable, Sendable, Equatable {
     public var denylistBundleIDs: [String] = Settings.defaultDenylist
     public var audioRetention: AudioRetention = .days7
     public var textRetention: TextRetention = .days90
-    /// Teach Utter reads saved takes on this Mac for spelling suggestions (SPEC 9.11).
+    /// Teach Yapnip reads saved takes on this Mac for spelling suggestions (SPEC 9.11).
     public var suggestSpellingsEnabled: Bool = true
 
     // Quota (editable; the free plan is the default)
@@ -239,7 +239,7 @@ public struct NotetakerSettings: Codable, Sendable, Equatable {
     public var offerWhenCallStarts = true
     /// Apps picked with "Never offer for {App}" on an offer card.
     public var neverOfferBundleIDs: [String] = []
-    /// The one-time "Utter can take notes in calls" card was shown (before setup).
+    /// The one-time "Yapnip can take notes in calls" card was shown (before setup).
     public var setupNudgeShown = false
 
     // Consent
@@ -248,7 +248,7 @@ public struct NotetakerSettings: Codable, Sendable, Equatable {
     /// The consent card on every start; off leaves a one-line banner in the meeting window for the first minute.
     public var remindEveryTime = true
     public var consentMessage = NotetakerSettings.defaultConsentMessage
-    /// "Notes taken with Utter" at the end of copies and exports.
+    /// "Notes taken with Yapnip" at the end of copies and exports.
     public var exportFooter = false
 
     // Setup
@@ -281,7 +281,7 @@ public struct NotetakerSettings: Codable, Sendable, Equatable {
     public var notesRetention: MeetingNotesRetention = .keep
 
     public static let defaultConsentMessage =
-        "Heads up: I'm using Utter to take notes on this call. Tell me if you'd rather I didn't."
+        "Heads up: I'm using Yapnip to take notes on this call. Tell me if you'd rather I didn't."
     public static let lengthCapChoices = [30, 60, 120, 180, 240]
     public static let silenceChoices = [10, 15, 30, 60]
 
@@ -300,7 +300,10 @@ public struct NotetakerSettings: Codable, Sendable, Equatable {
         setupNudgeShown = value(.setupNudgeShown, d.setupNudgeShown)
         consentAcknowledged = value(.consentAcknowledged, d.consentAcknowledged)
         remindEveryTime = value(.remindEveryTime, d.remindEveryTime)
-        consentMessage = value(.consentMessage, d.consentMessage)
+        // Upgrade the previous default without changing anyone's customized message.
+        let previousDefault = "Heads up: I'm using Utter to take notes on this call. Tell me if you'd rather I didn't."
+        let message = value(.consentMessage, d.consentMessage)
+        consentMessage = message == previousDefault ? d.consentMessage : message
         exportFooter = value(.exportFooter, d.exportFooter)
         bothSidesVerifiedAt = try? c.decodeIfPresent(Date.self, forKey: .bothSidesVerifiedAt)
         transcriptMode = value(.transcriptMode, d.transcriptMode)

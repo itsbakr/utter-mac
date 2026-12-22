@@ -3,7 +3,7 @@ import SwiftUI
 import UtterCore
 import UtterUI
 
-/// Dictionary: binds `LexiconStore`, `LearnedStore` and the Teach Utter miner to the Dictionary page, and owns the
+/// Dictionary: binds `LexiconStore`, `LearnedStore` and the Teach Yapnip miner to the Dictionary page, and owns the
 /// file panels. Reloads on the Hub's refresh token (after takes and dictionary changes) and when a window becomes
 /// key, so an edit to dictionary.json in a text editor shows up.
 struct DictionaryScreen: View {

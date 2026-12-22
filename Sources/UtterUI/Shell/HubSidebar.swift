@@ -1,4 +1,5 @@
 import SwiftUI
+import UtterCore
 
 /// The state line under the brand: a dot and a word (DESIGN 8.6).
 public struct HubStatus: Sendable, Equatable {
@@ -34,7 +35,7 @@ public struct HubSidebarData: Sendable, Equatable {
     /// Takes on the local day; History shows "4 today", nothing at zero.
     public var historyToday: Int
     public var dictionaryWords: Int
-    /// Teach Utter suggestions waiting; shown with the dictionary size.
+    /// Teach Yapnip suggestions waiting; shown with the dictionary size.
     public var dictionarySuggestions: Int
     public var snippets: Int
     public var scratchpadNotes: Int
@@ -109,7 +110,7 @@ public struct HubSidebarData: Sendable, Equatable {
     }
 }
 
-/// App icon 40, "Utter" and the status dot with its word.
+/// App icon 40, "Yapnip" and the status dot with its word.
 public struct SidebarBrandRow: View {
     @Environment(\.hubPalette) private var p
     @Environment(\.hubBrandIcon) private var brandIcon
@@ -133,7 +134,7 @@ public struct SidebarBrandRow: View {
             .shadow(color: HubBrand.plateShadow.opacity(0.25), radius: 4, y: 2)
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Utter").font(.system(size: 15, weight: .bold)).foregroundStyle(p.text)
+                Text(AppIdentity.name).font(.system(size: 15, weight: .bold)).foregroundStyle(p.text)
                 HStack(spacing: 5) {
                     Circle().fill(dotColor).frame(width: 6, height: 6)
                         .overlay(Circle().stroke(dotColor.opacity(0.25), lineWidth: 3))
@@ -142,7 +143,7 @@ public struct SidebarBrandRow: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Utter, \(status.label)")
+        .accessibilityLabel("\(AppIdentity.name), \(status.label)")
     }
 
     private var dotColor: Color {

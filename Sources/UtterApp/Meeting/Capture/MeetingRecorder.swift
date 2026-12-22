@@ -330,7 +330,7 @@ final class MeetingRecorder: @unchecked Sendable {
     private func startSources() {
         guard phase.isLive else { return }
         if aligner.startSample > 0 { emitPoint(.resumed, at: aligner.startSample) }
-        // Mic first: it makes Utter a HAL client, so the tap can leave Utter out by its process object as well.
+        // Mic first: it makes Yapnip a HAL client, so the tap can leave Yapnip out by its process object as well.
         mic = MeetingMicSource(queue: queue) { [weak self] in self?.micConfigurationChanged() }
         if let chosen = chosenMicUID {
             chosenConnected = InputDevices.deviceID(forUID: chosen) != nil

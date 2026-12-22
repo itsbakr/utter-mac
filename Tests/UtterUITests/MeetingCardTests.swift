@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 // The Notetaker cards' words, and which card shows when (SPEC 14.2 to 14.5). The cards themselves are drawn by
-// utter-render; the queue is a value, so time passes only through `advance(by:)`.
+// yapnip-render; the queue is a value, so time passes only through `advance(by:)`.
 
 private let zoom = CallApp(bundleID: "us.zoom.xos", name: "Zoom")
 private let chrome = CallApp(bundleID: "com.google.Chrome", name: "Google Chrome")
@@ -40,7 +40,7 @@ private func titles(_ copy: MeetingCardCopy) -> [String] { copy.buttons.map(\.ti
     @Test func theSetupNudge() {
         for app in [zoom, nil] {
             let copy = MeetingCardCopy.copy(for: .setupNudge(app), countdown: countdown(12))
-            #expect(copy.title == "Utter can take notes in calls")
+            #expect(copy.title == "Yapnip can take notes in calls")
             #expect(copy.message == "Set up Notetaker once, then start notes from here.")
             #expect(copy.buttons == [.init(action: .setUp, title: "Set up", primary: true),
                                      .init(action: .notNow, title: "Not now")])
@@ -468,7 +468,7 @@ private func titles(_ copy: MeetingCardCopy) -> [String] { copy.buttons.map(\.ti
             nil,
             "Still taking notes? No one has spoken for 15 min. Stopping in 30 s.",
             "Notes stopped when your Mac slept. Garden plan with Ana is saved. Resume in the same note?",
-            "Utter can take notes in calls. Set up Notetaker once, then start notes from here.",
+            "Yapnip can take notes in calls. Set up Notetaker once, then start notes from here.",
             "Started by mistake? These notes have almost nothing in them.",
         ])
     }

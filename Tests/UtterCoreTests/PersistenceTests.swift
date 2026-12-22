@@ -267,7 +267,7 @@ import Testing
         try write(brokenSnippets, "snippets.json")
         s.load()
 
-        // Correct a word, Add selection, an import and Teach Utter would write the last good list over the hand edit
+        // Correct a word, Add selection, an import and Teach Yapnip would write the last good list over the hand edit
         #expect(throws: LexiconStoreError.dictionaryUnreadable) {
             try s.teach(term: "Zentrix", heardAs: "zen tricks", source: .historyFix)
         }

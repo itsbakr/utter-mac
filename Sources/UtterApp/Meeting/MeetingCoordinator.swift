@@ -312,7 +312,7 @@ final class MeetingCoordinator {
         }
     }
 
-    /// "Utter, start notes" and the other voice commands (SPEC 14.1). The take inserted nothing.
+    /// "Yapnip, start notes" and the other voice commands (SPEC 14.1). The take inserted nothing.
     func voiceCommand(_ command: MeetingVoiceCommand) {
         switch MeetingAppVoiceCommand.action(command, live: live != nil || starting) {
         case .start: start(source: .voice, app: nil)

@@ -20,7 +20,7 @@ public enum MeetingStatusChip: Sendable, Equatable {
     case transcriptPaused(resumesAt: Date?)
     /// The call's audio was not recorded.
     case micOnly
-    /// Utter quit or the Mac slept while recording; what was saved is kept.
+    /// Yapnip quit or the Mac slept while recording; what was saved is kept.
     case interrupted
     case failed
 
@@ -474,7 +474,7 @@ public enum MeetingBanner: Sendable, Equatable, Identifiable {
     case speakers
     /// The length cap is near: Keep going adds an hour.
     case capWarning(minutesLeft: Int)
-    /// Recovered after Utter quit or the Mac slept during the meeting.
+    /// Recovered after Yapnip quit or the Mac slept during the meeting.
     case recovered
     /// Parts were transcribed on this Mac (v1.1): Improve transcript.
     case onDeviceQuality
@@ -749,7 +749,7 @@ public struct MeetingAskState: Sendable, Equatable {
     }
 }
 
-/// "Saved on this Mac · Audio kept 7 days · Utter can make mistakes."
+/// "Saved on this Mac · Audio kept 7 days · Yapnip can make mistakes."
 public struct MeetingFooterState: Sendable, Equatable {
     public var audioRetention: MeetingAudioRetention
     /// The audio was already deleted.
@@ -944,7 +944,7 @@ public enum MeetingCardKind: Sendable, Equatable {
     /// "Take notes?" for a call that just started. `micOff` when the call was found by its sound and its page or
     /// meeting window, with nothing of the app on the mic (a webinar, or a call joined muted).
     case offer(CallApp, micOff: Bool = false)
-    /// Once, before setup: "Utter can take notes in calls".
+    /// Once, before setup: "Yapnip can take notes in calls".
     case setupNudge(CallApp?)
     /// Every start: the consent message to copy. `canUndo` for shortcut and voice starts.
     case consent(message: String, canUndo: Bool, copied: Bool)

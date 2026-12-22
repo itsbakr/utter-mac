@@ -29,7 +29,7 @@ final class PasteInserter: Inserter {
     private let protectedTerms: @MainActor () -> Set<String>
     private let activityCount: @Sendable () -> Int
     private let log = Logger(subsystem: AppIdentity.bundleID, category: "insert")
-    /// Utter's own last insertion, for smart spacing (SPEC 7.3) and Undo cleanup (SPEC 7.7). Memory only.
+    /// Yapnip's own last insertion, for smart spacing (SPEC 7.3) and Undo cleanup (SPEC 7.7). Memory only.
     private(set) var lastInsertion: InsertionRecord?
     private var insertionCount = 0
 
@@ -237,7 +237,7 @@ final class PasteInserter: Inserter {
     }
 }
 
-/// Utter's own last insertion, in memory only: where it went, what it put there, the caret text the spacing was
+/// Yapnip's own last insertion, in memory only: where it went, what it put there, the caret text the spacing was
 /// fitted to, and the activity count at that moment. Nothing the user typed is kept beyond that caret text.
 struct InsertionRecord {
     enum Method { case paste, accessibility, returnOnly }

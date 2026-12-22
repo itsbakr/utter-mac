@@ -923,7 +923,7 @@ enum AskEngineContext {
         return codeFence.replace(text, with: "")
     }
 
-    /// Model text as Utter shows it: no em or en dashes (between digits a hyphen, at a line start a bullet, elsewhere
+    /// Model text as Yapnip shows it: no em or en dashes (between digits a hyphen, at a line start a bullet, elsewhere
     /// a comma), no source markers, no spaces at line ends.
     static func tidy(_ text: String) -> String {
         var t = sourceMarker.replace(text, with: "")

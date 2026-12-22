@@ -1,7 +1,7 @@
 import SwiftUI
 import UtterCore
 
-/// "Utter noticed" (DESIGN 8.13): one Teach Utter suggestion at a time on a warm card. Left, what Whisper heard
+/// "Yapnip noticed" (DESIGN 8.13): one Teach Yapnip suggestion at a time on a warm card. Left, what Whisper heard
 /// turning into the word; right, the evidence, Add spelling (or Add word), Dismiss, a link to the takes and one
 /// evidence chip, with a pager when there are more. Nothing is added without the click.
 struct DictionaryNoticedCard: View {
@@ -32,7 +32,7 @@ struct DictionaryNoticedCard: View {
                 HStack(spacing: 6) {
                     Image(systemName: "sparkles").font(.system(size: 10.5, weight: .bold)).foregroundStyle(p.peachMark)
                         .accessibilityHidden(true)
-                    Eyebrow("Utter noticed", color: p.peachText)
+                    Eyebrow("\(AppIdentity.name) noticed", color: p.peachText)
                     Spacer(minLength: 8)
                     if suggestions.count > 1 { pager(current) }
                 }
@@ -65,7 +65,7 @@ struct DictionaryNoticedCard: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(WarmCardBackground())
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Utter noticed, suggestion \(current + 1) of \(suggestions.count)")
+        .accessibilityLabel("\(AppIdentity.name) noticed, suggestion \(current + 1) of \(suggestions.count)")
     }
 
     private func actionRow(_ suggestion: LearnSuggestion, chip: Bool) -> some View {
@@ -78,7 +78,7 @@ struct DictionaryNoticedCard: View {
             .help(addDisabledReason ?? "Adds \(DictionaryText.quoted(suggestion.heardAs)) as a heard-as spelling of \(DictionaryText.quoted(suggestion.term))")
             Button { onDismiss(suggestion) } label: { HubButtonLabel("Dismiss") }
                 .buttonStyle(.hub(.bordered, compact: true))
-                .help("Utter won't suggest this again")
+                .help("\(AppIdentity.name) won't suggest this again")
             if !suggestion.exampleTakeIDs.isEmpty {
                 CardLink(DictionaryText.takesLink(suggestion)) { onShowTakes(suggestion) }
                     .padding(.leading, 6)
@@ -162,7 +162,7 @@ struct DictionaryNoticedUnavailable: View {
         HStack(spacing: 10) {
             Image(systemName: "sparkles").font(.system(size: 11, weight: .bold)).foregroundStyle(p.peachMark)
                 .accessibilityHidden(true)
-            Text("Suggestions need saved text. Utter learns spellings from the takes it keeps.")
+            Text("Suggestions need saved text. \(AppIdentity.name) learns spellings from the takes it keeps.")
                 .font(HubFont.callout).foregroundStyle(p.text2).lineLimit(1)
             Spacer(minLength: 8)
             CardLink("Privacy settings", action: onOpenPrivacy)

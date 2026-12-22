@@ -46,7 +46,7 @@ struct MeetingWindowTranscriptTab: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Every line from the other side of the call gets this name, here and in what Utter writes.")
+            Text("Every line from the other side of the call gets this name, here and in what \(AppIdentity.name) writes.")
         }
         .confirmationDialog("Delete this line?", isPresented: Binding(get: { pendingDelete != nil },
                                                                       set: { if !$0 { pendingDelete = nil } }),
@@ -363,7 +363,7 @@ struct MeetingWindowTranscriptTab: View {
                         detail: "Lines show up here about half a minute after they're said.")
         } else if transcript.pending {
             CardMessage("Transcribing", symbol: "hourglass",
-                        detail: "The transcript appears here as Utter processes the recording.")
+                        detail: "The transcript appears here as \(AppIdentity.name) processes the recording.")
         } else {
             CardMessage("No transcript", symbol: "text.bubble",
                         detail: "Nothing in this meeting was transcribed.")

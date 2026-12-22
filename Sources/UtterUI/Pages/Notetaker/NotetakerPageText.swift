@@ -41,7 +41,7 @@ enum NotetakerPageText {
 
     static func emptyMessage(setupComplete: Bool) -> String {
         setupComplete
-            ? "Start notes in any call, or let Utter offer when a call starts."
+            ? "Start notes in any call, or let \(AppIdentity.name) offer when a call starts."
             : "Finish setup above, then start notes in any call."
     }
 
@@ -232,8 +232,8 @@ enum NotetakerPageText {
         switch step {
         case .systemAudio:
             "In System Settings, open Privacy & Security > Screen & System Audio Recording, and under System Audio "
-                + "Recording Only, turn on Utter. The setting may mention your screen; Utter records only sound."
-        case .microphone: "In System Settings, open Privacy & Security > Microphone and turn on Utter."
+                + "Recording Only, turn on \(AppIdentity.name). The setting may mention your screen; \(AppIdentity.name) records only sound."
+        case .microphone: "In System Settings, open Privacy & Security > Microphone and turn on \(AppIdentity.name)."
         case .consent, .test: nil
         }
     }
@@ -297,7 +297,7 @@ enum NotetakerPageText {
 
     static func budgetFooter(_ budget: MeetingBudgetState, now: Date) -> String {
         if isWaiting(budget, now: now), let until = budget.waitingUntil {
-            return "A transcript is waiting for Groq's limits. Utter retries at \(HubFormat.time(until))."
+            return "A transcript is waiting for Groq's limits. \(AppIdentity.name) retries at \(HubFormat.time(until))."
         }
         if let resets = budget.resetsAt {
             return "Whisper is shared with dictation. Local daily counts reset at \(HubFormat.time(resets))."

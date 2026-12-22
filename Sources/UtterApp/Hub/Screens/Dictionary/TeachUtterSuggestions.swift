@@ -1,7 +1,7 @@
 import Foundation
 import UtterCore
 
-/// Mines Teach Utter suggestions (SPEC 9.11) for the Dictionary page and the sidebar badge: the delivered takes
+/// Mines Teach Yapnip suggestions (SPEC 9.11) for the Dictionary page and the sidebar badge: the delivered takes
 /// of the last 90 days, the dictionary and the decided keys, off the main actor at utility priority. Never during
 /// a take: the Hub reloads only after a take settles.
 ///

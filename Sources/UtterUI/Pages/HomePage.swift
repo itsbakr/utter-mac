@@ -12,7 +12,7 @@ public struct HomeQuota: Sendable, Equatable {
 
     let lines: [ModelBudget]
     public var health: Health
-    /// Utter starts a new daily count at midnight UTC. Groq can refill separately.
+    /// Yapnip starts a new daily count at midnight UTC. Groq can refill separately.
     public var resetsAt: Date
 
     public init(summary: QuotaSummary, limits: QuotaLimits, now: Date = Date()) {
@@ -89,7 +89,7 @@ public struct HomeTip: Sendable, Equatable, Identifiable {
 
     public static let dictionary = HomeTip(
         id: "dictionary", headline: "Say it once, spelled right forever",
-        message: "Add a heard-as spelling and Utter fixes the word in every take, even short ones.",
+        message: "Add a heard-as spelling and \(AppIdentity.name) fixes the word in every take, even short ones.",
         symbol: "character.book.closed.fill", tile: .mint, example: .heardAs(heard: "harbor light", word: "Harborlight"),
         linkTitle: "Dictionary", route: .dictionary)
     public static let handsFree = HomeTip(
@@ -99,7 +99,7 @@ public struct HomeTip: Sendable, Equatable, Identifiable {
         linkTitle: "Shortcuts", route: .settings(.shortcuts))
     public static let snippets = HomeTip(
         id: "snippets", headline: "Stop typing the same prompt",
-        message: "Save it as a snippet and say its trigger. Utter types the whole thing, word for word.",
+        message: "Save it as a snippet and say its trigger. \(AppIdentity.name) types the whole thing, word for word.",
         symbol: "text.badge.plus", tile: .amber, example: .heardAs(heard: "", word: "print checklist"),
         linkTitle: "Snippets", route: .snippets)
     public static let pasteLast = HomeTip(

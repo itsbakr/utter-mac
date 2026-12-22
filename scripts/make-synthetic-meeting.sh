@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes a synthetic two-voice meeting for `utter-cli meeting replay`: Ana (You) and Ben (Them) plan a made-up
+# Makes a synthetic two-voice meeting for `yapnip-cli meeting replay`: Ana (You) and Ben (Them) plan a made-up
 # neighbourhood book swap in about two minutes. Each turn is spoken into a file with `say -o` (nothing plays aloud
 # and no microphone is used), converted to 16 kHz mono with afconvert, and laid on two aligned tracks by a short
 # python3 script that uses the standard library only.
@@ -14,7 +14,7 @@
 # --echo adds a copy of Them to the You track, 20 dB down and 120 ms late, as a call on speakers without
 # headphones would. The voices default to Samantha for Ana and Daniel for Ben (`say -v '?'` lists them).
 #
-# Then: utter-cli meeting replay --me <out-dir>/me.wav --them <out-dir>/them.wav --expect <out-dir>/turns.json
+# Then: yapnip-cli meeting replay --me <out-dir>/me.wav --them <out-dir>/them.wav --expect <out-dir>/turns.json
 set -euo pipefail
 
 usage() { echo "usage: scripts/make-synthetic-meeting.sh [<out-dir>] [--echo] [--me-voice NAME] [--them-voice NAME]" >&2; }

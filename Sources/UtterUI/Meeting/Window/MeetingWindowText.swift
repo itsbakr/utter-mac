@@ -79,15 +79,15 @@ public enum MeetingWindowText {
         switch banner {
         case .captureStorage(.filesRemoved):
             return MeetingWindowBannerCopy(symbol: "externaldrive.badge.exclamationmark", tone: .danger,
-                title: "Meeting files are missing", detail: "Utter can’t save new audio to this meeting.")
+                title: "Meeting files are missing", detail: "\(AppIdentity.name) can’t save new audio to this meeting.")
         case .captureStorage(.writeFailing(let lostMs)):
             let detail = lostMs > 0 ? "About \(lostMs / 1_000) seconds of audio couldn’t be saved. Check free disk space."
                 : "Check free disk space to keep the recording going."
             return MeetingWindowBannerCopy(symbol: "externaldrive.badge.exclamationmark", tone: .danger,
-                title: "Utter can’t save meeting audio", detail: detail)
+                title: "\(AppIdentity.name) can’t save meeting audio", detail: detail)
         case .captureStorage(.syncFailed):
             return MeetingWindowBannerCopy(symbol: "externaldrive.badge.exclamationmark", tone: .danger,
-                title: "Audio may not be safely saved", detail: "Utter couldn’t confirm that the audio reached your disk.")
+                title: "Audio may not be safely saved", detail: "\(AppIdentity.name) couldn’t confirm that the audio reached your disk.")
         case .captureStorage(.finalSizeFailed):
             return MeetingWindowBannerCopy(symbol: "externaldrive.badge.exclamationmark", tone: .danger,
                 title: "The audio files couldn’t be finished", detail: "The end of this recording may be incomplete.")
@@ -111,7 +111,7 @@ public enum MeetingWindowText {
                 choice = .init(.openRecordingSettings, "Recording settings")
             }
             return MeetingWindowBannerCopy(symbol: "mic.slash.fill", tone: .warn,
-                title: "Utter can’t hear your microphone", detail: detail, choices: [choice])
+                title: "\(AppIdentity.name) can’t hear your microphone", detail: detail, choices: [choice])
         case .captureDropouts:
             return MeetingWindowBannerCopy(symbol: "waveform.slash", tone: .warn,
                 title: "Some meeting audio was missed", detail: "Gaps are marked in the transcript.", dismissable: true)
@@ -127,7 +127,7 @@ public enum MeetingWindowText {
                 choices: [.init(.copyMessage, "Copy message"), .init(.gotIt, "Got it")])
         case .systemAudioSilent:
             return MeetingWindowBannerCopy(
-                symbol: "speaker.slash.fill", tone: .warn, title: "Utter can't hear the call",
+                symbol: "speaker.slash.fill", tone: .warn, title: "\(AppIdentity.name) can't hear the call",
                 detail: "Other apps are playing sound, but the call's audio arrives silent. Your mic is still recorded.",
                 choices: [.init(.fix, "Fix")], dismissable: true)
         case .micOnly:
@@ -167,7 +167,7 @@ public enum MeetingWindowText {
                 choices: [.init(.keepGoing, "Keep going")], dismissable: true)
         case .recovered:
             return MeetingWindowBannerCopy(
-                symbol: "checkmark.circle.fill", tone: .good, title: "Recovered after Utter quit or the Mac slept",
+                symbol: "checkmark.circle.fill", tone: .good, title: "Recovered after \(AppIdentity.name) quit or the Mac slept",
                 detail: "Everything recorded before then is kept.", dismissable: true)
         case .onDeviceQuality:
             return MeetingWindowBannerCopy(
@@ -228,7 +228,7 @@ public enum MeetingWindowText {
 
     // MARK: - Footer
 
-    /// "Saved on this Mac · Audio kept 7 days · Utter can make mistakes." (NOTETAKER.md 7.2), the audio part
+    /// "Saved on this Mac · Audio kept 7 days · Yapnip can make mistakes." (NOTETAKER.md 7.2), the audio part
     /// following Settings > Notetaker, and saying so once the audio is gone.
     public static func footer(_ footer: MeetingFooterState) -> String {
         let audio: String = if footer.audioDeleted {
@@ -242,13 +242,13 @@ public enum MeetingWindowText {
             case nil: "Audio kept until you delete it"
             }
         }
-        return "Saved on this Mac · \(audio) · Utter can make mistakes."
+        return "Saved on this Mac · \(audio) · \(AppIdentity.name) can make mistakes."
     }
 
     // MARK: - My thoughts
 
     /// The empty editor's placeholder (SPEC 14.11). The app's editor draws it; renders draw it in the stand-in.
-    public static let thoughtsPlaceholder = "Jot rough notes. Utter fills them in from the transcript after the call."
+    public static let thoughtsPlaceholder = "Jot rough notes. \(AppIdentity.name) fills them in from the transcript after the call."
 
     /// Topics the notes never mention ("Topics you didn't note", SPEC 14.11): lines marked `uncovered`, which the app
     /// passes after the user's lines. A line with blank text and an addition is one too, since no typed line is

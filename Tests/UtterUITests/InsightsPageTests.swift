@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 /// The figures and copy of the Insights page (DESIGN 10.2, 13, 14) on synthetic reports shaped like real use:
-/// long developer prompts in Conductor, a few AI chat takes in Chrome. The views are checked by utter-render.
+/// long developer prompts in Conductor, a few AI chat takes in Chrome. The views are checked by yapnip-render.
 @Suite struct InsightsTextTests {
     private static let today = LocalDay(year: 2026, month: 11, day: 30)
 

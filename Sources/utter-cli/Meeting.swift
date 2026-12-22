@@ -2,7 +2,7 @@ import Foundation
 import Synchronization
 import UtterCore
 
-// `utter-cli meeting` (SPEC 11.3, 14): replays two recorded tracks through the Notetaker's pipeline
+// `yapnip-cli meeting` (SPEC 11.3, 14): replays two recorded tracks through the Notetaker's pipeline
 // (MeetingReplay.swift), prints NOTETAKER.md 3.3's budget tables offline, and summarizes a saved transcript.
 // Every Groq call goes through `MeetingCallGate`, which prints it and stops the run at --max-calls, a 429, a lost
 // network or a key problem. Meetings never call the dictation cleanup model. The store and the audio copies live in
@@ -113,7 +113,7 @@ struct MeetingOutput: Sendable {
 /// Ctrl-C stops the command.
 func withMeetingScratch(_ body: (URL) async throws -> Void) async throws {
     let folder = FileManager.default.temporaryDirectory
-        .appending(path: "utter-meeting-\(UUID().uuidString)", directoryHint: .isDirectory)
+        .appending(path: "yapnip-meeting-\(UUID().uuidString)", directoryHint: .isDirectory)
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true,
                                             attributes: [.posixPermissions: 0o700])
     signal(SIGINT, SIG_IGN)

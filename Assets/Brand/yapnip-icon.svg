@@ -1,21 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>Utter</title>
-  <!--
-    Utter app icon, master for 64 px and up. scripts/make-icons.sh renders it; the 32 px image
-    (16 pt @2x) comes from the pixel-fitted master utter-icon-32.svg.
-
-    Plate: the macOS 824 x 824 continuous-corner shape at (100, 100) on the 1024 canvas, with the
-    standard drop shadow (blur 5, y 10, black 30%).
-
-    Glyph ("Waveform U"): seven 60-unit voice bars on a 78-unit pitch (18-unit gutters), cut by one
-    bowl (centre 512,504, radius 264), so the silhouette is a single bold U and the bar tops read as
-    a spoken waveform. The arms are mirrored (cap centres 272 and 304); the three bowl bars carry the
-    speech (628, 684, 604). Every corner where the bowl cuts a bar has an r=8 fillet, so the bar
-    bottoms share the round language of the r=30 tops. The glyph is drawn on the design grid and
-    scaled to 0.92 about (512, 509), leaving about 169 units of side margin on the plate.
-
-    Gradients never pass through a filter: the shadow filters draw the shadow only.
-  -->
+  <title>Yapnip</title>
+  <desc>An ivory cat with a five-bar voice waveform on a violet square.</desc>
+  <!-- Master for 64 px and up. Use yapnip-icon-32.svg for 16 pt at 2x. -->
   <defs>
     <!-- Plate: deep ultraviolet, lit from the top -->
     <linearGradient id="plate-fill" x1="0.35" y1="0" x2="0.65" y2="1">
@@ -34,11 +20,14 @@
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.07"/>
     </linearGradient>
 
-    <!-- Glyph: white at the crown, warming to peach in the bowl -->
-    <linearGradient id="glyph-fill" x1="0" y1="250" x2="0" y2="768" gradientUnits="userSpaceOnUse">
+    <linearGradient id="fur" x1="0" y1="268" x2="0" y2="758" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.55" stop-color="#FFF1EA"/>
-      <stop offset="1" stop-color="#FFAE94"/>
+      <stop offset="0.58" stop-color="#FFF8F1"/>
+      <stop offset="1" stop-color="#FFE3D2"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="423" x2="0" y2="673" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6749DF"/>
+      <stop offset="1" stop-color="#321B92"/>
     </linearGradient>
 
     <filter id="plate-shadow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
@@ -57,15 +46,12 @@
     <path id="plate" d="M627.36 100c103.83 0 155.75 0 195.41 20.21a185.4 185.4 0 0 1 81.02 81.02c20.21 39.66 20.21 91.58 20.21 195.41L924 627.36c0 103.83 0 155.75-20.21 195.41a185.4 185.4 0 0 1-81.02 81.02c-39.66 20.21-91.58 20.21-195.41 20.21L396.64 924c-103.83 0-155.75 0-195.41-20.21a185.4 185.4 0 0 1-81.02-81.02c-20.21-39.66-20.21-91.58-20.21-195.41L100 396.64c0-103.83 0-155.75 20.21-195.41a185.4 185.4 0 0 1 81.02-81.02c39.66-20.21 91.58-20.21 195.41-20.21Z"/>
     <clipPath id="plate-clip"><use href="#plate"/></clipPath>
 
-    <g id="glyph" transform="translate(512 509) scale(0.92) translate(-512 -509)">
-      <path d="M248 272A30 30 0 0 1 308 272V647.5A8 8 0 0 1 293.38 651.98A264 264 0 0 1 248 504Z"/>
-      <path d="M326 304A30 30 0 0 1 386 304V722.13A8 8 0 0 1 373.81 728.94A264 264 0 0 1 328.44 693.74A8 8 0 0 1 326 687.99Z"/>
-      <path d="M404 628A30 30 0 0 1 464 628V753.8A8 8 0 0 1 454.25 761.61A264 264 0 0 1 408.88 747.03A8 8 0 0 1 404 739.66Z"/>
-      <path d="M482 684A30 30 0 0 1 542 684V759.05A8 8 0 0 1 534.69 767.02A264 264 0 0 1 489.31 767.02A8 8 0 0 1 482 759.05Z"/>
-      <path d="M560 604A30 30 0 0 1 620 604V739.66A8 8 0 0 1 615.12 747.03A264 264 0 0 1 569.75 761.61A8 8 0 0 1 560 753.8Z"/>
-      <path d="M638 304A30 30 0 0 1 698 304V687.99A8 8 0 0 1 695.56 693.74A264 264 0 0 1 650.19 728.94A8 8 0 0 1 638 722.13Z"/>
-      <path d="M716 272A30 30 0 0 1 776 272V504A264 264 0 0 1 730.62 651.98A8 8 0 0 1 716 647.5Z"/>
-    </g>
+    <!-- The cat has a gently curved forehead and rounded ear tips. -->
+    <path id="cat" d="M236 554
+      C236 468 232 372 254 287 C260 264 280 258 300 272
+      L418 360 Q426 366 437 364 Q512 349 587 364 Q598 366 606 360
+      L724 272 C744 258 764 264 770 287 C792 372 788 468 788 554
+      C788 693 666 760 512 760 C358 760 236 693 236 554Z"/>
   </defs>
 
   <use href="#plate" filter="url(#plate-shadow)"/>
@@ -73,7 +59,9 @@
   <g clip-path="url(#plate-clip)">
     <rect width="1024" height="1024" fill="url(#plate-light)"/>
     <use href="#plate" fill="none" stroke="url(#plate-rim)" stroke-width="5"/>
-    <use href="#glyph" filter="url(#glyph-shadow)"/>
-    <use href="#glyph" fill="url(#glyph-fill)"/>
+    <use href="#cat" filter="url(#glyph-shadow)"/>
+    <use href="#cat" fill="url(#fur)"/>
+    <path d="M356 535v26 M434 496v104 M512 445v206 M590 496v104 M668 535v26"
+          fill="none" stroke="url(#wave)" stroke-linecap="round" stroke-width="44"/>
   </g>
 </svg>

@@ -9,7 +9,7 @@ import UtterUI
 final class HubCounts {
     var historyToday = 0
     var dictionaryWords = 0
-    /// Teach Utter suggestions waiting in Dictionary ("1 new · 147").
+    /// Teach Yapnip suggestions waiting in Dictionary ("1 new · 147").
     var dictionarySuggestions = 0
     var snippets = 0
     var scratchpadNotes = 0
@@ -81,10 +81,10 @@ struct HubRootView: View {
 
     private func problem(_ model: AppModel) -> HubProblem? {
         if !model.accessibilityTrusted || model.hotkeyStatus != .running {
-            return HubProblem("Utter can't hear the trigger key", detail: "Open Permissions", route: .settings(.permissions))
+            return HubProblem("\(AppIdentity.name) can't hear the trigger key", detail: "Open Permissions", route: .settings(.permissions))
         }
         if !model.microphoneAuthorized {
-            return HubProblem("Utter can't use the microphone", detail: "Open Permissions", route: .settings(.permissions))
+            return HubProblem("\(AppIdentity.name) can't use the microphone", detail: "Open Permissions", route: .settings(.permissions))
         }
         if !model.hasGroqKey || model.keychainDenied {
             return HubProblem("Add your Groq key to dictate", detail: "Open Models", route: .settings(.models))

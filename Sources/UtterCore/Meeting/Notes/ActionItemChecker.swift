@@ -1,7 +1,7 @@
 import Foundation
 
 /// Holds the summary's action items to what was said (SPEC 14.12). The evidence rules follow the idea of checking
-/// every item against the transcript; the code is Utter's own.
+/// every item against the transcript; the code is Yapnip's own.
 ///
 /// - The quote must be what a transcript line near the cited time says (`MeetingTextMatch.supports`, the line or a
 ///   neighbour, or one sentence split over two lines of the same speaker). A quote found word for word elsewhere

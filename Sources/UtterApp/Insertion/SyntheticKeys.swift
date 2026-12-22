@@ -6,7 +6,7 @@ import Carbon
 import CoreGraphics
 import UtterCore
 
-/// Posts Utter's own key events. Every event carries `AppIdentity.syntheticEventTag`, so Utter's event tap
+/// Posts Yapnip's own key events. Every event carries `AppIdentity.syntheticEventTag`, so Yapnip's event tap
 /// ignores it and it never counts as user activity.
 @MainActor
 enum SyntheticKeys {

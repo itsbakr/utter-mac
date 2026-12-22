@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import UtterCore
 
-/// `utter-cli meeting summarize`: the transcript files it reads (`meeting replay --save` and `--json`), and what it
+/// `yapnip-cli meeting summarize`: the transcript files it reads (`meeting replay --save` and `--json`), and what it
 /// prints.
 @Suite struct MeetingCliSummaryTests {
     private let meetingID = MeetingID()

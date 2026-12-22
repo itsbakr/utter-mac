@@ -28,7 +28,7 @@ public struct EncodedAudio: Sendable {
         self.duration = duration
     }
 
-    public var filename: String { "utter.\(format.rawValue)" }
+    public var filename: String { "yapnip.\(format.rawValue)" }
 }
 
 /// A piece of a take for upload. Non-final chunks are cut at pauses while the user is still talking.

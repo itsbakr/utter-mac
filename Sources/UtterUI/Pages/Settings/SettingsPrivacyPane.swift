@@ -1,7 +1,7 @@
 import SwiftUI
 import UtterCore
 
-/// Settings > Privacy (DESIGN 10.13): what Utter keeps and for how long, the apps it never dictates into, what
+/// Settings > Privacy (DESIGN 10.13): what Yapnip keeps and for how long, the apps it never dictates into, what
 /// leaves the Mac, and deleting history and notes.
 struct SettingsPrivacyPane: View {
     @Environment(\.hubPalette) private var p
@@ -63,7 +63,7 @@ struct SettingsPrivacyPane: View {
     }
 
     private var keeps: some View {
-        SettingsFormCard("What Utter keeps", footer: "Counts and timings stay when text goes, so Insights keep working.") {
+        SettingsFormCard("What \(AppIdentity.name) keeps", footer: "Counts and timings stay when text goes, so Insights keep working.") {
             SettingsRow("waveform", tile: .blue, title: "Audio of each take",
                         detail: "For replay and Retry. Failed takes keep it a day at least") {
                 HubPopUp("Audio of each take", selection: $settings.audioRetention,
@@ -105,7 +105,7 @@ struct SettingsPrivacyPane: View {
     }
 }
 
-/// The apps Utter never records or reads context in: installed ones with their icons, a line for the password
+/// The apps Yapnip never records or reads context in: installed ones with their icons, a line for the password
 /// managers not installed, Add app and Restore.
 private struct NeverDictateCard: View {
     @Environment(\.hubPalette) private var p
@@ -149,7 +149,7 @@ private struct NeverDictateCard: View {
         if notInstalled > 0 {
             return HubFormat.count(notInstalled, "more password manager", "more password managers") + ", if you install them"
         }
-        return shown == 0 ? "No apps yet" : "Utter never records or reads context in these apps"
+        return shown == 0 ? "No apps yet" : "\(AppIdentity.name) never records or reads context in these apps"
     }
 
     private func row(_ app: DenylistApp) -> some View {
@@ -193,7 +193,7 @@ private struct BundleIDSheet: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Never dictate into an app").font(HubFont.title3).foregroundStyle(p.text)
-                Text("Type the app's bundle ID. Utter will not record or read context while it is in front.")
+                Text("Type the app's bundle ID. \(AppIdentity.name) will not record or read context while it is in front.")
                     .font(HubFont.callout).foregroundStyle(p.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -246,7 +246,7 @@ private struct DataFlowCard: View {
                 fact("person.2.wave.2.fill", p.accent, "Sent after you start meeting notes",
                      "Apple Speech can transcribe both sides locally. If it’s off, unavailable or fails, audio goes to Groq. Groq uses meeting details, transcript text and My thoughts for notes, summaries and answers.")
                 fact("waveform.badge.magnifyingglass", p.goodText, "Call detection stays on this Mac",
-                     "Utter checks apps and supported browser tabs for call activity. Recording starts when you choose to take notes.")
+                     "\(AppIdentity.name) checks apps and supported browser tabs for call activity. Recording starts when you choose to take notes.")
                 fact("lock.fill", p.goodText, "Never sent",
                      "Dictation history, Insights, snippets, and the browser addresses and window titles read by call detection")
             }

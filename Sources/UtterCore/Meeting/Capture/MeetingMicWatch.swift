@@ -6,7 +6,7 @@ public enum MeetingMicProblem: Sendable, Equatable {
     case notAllowed
     /// The meeting mic has not run for 10 s: no input device, or one that keeps failing to start.
     case notRunning
-    /// The mic has delivered nothing but exact zeros for 60 s while Utter's mute is off: a mute switch on the device,
+    /// The mic has delivered nothing but exact zeros for 60 s while Yapnip's mute is off: a mute switch on the device,
     /// an input level at zero, or a device that sends nothing.
     case silent
 }
@@ -38,7 +38,7 @@ public struct MeetingMicWatch: Sendable, Equatable {
         stoppedSince = nil
     }
 
-    /// The mic now: whether access is granted, whether it runs, whether Utter's mute is on. Returns whether
+    /// The mic now: whether access is granted, whether it runs, whether Yapnip's mute is on. Returns whether
     /// `problem` changed.
     @discardableResult
     public mutating func observe(allowed: Bool, running: Bool, muted: Bool, at now: UInt64) -> Bool {

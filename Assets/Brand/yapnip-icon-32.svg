@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <title>Utter</title>
-  <!--
-    Utter app icon, pixel-fitted 32 px master (icon_16x16@2x: 16 pt on Retina displays).
-    Downscaling the 1024 master turns its 18-unit gutters into half-pixel grey stripes, so this size is
-    drawn on the pixel grid instead: the two-bar arms become solid 3 px arms, and the three bowl bars
-    are 2 px wide with 1 px gutters. Every vertical edge sits on a whole pixel; only the bowl
-    (centre 16,16, radius 8) is anti-aliased. Same plate, palette and proportions as the master.
-  -->
+  <title>Yapnip</title>
+  <!-- The five bars are two pixels wide, with one pixel between neighbours. -->
   <defs>
     <linearGradient id="plate-fill" x1="0.35" y1="0" x2="0.65" y2="1">
       <stop offset="0" stop-color="#7F66F5"/>
@@ -17,10 +11,10 @@
       <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
       <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="glyph-fill" x1="0" y1="8" x2="0" y2="24" gradientUnits="userSpaceOnUse">
+    <linearGradient id="fur" x1="0" y1="8" x2="0" y2="24" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.55" stop-color="#FFF1EA"/>
-      <stop offset="1" stop-color="#FFAE94"/>
+      <stop offset="0.55" stop-color="#FFF8F1"/>
+      <stop offset="1" stop-color="#FFE3D2"/>
     </linearGradient>
     <filter id="plate-shadow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feGaussianBlur in="SourceAlpha" stdDeviation="16"/>
@@ -39,11 +33,9 @@
     <rect width="1024" height="1024" fill="url(#plate-light)" clip-path="url(#plate-clip)"/>
   </g>
 
-  <g fill="url(#glyph-fill)">
-    <path d="M8 9A1 1 0 0 1 9 8H10A1 1 0 0 1 11 9V22.24A8 8 0 0 1 8 16Z"/>
-    <path d="M12 19.5A0.5 0.5 0 0 1 12.5 19H13.5A0.5 0.5 0 0 1 14 19.5V23.75A8 8 0 0 1 12 22.93Z"/>
-    <path d="M15 21.5A0.5 0.5 0 0 1 15.5 21H16.5A0.5 0.5 0 0 1 17 21.5V23.94A8 8 0 0 1 15 23.94Z"/>
-    <path d="M18 18.5A0.5 0.5 0 0 1 18.5 18H19.5A0.5 0.5 0 0 1 20 18.5V22.93A8 8 0 0 1 18 23.75Z"/>
-    <path d="M21 9A1 1 0 0 1 22 8H23A1 1 0 0 1 24 9V16A8 8 0 0 1 21 22.24Z"/>
-  </g>
+  <path fill="url(#fur)" d="M7 17 Q7 11 7.6 8.8 Q7.9 7.3 9.1 8.2 L13.5 11.4
+    Q16 10.8 18.5 11.4 L22.9 8.2 Q24.1 7.3 24.4 8.8 Q25 11 25 17
+    C25 21.6 21.4 24 16 24 C10.6 24 7 21.6 7 17Z"/>
+  <path d="M10 16.5v1 M13 15.5v3 M16 14v6 M19 15.5v3 M22 16.5v1"
+        fill="none" stroke="#442AA5" stroke-linecap="round" stroke-width="2"/>
 </svg>

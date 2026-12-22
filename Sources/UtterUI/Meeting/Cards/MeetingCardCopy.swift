@@ -38,7 +38,7 @@ public struct MeetingCardCopy: Sendable, Equatable {
                           Button(action: .neverOffer(bundleID: app.bundleID), title: "Never offer for \(app.name)")])
         case .setupNudge:
             MeetingCardCopy(
-                title: "Utter can take notes in calls",
+                title: "\(AppIdentity.name) can take notes in calls",
                 message: "Set up Notetaker once, then start notes from here.",
                 buttons: [Button(action: .setUp, title: "Set up", primary: true), Button(action: .notNow, title: "Not now")])
         case let .consent(_, canUndo, copied):

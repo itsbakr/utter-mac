@@ -8,7 +8,7 @@ public final class GroqClient: TranscriptionService, CleanupService, Sendable {
     private let session: URLSession
     private let lastActivity = Mutex<Date?>(nil)
 
-    /// `apiKey` is read per request (Keychain in the app, env or .env in utter-cli). It is never logged.
+    /// `apiKey` is read per request (Keychain in the app, env or .env in yapnip-cli). It is never logged.
     public init(apiKey: @escaping @Sendable () -> String?, baseURL: URL = GroqEndpoint.baseURL,
                 session: URLSession = GroqClient.makeSession()) {
         self.apiKey = apiKey

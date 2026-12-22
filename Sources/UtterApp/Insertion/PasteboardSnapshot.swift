@@ -91,12 +91,12 @@ final class TransientTextProvider: NSObject, NSPasteboardItemDataProvider, Senda
     }
 }
 
-/// The single pending clipboard restore. While Utter's text is still on the pasteboard, the next write reuses
-/// the pending snapshot instead of capturing Utter's own text, so back-to-back takes (and the Command Mode
+/// The single pending clipboard restore. While Yapnip's text is still on the pasteboard, the next write reuses
+/// the pending snapshot instead of capturing Yapnip's own text, so back-to-back takes (and the Command Mode
 /// Cmd+C fallback) still give the user's clipboard back at the end.
 @MainActor
 enum ClipboardRestore {
-    /// Marks Utter's writes; holds a fresh UUID per write.
+    /// Marks Yapnip's writes; holds a fresh UUID per write.
     static let sessionType = NSPasteboard.PasteboardType(AppIdentity.bundleID + ".session")
     /// Asks clipboard managers (Maccy, Raycast, Paste) not to record the write. Managers that honour these
     /// also never read the text, so they do not count as the target's read.
@@ -118,7 +118,7 @@ enum ClipboardRestore {
 
     private static var pending: Pending?
 
-    /// What to give back after the next write: the pending snapshot if Utter's text is still on the pasteboard,
+    /// What to give back after the next write: the pending snapshot if Yapnip's text is still on the pasteboard,
     /// otherwise the pasteboard as it is now.
     static func baseline(_ pasteboard: NSPasteboard = .general) -> PasteboardSnapshot {
         if let pending, isStillOurs(pending, pasteboard) { return pending.snapshot }
@@ -126,7 +126,7 @@ enum ClipboardRestore {
         return .capture(pasteboard)
     }
 
-    /// The user's clipboard text: the pending snapshot's while Utter's text is on the pasteboard (reading the
+    /// The user's clipboard text: the pending snapshot's while Yapnip's text is on the pasteboard (reading the
     /// pasteboard then would also count as the target's read).
     static func userString(_ pasteboard: NSPasteboard = .general) -> String? {
         guard let pending, isStillOurs(pending, pasteboard) else { return pasteboard.string(forType: .string) }
@@ -154,7 +154,7 @@ enum ClipboardRestore {
 
     /// Restores the pending snapshot `afterRead` after an app read the text, but never sooner than `minimum`
     /// after this call (a clipboard manager may read first), and after `cap` when nothing reads it. Skipped
-    /// when the user replaced Utter's text in the meantime.
+    /// when the user replaced Yapnip's text in the meantime.
     static func scheduleRestore(minimum: TimeInterval, cap: TimeInterval, pasteboard: NSPasteboard = .general) {
         guard let current = pending else { return }
         let marker = current.marker

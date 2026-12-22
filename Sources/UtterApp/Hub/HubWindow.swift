@@ -29,11 +29,12 @@ final class DockPresence {
 /// SwiftUI toolbar bridged into the window toolbar. It is created when opened and released when closed, so the
 /// Hub costs nothing while closed; the navigation state survives in `HubContext.hub`.
 ///
-/// Restoration: the frame is saved by name; the last page is kept for the session; a Hub open when Utter quit
+/// Restoration: the frame is saved by name; the last page is kept for the session; a Hub open when Yapnip quit
 /// reopens at the next launch unless the user closes windows when quitting (System Settings > Desktop & Dock).
 @MainActor
 final class HubWindowController: NSObject, NSWindowDelegate {
-    static let autosaveName = "\(AppIdentity.name).Hub"
+    // Keep the existing frame preference when upgrading to Yapnip.
+    static let autosaveName = "Utter.Hub"
     static let dockHolder = "hub"
     private static let openAtQuitKey = "hub.openAtQuit"
 

@@ -99,7 +99,7 @@ extension EnvironmentValues {
         set { self[HubViewportKey.self] = newValue }
     }
 
-    /// True when drawing into an image (utter-render): views that AppKit backs (text fields, system switches,
+    /// True when drawing into an image (yapnip-render): views that AppKit backs (text fields, system switches,
     /// lists, scroll views, toolbars) are replaced by drawn stand-ins of the same size.
     public var hubRenderMode: Bool {
         get { self[HubRenderModeKey.self] }

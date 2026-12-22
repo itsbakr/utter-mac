@@ -16,7 +16,7 @@ enum MeetingStopReason: String, Sendable {
     case sleep
     /// Undo on the consent card: the meeting is discarded.
     case undo
-    /// Utter quits; the transcript and summary go on at the next launch.
+    /// Yapnip quits; the transcript and summary go on at the next launch.
     case quit
     /// The meeting was deleted while it recorded.
     case gone
@@ -76,7 +76,7 @@ extension MeetingCoordinator {
             // Keep the row live for launch recovery if SQLite still can't accept writes at quit.
             if reason != .quit {
                 show(MeetingPillNotice(symbol: "externaldrive.badge.exclamationmark", tone: .danger,
-                                       message: "Notes stopped. Utter will retry saving the recording",
+                                       message: "Notes stopped. \(AppIdentity.name) will retry saving the recording",
                                        problem: true, action: .openNotes, duration: 8))
                 stoppedWrites[id] = Task {
                     await retryStop(live, recordedMs: result.recordedMs, voicedMs: voicedMs, stoppedAt: now,
@@ -96,8 +96,8 @@ extension MeetingCoordinator {
         if let problem = result.storageProblem, reason != .undo, reason != .gone {
             model.captureProblems[id] = problem
             let message: String = switch problem {
-            case .syncFailed: "Utter couldn’t confirm that the meeting audio reached your disk"
-            case .finalSizeFailed: "Utter couldn’t finish saving the meeting’s audio files"
+            case .syncFailed: "\(AppIdentity.name) couldn’t confirm that the meeting audio reached your disk"
+            case .finalSizeFailed: "\(AppIdentity.name) couldn’t finish saving the meeting’s audio files"
             default: "Some meeting audio couldn’t be saved. Check the notes window"
             }
             show(MeetingPillNotice(symbol: "externaldrive.badge.exclamationmark", tone: .danger,

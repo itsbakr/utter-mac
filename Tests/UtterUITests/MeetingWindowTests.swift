@@ -35,15 +35,15 @@ import UtterCore
     }
 
     @Test func bannerCopyNamesTheProblemAndTheWayOut() {
-        let consent = MeetingWindowText.bannerCopy(.consent(message: "  I'm taking notes with Utter.  "))
+        let consent = MeetingWindowText.bannerCopy(.consent(message: "  I'm taking notes with Yapnip.  "))
         #expect(consent.title == "Let everyone know you're taking notes.")
-        #expect(consent.detail == "\u{201C}I'm taking notes with Utter.\u{201D}")
+        #expect(consent.detail == "\u{201C}I'm taking notes with Yapnip.\u{201D}")
         #expect(consent.choices.map(\.action) == [.copyMessage, .gotIt])
         #expect(!consent.dismissable && consent.tone == .peach)
         #expect(MeetingWindowText.bannerCopy(.consent(message: " ")).detail == nil)
 
         let silent = MeetingWindowText.bannerCopy(.systemAudioSilent)
-        #expect(silent.title == "Utter can't hear the call")
+        #expect(silent.title == "Yapnip can't hear the call")
         #expect(silent.choices.map(\.title) == ["Fix"] && silent.dismissable && silent.tone == .warn)
 
         let at = now.addingTimeInterval(840)
@@ -132,15 +132,15 @@ import UtterCore
 
     @Test func theFooterSaysWhereTheMeetingIsKept() {
         #expect(MeetingWindowText.footer(MeetingFooterState(audioRetention: .days7))
-            == "Saved on this Mac · Audio kept 7 days · Utter can make mistakes.")
+            == "Saved on this Mac · Audio kept 7 days · Yapnip can make mistakes.")
         #expect(MeetingWindowText.footer(MeetingFooterState(audioRetention: .afterTranscript))
-            == "Saved on this Mac · Audio deleted once transcribed · Utter can make mistakes.")
+            == "Saved on this Mac · Audio deleted once transcribed · Yapnip can make mistakes.")
         #expect(MeetingWindowText.footer(MeetingFooterState(audioRetention: .keep))
-            == "Saved on this Mac · Audio kept until you delete it · Utter can make mistakes.")
+            == "Saved on this Mac · Audio kept until you delete it · Yapnip can make mistakes.")
         #expect(MeetingWindowText.footer(MeetingFooterState(audioRetention: .days30, audioDeleted: true))
-            == "Saved on this Mac · Audio deleted · Utter can make mistakes.")
+            == "Saved on this Mac · Audio deleted · Yapnip can make mistakes.")
         #expect(MeetingWindowText.footer(MeetingFooterState(audioRetention: .days7, gapAudioDeadline: now))
-            == "Saved on this Mac · Audio for transcript retries kept through \(HubFormat.shortDay(now)) · Utter can make mistakes.")
+            == "Saved on this Mac · Audio for transcript retries kept through \(HubFormat.shortDay(now)) · Yapnip can make mistakes.")
     }
 
     @Test func anExistingSummaryShowsItsCoverageAndUpdateFailure() {

@@ -227,10 +227,10 @@ import UtterCore
         #expect(!NotetakerPageText.canRunTest(testing))
 
         var blocked = ready
-        blocked.test = NotetakerTestResult(you: .working, them: .blocked("Turn on Utter under System Audio Recording Only"))
+        blocked.test = NotetakerTestResult(you: .working, them: .blocked("Turn on Yapnip under System Audio Recording Only"))
         #expect(NotetakerPageText.setupButton(.test, in: blocked) == "Test again")
         #expect(NotetakerPageText.testLine(.them, blocked.test.them)
-            == "Them: blocked. Turn on Utter under System Audio Recording Only")
+            == "Them: blocked. Turn on Yapnip under System Audio Recording Only")
         #expect(NotetakerPageText.testLine(.me, blocked.test.you) == "You: working")
         #expect(NotetakerPageText.testLine(.me, .untested) == nil)
         #expect(NotetakerPageText.setupProgress(Self.complete) == "4 of 4 done")

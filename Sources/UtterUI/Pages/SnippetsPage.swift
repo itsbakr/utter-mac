@@ -297,8 +297,8 @@ private struct SnippetsProblemBanner: View {
             Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 12, weight: .bold)).foregroundStyle(p.warn)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Utter can't read your snippets file").font(HubFont.headline).foregroundStyle(p.text)
-                Text("\(problem). Utter keeps the snippets it had; fix the file to edit them here.")
+                Text("\(AppIdentity.name) can't read your snippets file").font(HubFont.headline).foregroundStyle(p.text)
+                Text("\(problem). \(AppIdentity.name) keeps the snippets it had; fix the file to edit them here.")
                     .font(HubFont.subheadline).foregroundStyle(p.text2).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 8)

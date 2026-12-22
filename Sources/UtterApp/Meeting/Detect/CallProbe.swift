@@ -197,7 +197,7 @@ actor CallProbe {
     private typealias WindowNumberFunction = @convention(c) (AXUIElement, UnsafeMutablePointer<CGWindowID>) -> AXError
 
     /// `_AXUIElementGetWindow` is private: looked up once, and skipped when it is missing, so a macOS without it
-    /// leaves meeting windows without numbers (one on another Space then reads as gone) instead of keeping Utter
+    /// leaves meeting windows without numbers (one on another Space then reads as gone) instead of keeping Yapnip
     /// from launching.
     private static let windowNumberFunction: WindowNumberFunction? = MeetingAppDetection.symbol("_AXUIElementGetWindow")
         .map { unsafeBitCast($0, to: WindowNumberFunction.self) }

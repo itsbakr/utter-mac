@@ -25,7 +25,7 @@ struct ComponentSheet: View {
             }
             HStack(alignment: .top, spacing: 16) {
                 LibraryHero(eyebrow: "Snippets", symbol: "text.badge.plus", headline: "The stuff you shouldn't have to re-type",
-                            message: "Say a short trigger and Utter types the whole thing, word for word.",
+                            message: "Say a short trigger and \(AppIdentity.name) types the whole thing, word for word.",
                             caption: "Wispr Flow, CSV or JSON") {
                     Button {} label: { HubButtonLabel("Add new", symbol: "plus") }.buttonStyle(.hubProminent)
                     Button {} label: { HubButtonLabel("Import", symbol: "square.and.arrow.down", menu: true) }.buttonStyle(.hubBordered)

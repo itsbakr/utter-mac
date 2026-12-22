@@ -64,7 +64,7 @@ extension DictationCoordinator {
         take.record.whisperModel = assembly.model
         if take.cancelledByUser { return cancelledWhileProcessing(take, recorded: recorded, rawText: assembly.text) }
 
-        // Voice commands (SPEC 14.1), in dictation and Command Mode: "Utter, start notes" inserts nothing, makes no
+        // Voice commands (SPEC 14.1), in dictation and Command Mode: "Yapnip, start notes" inserts nothing, makes no
         // cleanup call and leaves no history row, as a blocked take.
         if let meeting, let command = VoiceCommand.match(assembly.text) {
             preparation.cancel()

@@ -42,22 +42,22 @@ for arg in "$@"; do
   esac
 done
 
-swift build -c "$CONFIG" --scratch-path "$SCRATCH" --product Utter
+swift build -c "$CONFIG" --scratch-path "$SCRATCH" --product "$APP_NAME"
 # This toolchain puts products in <scratch>/out/Products/<Config>, so always ask SwiftPM.
 BIN="$(swift build -c "$CONFIG" --scratch-path "$SCRATCH" --show-bin-path)"
 
 APP="${UTTER_OUTPUT_DIR:-dist}/$APP_NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN/Utter" "$APP/Contents/MacOS/$APP_NAME"
+cp "$BIN/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
 # Release builds drop local symbols (about half the executable); signing below re-seals the binary.
 if [[ $CONFIG == release ]]; then xcrun strip -x "$APP/Contents/MacOS/$APP_NAME" 2>/dev/null; fi
 # Bundle.module looks for the resource bundles in Contents/Resources.
-cp -R "$BIN/Utter_UtterCore.bundle" "$BIN/Utter_UtterApp.bundle" "$APP/Contents/Resources/"
+cp -R "$BIN/${APP_NAME}_UtterCore.bundle" "$BIN/${APP_NAME}_UtterApp.bundle" "$APP/Contents/Resources/"
 # SwiftPM derives resource identifiers from the checkout folder. Keep workspace names out of the app.
 for module in UtterCore UtterApp; do
   plutil -replace CFBundleIdentifier -string "$BUNDLE_ID.$module.resources" \
-    "$APP/Contents/Resources/Utter_$module.bundle/Contents/Info.plist"
+    "$APP/Contents/Resources/${APP_NAME}_$module.bundle/Contents/Info.plist"
 done
 # Include third-party license texts in the distribution before signing.
 cp LICENSE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
@@ -93,23 +93,19 @@ APP_SIZE="$(du -sh "$APP" | awk '{print $1}')"
 echo "Built $APP ($CONFIG): executable $EXE_BYTES bytes, bundle $APP_SIZE."
 
 INSTALLED="$HOME/Applications/$APP_NAME.app"
-EXE_PATTERN="/$APP_NAME.app/Contents/MacOS/$APP_NAME"
+EXE_PATTERN="/$APP_NAME[.]app/Contents/MacOS/$APP_NAME"
 
 # Two running copies would both record and paste every take, so any copy (installed or dist) quits first.
-# AppleScript needs Automation permission; pkill is the fallback.
+# If Automation permission is missing or the app has unsaved work, stop before replacing it.
 quit_running() {
   pgrep -f "$EXE_PATTERN" >/dev/null || return 0
   osascript -e "if application id \"$BUNDLE_ID\" is running then tell application id \"$BUNDLE_ID\" to quit" >/dev/null 2>&1 || true
-  for _ in $(seq 30); do
+  for _ in $(seq 50); do
     pgrep -f "$EXE_PATTERN" >/dev/null || return 0
     sleep 0.1
   done
-  pkill -TERM -f "$EXE_PATTERN" 2>/dev/null || true
-  for _ in $(seq 30); do
-    pgrep -f "$EXE_PATTERN" >/dev/null || return 0
-    sleep 0.1
-  done
-  echo "NOTE: a running $APP_NAME did not quit." >&2
+  echo "Quit $APP_NAME and run this command again. The running copy did not quit." >&2
+  return 1
 }
 
 if [[ $INSTALL == 1 || $OPEN == 1 ]]; then quit_running; fi

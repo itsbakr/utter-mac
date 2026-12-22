@@ -20,7 +20,7 @@ actor AppleSpeechTranscriber: LocalTranscriber {
             checkedAt = .now
             return .unsupported
         }
-        // A model installed by another app can already be usable even before Utter reserves the locale.
+        // A model installed by another app can already be usable even before Yapnip reserves the locale.
         let installed = await SpeechTranscriber.installedLocales.contains(locale)
         installedLocale = installed ? locale : nil
         checkedAt = .now

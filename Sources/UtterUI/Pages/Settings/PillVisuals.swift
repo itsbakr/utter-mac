@@ -1,4 +1,5 @@
 import SwiftUI
+import UtterCore
 
 // The pill and the resting bar in the Warm style (DESIGN 2.8, 8.19, 8.20). Value driven: the app's pill panel feeds
 // them live levels and the elapsed time; Settings and the render tool draw them from fixed values.
@@ -348,8 +349,8 @@ public struct RestingBarState: Sendable, Equatable {
 
     /// The bar as VoiceOver reads it.
     public var accessibilityLabel: String {
-        if paused { return "Utter is paused" }
-        return clickToDictate ? "Utter. Click to dictate hands-free" : "Utter. Hold the trigger key to dictate"
+        if paused { return "\(AppIdentity.name) is paused" }
+        return clickToDictate ? "\(AppIdentity.name). Click to dictate hands-free" : "\(AppIdentity.name). Hold the trigger key to dictate"
     }
 }
 
@@ -402,7 +403,7 @@ public struct RestingBar: View {
                 Image(systemName: "pause.fill").font(.system(size: 10, weight: .bold)).foregroundStyle(HubPillInk.warn)
                     .frame(width: 24, height: 24)
                     .background(Circle().fill(Color.white.opacity(0.10)))
-                Text("Utter is paused").font(.system(size: 12, weight: .semibold)).foregroundStyle(HubPillInk.text)
+                Text("\(AppIdentity.name) is paused").font(.system(size: 12, weight: .semibold)).foregroundStyle(HubPillInk.text)
                 Button(action: onResume) {
                     Text("Resume").font(.system(size: 11.5, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).frame(height: 22)

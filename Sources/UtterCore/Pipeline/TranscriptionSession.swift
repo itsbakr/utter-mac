@@ -105,12 +105,12 @@ public actor TranscriptionSession {
         return assembly(arrived.keys.sorted().compactMap { arrived[$0] }, postReleaseMs: 0)
     }
 
-    /// Waits until every chunk submitted so far has finished (utter-cli uses it to time the tail alone).
+    /// Waits until every chunk submitted so far has finished (yapnip-cli uses it to time the tail alone).
     public func drain() async {
         for task in tasks.values { _ = try? await task.value }
     }
 
-    /// Retry, Undo and utter-cli: plans chunks offline and runs them like a live take.
+    /// Retry, Undo and yapnip-cli: plans chunks offline and runs them like a live take.
     public static func transcribe(_ audio: PCMAudio, transcriber: any TranscriptionService, quota: QuotaTracker,
                                   config: PipelineConfig, glossaryPrompt: String?) async throws -> TranscriptAssembly {
         let session = TranscriptionSession(takeID: TakeID(), transcriber: transcriber, quota: quota, config: config,

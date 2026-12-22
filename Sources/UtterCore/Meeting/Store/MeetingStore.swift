@@ -247,7 +247,7 @@ public actor MeetingStore: TranscriptStore, NotesStore, LLMJobStore {
         if erased { truncateWAL() }
     }
 
-    /// Saves My thoughts (the user's text, never rewritten by Utter), their line stamps and the next line number.
+    /// Saves My thoughts (the user's text, never rewritten by Yapnip), their line stamps and the next line number.
     /// Bumps the revision and refreshes the search entry when the body changed. Throws `notFound` when the meeting
     /// has no row.
     public func saveNotes(_ notes: MeetingNotes) throws {

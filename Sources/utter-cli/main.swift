@@ -6,19 +6,19 @@ import UtterCore
 // Exit codes: 0 success, 2 usage, 3 missing key, 4 API failure. The key is never printed.
 
 let usage = """
-    usage: utter-cli transcribe <file>... [--style general|code|aiChat|chat|email|raw] [--styles S1,S2,...]
+    usage: yapnip-cli transcribe <file>... [--style general|code|aiChat|chat|email|raw] [--styles S1,S2,...]
                                           [--bundle-id ID] [--domain D]
                                           [--model turbo|v3] [--format flac|wav] [--no-llm] [--dictionary path.json]
                                           [--snippets path.json] [--runs N] [--json]
                                           [--realtime [--progressive on|off|both] [--max-token-ratio R]]
-           utter-cli clean "<text>" [--style S] [--bundle-id ID] [--dictionary path.json] [--snippets path.json]
+           yapnip-cli clean "<text>" [--style S] [--bundle-id ID] [--dictionary path.json] [--snippets path.json]
                                     [--no-llm] [--json]
-           utter-cli command --selection "<text>" "<instruction>" [--bundle-id ID] [--json]
-           utter-cli command "<instruction>" [--json]
-           utter-cli prompt-size [--style S] [--dictionary path.json]
+           yapnip-cli command --selection "<text>" "<instruction>" [--bundle-id ID] [--json]
+           yapnip-cli command "<instruction>" [--json]
+           yapnip-cli prompt-size [--style S] [--dictionary path.json]
            (transcribe, clean, command and prompt-size also take --prompts DIR: prompt files there replace the bundled ones)
-           utter-cli test-key
-           utter-cli version
+           yapnip-cli test-key
+           yapnip-cli version
     """ + MeetingCliCommand.usage.map { "\n       " + $0 }.joined()
 
 struct Failure: Error {

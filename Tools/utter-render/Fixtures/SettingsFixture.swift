@@ -39,7 +39,7 @@ extension RenderFixture {
         // The sidebar says what is missing, as the app's does
         var attention = sidebar
         attention.status = HubStatus(.attention, "Needs Accessibility")
-        attention.problem = HubProblem("Utter can't hear the trigger key", detail: "Open Permissions",
+        attention.problem = HubProblem("\(AppIdentity.name) can't hear the trigger key", detail: "Open Permissions",
                                        route: .settings(.permissions))
         jobs.append(RenderJob(name: "proof-settings-permissions-missing", size: HubLayout.defaultWindow, section: .settings,
                               sidebar: attention, view: await settingsPage(.permissions, data: missing)))

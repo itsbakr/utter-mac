@@ -370,7 +370,7 @@ struct MeetingWindowAnswerCardView: View {
                 answer
             case .sourcesUnchecked:
                 HubChip("Sources could not be checked", symbol: "exclamationmark.triangle.fill", tone: .warn)
-                    .help("The answer cites times, but Utter couldn't find its quotes there. Check the transcript")
+                    .help("The answer cites times, but \(AppIdentity.name) couldn't find its quotes there. Check the transcript")
                 answer
             case .answered:
                 answer

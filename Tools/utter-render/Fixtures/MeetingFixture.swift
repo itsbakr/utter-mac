@@ -212,7 +212,7 @@ private struct MeetingPillSheet: View {
                     GridRow {
                         scene("Mic muted", "You're left out of the notes until you unmute",
                               state: MeetingPillState(micMuted: true), levels: TrackLevels(me: 0, them: 0.7))
-                        scene("Call audio silent", "Amber edge: Utter can't hear the call",
+                        scene("Call audio silent", "Amber edge: \(AppIdentity.name) can't hear the call",
                               state: MeetingPillState(systemAudioSilent: true), levels: TrackLevels(me: 0.5, them: 0))
                     }
                 }
@@ -276,7 +276,7 @@ private enum WindowFixtureSamples {
     static let meetingID = MeetingID(uuidString: "6F1C2B9A-3D4E-4F50-8A61-7B8C9D0E1F20") ?? MeetingID()
     static let title = "Photo show planning"
     static let app = CallApp(bundleID: "com.apple.FaceTime", name: "FaceTime")
-    static let consentMessage = "Is everyone comfortable with me using Utter to record and transcribe our call?"
+    static let consentMessage = "Is everyone comfortable with me using \(AppIdentity.name) to record and transcribe our call?"
 
     static let earlyNotes = "- Saturday schedule\n- map ready?"
     static let notes = """

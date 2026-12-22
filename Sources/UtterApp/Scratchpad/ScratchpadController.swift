@@ -145,7 +145,7 @@ final class ScratchpadController {
     }
 
     /// "Delete history and notes" (Settings > Privacy): closes every note window and removes every note, the
-    /// trash and what Utter remembered about them, for good.
+    /// trash and what Yapnip remembered about them, for good.
     func deleteAll() throws {
         for editor in editors.values { editor.closeWithoutDiscarding() }
         try store.deleteAll()
@@ -231,7 +231,7 @@ final class ScratchpadController {
         setMark(mark, for: id)
     }
 
-    /// Hands focus back to the last app before Utter, then pastes the note at its cursor, as History's Insert does.
+    /// Hands focus back to the last app before Yapnip, then pastes the note at its cursor, as History's Insert does.
     func insert(_ text: String, from id: UUID) {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, let target = frontmost.last else { return }
         guard frontmost.activateLast() else {
@@ -331,7 +331,7 @@ final class ScratchpadController {
         if recorder.isRecording { recordShortcut(false) } else { applyShortcut() }
     }
 
-    /// Every Utter chord is off while a chord recorder listens: the new note one here and, through
+    /// Every Yapnip chord is off while a chord recorder listens: the new note one here and, through
     /// `pauseTapChords`, the event tap's. Pressing one then reaches the recorder, which refuses it, instead of
     /// running. The Settings recorder calls this; "Change" here does it itself.
     func pauseChords(_ paused: Bool) {

@@ -125,7 +125,7 @@ public enum HubSettingsPane: String, CaseIterable, Identifiable, Sendable, Codab
     }
 }
 
-/// Where to open the Hub. Pill notices, the menu bar, Home rows and Teach Utter link here.
+/// Where to open the Hub. Pill notices, the menu bar, Home rows and Teach Yapnip link here.
 public enum HubRoute: Hashable, Sendable {
     case home
     case insights

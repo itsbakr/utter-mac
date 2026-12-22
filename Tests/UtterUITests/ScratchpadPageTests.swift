@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 /// The Scratchpad page and note editor logic: row times, previews, to-dos, the subtitle, and the Polish review
-/// paragraphs and counts. The views are checked by utter-render. All note text here is made up.
+/// paragraphs and counts. The views are checked by yapnip-render. All note text here is made up.
 @Suite struct ScratchpadTextTests {
     private let calendar = Calendar(identifier: .gregorian)
     /// Monday 30 November 2026, 3:52 PM in the test's calendar.

@@ -61,7 +61,7 @@ struct DictionaryWordSheet: View {
 
     /// "Used 18 times · last used today · from Wispr Flow", or what adding does.
     private var subtitle: String {
-        guard let original else { return "Utter spells it your way in every app, from your next take." }
+        guard let original else { return "\(AppIdentity.name) spells it your way in every app, from your next take." }
         var parts = [DictionaryText.uses(original.useCount)]
         if original.lastUsed != nil { parts.append("last used " + DictionaryText.lastUsed(original.lastUsed, now: now).lowercased()) }
         parts.append("from " + DictionaryText.sourceLabel(original.source))

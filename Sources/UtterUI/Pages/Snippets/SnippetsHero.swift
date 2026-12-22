@@ -19,7 +19,7 @@ struct SnippetsHero: View {
     var body: some View {
         LibraryHero(eyebrow: "Snippets", symbol: HubSection.snippets.symbol,
                     headline: "The stuff you shouldn't have to re-type",
-                    message: "Say a short trigger and Utter types the whole thing, word for word.",
+                    message: "Say a short trigger and \(AppIdentity.name) types the whole thing, word for word.",
                     caption: "Wispr Flow, CSV or JSON") {
             Button(action: onAdd) { HubButtonLabel("Add new", symbol: "plus") }
                 .buttonStyle(.hubProminent)

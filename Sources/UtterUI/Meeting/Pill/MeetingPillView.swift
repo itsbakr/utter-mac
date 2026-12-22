@@ -57,7 +57,7 @@ public struct MeetingPillView: View {
         }
         .fixedSize()
         .help(state.captureProblem ? "Check recording in the notes window"
-              : state.systemAudioSilent ? "Utter can't hear the call. Click to open the notes"
+              : state.systemAudioSilent ? "\(AppIdentity.name) can't hear the call. Click to open the notes"
               : "Taking notes: violet is you, peach is the call. Click to open the notes")
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Self.accessibilityLabel(state, elapsed: meter.elapsed))

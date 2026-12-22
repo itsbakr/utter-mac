@@ -1,7 +1,7 @@
-// utter-render: draws every Hub page in light and dark from a synthetic fixture and writes PNGs, without
-// launching Utter. Pages render at the default window, 1180 x 780 pt at 2x.
+// yapnip-render: draws every Hub page in light and dark from a synthetic fixture and writes PNGs, without
+// launching Yapnip. Pages render at the default window, 1180 x 780 pt at 2x.
 //
-// Usage: utter-render <output folder> [--only home,insights,...] [--scale 2]
+// Usage: yapnip-render <output folder> [--only home,insights,...] [--scale 2]
 //   Names: the sections (home, insights, history, notetaker, dictionary, snippets, styles, scratchpad, settings);
 //   history-empty; the proofs (proof-home-min, proof-home-empty, proof-insights-min, proof-insights-week,
 //   proof-insights-long, proof-insights-pin, proof-insights-empty, proof-history-long, proof-history-oneword,
@@ -29,13 +29,13 @@ while let argument = arguments.next() {
     case "--only": only = arguments.next().map { Set($0.split(separator: ",").map(String.init)) }
     case "--scale": scale = arguments.next().flatMap(Double.init).map { CGFloat($0) } ?? 2
     case "-h", "--help":
-        print("Usage: utter-render <output folder> [--only name,name] [--scale 2]")
+        print("Usage: yapnip-render <output folder> [--only name,name] [--scale 2]")
         exit(0)
     default: output = argument
     }
 }
 guard let output else {
-    FileHandle.standardError.write(Data("Usage: utter-render <output folder> [--only name,name] [--scale 2]\n".utf8))
+    FileHandle.standardError.write(Data("Usage: yapnip-render <output folder> [--only name,name] [--scale 2]\n".utf8))
     exit(2)
 }
 
@@ -44,7 +44,7 @@ let outputURL = URL(fileURLWithPath: output, isDirectory: true)
 try FileManager.default.createDirectory(at: outputURL, withIntermediateDirectories: true)
 // The brand icon from the repository: Tools/utter-render/main.swift is two folders below the root.
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-let brandIcon = NSImage(contentsOf: root.appendingPathComponent("Assets/Brand/utter-icon-1024.png"))
+let brandIcon = NSImage(contentsOf: root.appendingPathComponent("Assets/Brand/yapnip-icon-1024.png"))
 
 let fixture = try RenderFixture()
 defer { fixture.cleanUp() }

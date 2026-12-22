@@ -49,7 +49,7 @@ import Testing
 
         var footer = Self.input()
         footer.footer = true
-        #expect(MeetingExport.markdown(footer, timeZone: Self.utc) == expected + "\nNotes taken with Utter\n")
+        #expect(MeetingExport.markdown(footer, timeZone: Self.utc) == expected + "\nNotes taken with Yapnip\n")
     }
 
     @Test func summaryOnlyCopyLeavesNotesAndTranscriptOut() {
@@ -168,7 +168,7 @@ import Testing
         let all = MeetingExport.markdown(try await store.exportInput(meeting.id, footer: true), timeZone: Self.utc)
         #expect(all.contains("## My thoughts\n- ship annual plan first"))
         #expect(all.contains("## Summary\nEdited text") && !all.contains("Generated text"))
-        #expect(all.contains("## Transcript\n[00:04] **Them:** Thanks for joining.\n\nNotes taken with Utter\n"))
+        #expect(all.contains("## Transcript\n[00:04] **Them:** Thanks for joining.\n\nNotes taken with Yapnip\n"))
         #expect(all.contains("- [ ] **You:** Send the revised quote"))
 
         let summary = MeetingExport.markdown(try await store.exportInput(meeting.id, includeNotes: false, includeTranscript: false,

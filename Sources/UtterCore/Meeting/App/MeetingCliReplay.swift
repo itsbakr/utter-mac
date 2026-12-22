@@ -1,6 +1,6 @@
 import Foundation
 
-// What `utter-cli meeting replay` and `meeting summarize` report: every Groq call, the chunks, the transcript with
+// What `yapnip-cli meeting replay` and `meeting summarize` report: every Groq call, the chunks, the transcript with
 // each line's lag, a check against the turn times of a synthetic meeting, and the summary. The tool fills these
 // values; their text and JSON forms live here so they can be tested.
 

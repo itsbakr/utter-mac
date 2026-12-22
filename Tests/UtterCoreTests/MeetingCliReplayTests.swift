@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import UtterCore
 
-/// `utter-cli meeting replay`'s pure parts: the call lines, the chunk plan, the turn check against a synthetic
+/// `yapnip-cli meeting replay`'s pure parts: the call lines, the chunk plan, the turn check against a synthetic
 /// meeting's turns, the transcript lines with their lag, and the report's text and JSON.
 @Suite struct MeetingCliReplayTests {
     private let meetingID = MeetingID()
@@ -94,7 +94,7 @@ import Testing
             samples += Self.tone(seconds: Double(3 + index % 4)) + Self.silence(seconds: 0.3 + Double(index % 3) * 0.4)
         }
         let plan = MeetingCliReplayPlan(meetingID: meetingID, tracks: [.them: PCMAudio(samples: samples)])
-        let folder = FileManager.default.temporaryDirectory.appending(path: "utter-cli-plan-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appending(path: "yapnip-cli-plan-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         let files = MeetingFiles(base: folder)
         try files.ensureFolder(meetingID)

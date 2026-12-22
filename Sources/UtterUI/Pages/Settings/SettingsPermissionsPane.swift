@@ -39,13 +39,13 @@ struct SettingsPermissionsPane: View {
     private var summary: some View {
         let missing = data.missing
         let ok = missing.isEmpty && data.hotkeyRunning
-        let title = ok ? "Utter has what it needs"
+        let title = ok ? "\(AppIdentity.name) has what it needs"
             : missing.isEmpty ? "The trigger key is not listening"
-            : missing.count == 1 ? "Utter needs \(SettingsText.permissionTitle(missing[0]))"
-            : "Utter needs \(missing.count) permissions"
+            : missing.count == 1 ? "\(AppIdentity.name) needs \(SettingsText.permissionTitle(missing[0]))"
+            : "\(AppIdentity.name) needs \(missing.count) permissions"
         let detail = ok
-            ? "Checked \(HubFormat.relative(data.checkedAt, to: now)). If one goes missing, Utter checks every 2 seconds and starts again once allowed."
-            : data.hotkeyProblem ?? "Allow it below. Utter checks every 2 seconds and starts again once allowed."
+            ? "Checked \(HubFormat.relative(data.checkedAt, to: now)). If one goes missing, \(AppIdentity.name) checks every 2 seconds and starts again once allowed."
+            : data.hotkeyProblem ?? "Allow it below. \(AppIdentity.name) checks every 2 seconds and starts again once allowed."
         return HStack(spacing: 14) {
             IconTile(ok ? "checkmark.shield.fill" : "exclamationmark.shield.fill", tile: ok ? .mint : .amber, size: 40, glyph: 19)
             VStack(alignment: .leading, spacing: 2) {
@@ -67,7 +67,7 @@ struct SettingsPermissionsPane: View {
     private var secureInput: some View {
         let holder = data.secureInputHolder
         return InfoCard(symbol: "lock.fill", tile: .rose, title: "Secure input",
-                        text: "When another app turns on secure input, macOS hides keys from every app. Utter pauses, "
+                        text: "When another app turns on secure input, macOS hides keys from every app. \(AppIdentity.name) pauses, "
                             + "copies the take, and the pill names the app.",
                         status: holder == nil ? ("Off right now", "checkmark", .good) : ("On in \(holder ?? "")", "lock.fill", .warn),
                         foot: holder == nil ? "No app holds it now" : "Takes are copied until \(holder ?? "it") lets go")
@@ -85,7 +85,7 @@ struct SettingsPermissionsPane: View {
     }
 }
 
-/// One permission: tile, status chip, name, why Utter needs it, a well with proof that it works (or the steps
+/// One permission: tile, status chip, name, why Yapnip needs it, a well with proof that it works (or the steps
 /// to allow it), and the System Settings link.
 private struct PermissionCard: View {
     @Environment(\.hubPalette) private var p
@@ -172,9 +172,9 @@ private struct PermissionCard: View {
     private var steps: String {
         switch permission {
         case .microphone: state == .askable ? "Click Allow, then OK in the macOS prompt."
-            : "In Privacy & Security › Microphone, turn on Utter."
-        case .accessibility: "In Privacy & Security › Accessibility, turn on Utter."
-        case .inputMonitoring: "In Privacy & Security › Input Monitoring, turn on Utter."
+            : "In Privacy & Security › Microphone, turn on \(AppIdentity.name)."
+        case .accessibility: "In Privacy & Security › Accessibility, turn on \(AppIdentity.name)."
+        case .inputMonitoring: "In Privacy & Security › Input Monitoring, turn on \(AppIdentity.name)."
         }
     }
 

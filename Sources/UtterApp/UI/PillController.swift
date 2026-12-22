@@ -469,7 +469,7 @@ final class PillPanel: NSPanel {
     override var canBecomeMain: Bool { false }
 }
 
-/// Accepts the first click so Stop, Cancel and Undo work without activating Utter, and reports the pointer
+/// Accepts the first click so Stop, Cancel and Undo work without activating Yapnip, and reports the pointer
 /// entering and leaving the capsule through a tracking area (SwiftUI hover is unreliable in a panel that never
 /// becomes key). The area is the capsule, not the shadow margin, so the bar only opens when the pointer is on it.
 final class PillHostingView: NSHostingView<PillView> {

@@ -1,7 +1,7 @@
 import Foundation
 import Synchronization
 
-/// What progressive cleanup did for one take (History log line, utter-cli).
+/// What progressive cleanup did for one take (History log line, yapnip-cli).
 public struct ProgressiveReport: Sendable, Equatable {
     /// Why release ran one full cleanup instead of the tail alone.
     public enum Fallback: String, Sendable, Equatable {

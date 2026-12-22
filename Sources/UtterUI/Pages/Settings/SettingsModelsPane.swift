@@ -2,7 +2,7 @@ import SwiftUI
 import UtterCore
 
 /// Settings > Models (DESIGN 10.5): the Groq key with Test, the speech model and upload format, cleanup switches,
-/// usage on Groq's day and the limits Utter keeps to.
+/// usage on Groq's day and the limits Yapnip keeps to.
 struct SettingsModelsPane: View {
     @Environment(\.hubPalette) private var p
     @Environment(\.hubViewport) private var viewport
@@ -142,7 +142,7 @@ private struct GroqKeyCard: View {
         let status = SettingsText.keyStatus(state)
         SettingsFormCard("Groq API key") {
             SettingsRow("key.fill", tile: .amber, title: "Personal key",
-                        detail: state.keychainDenied ? "The Keychain did not hand Utter the key. Paste it again."
+                        detail: state.keychainDenied ? "The Keychain did not hand \(AppIdentity.name) the key. Paste it again."
                             : state.hasKey ? "In your Keychain, sent only to Groq" : "Free at console.groq.com, kept in your Keychain",
                         warning: state.keychainDenied) {
                 HStack(spacing: 8) {
@@ -296,7 +296,7 @@ private struct GroqUsage: View {
     }
 }
 
-/// Edit limits: every request, token and audio limit Utter keeps to, lean mode, and the free plan defaults.
+/// Edit limits: every request, token and audio limit Yapnip keeps to, lean mode, and the free plan defaults.
 private struct LimitsEditor: View {
     @Environment(\.hubPalette) private var p
     @Binding var limits: QuotaLimits
@@ -306,7 +306,7 @@ private struct LimitsEditor: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Limits").font(HubFont.title3).foregroundStyle(p.text)
-                Text("Utter stays under these. The defaults are Groq's free plan, per model.")
+                Text("\(AppIdentity.name) stays under these. The defaults are Groq's free plan, per model.")
                     .font(HubFont.callout).foregroundStyle(p.text2)
             }
             VStack(spacing: 0) {

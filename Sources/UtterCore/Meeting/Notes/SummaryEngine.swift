@@ -1169,7 +1169,7 @@ public actor SummaryEngine {
 
     // MARK: - Text
 
-    /// One line, single spaces, no list marker, and no em or en dashes (Utter's writing never uses them): a long dash
+    /// One line, single spaces, no list marker, and no em or en dashes (Yapnip's writing never uses them): a long dash
     /// becomes a comma, and an en dash or any of the other hyphens models write (non-breaking, figure, minus) a plain
     /// hyphen.
     static func tidy(_ text: String) -> String {

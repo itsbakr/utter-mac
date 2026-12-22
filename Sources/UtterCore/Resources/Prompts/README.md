@@ -20,7 +20,7 @@ Two sets of prompts live here. This README and `meeting/README.md` are the only 
 - Command Mode into a terminal: one extra line asks for plain text on a single line.
 - Scratchpad Polish: system message = `polish.md` alone; user message = the optional dictionary line, then `<note>...</note>` (SPEC 9.13). `ScratchpadPolish` loads it, not `PromptLibrary`.
 
-Sizes (Qwen3.8 tokenizer): base 715, default 44, code 115, chat_ai 75, slack 67, email 76, command_mode 193. The chat template adds 17 tokens per call. Use `swift run utter-cli prompt-size --style general --dictionary Sources/UtterCore/Resources/Seeds/dictionary_seed.txt` to estimate the overhead with the bundled terms. Omitting `--dictionary` can load your installed dictionary.
+Sizes (Qwen3.8 tokenizer): base 715, default 44, code 115, chat_ai 75, slack 67, email 76, command_mode 193. The chat template adds 17 tokens per call. Use `swift run yapnip-cli prompt-size --style general --dictionary Sources/UtterCore/Resources/Seeds/dictionary_seed.txt` to estimate the overhead with the bundled terms. Omitting `--dictionary` can load your installed dictionary.
 
 ## User message
 
@@ -51,9 +51,9 @@ Literal `<transcript>`, `<dictionary>`, `<selected_text>`, `<instruction>` and `
 
 ## Request
 
-`POST https://api.groq.com/openai/v1/chat/completions` with `model: qwen/qwen3.8-27b`, `temperature: 0`, `reasoning_effort: "none"`, `stream: false` and `max_completion_tokens = min(4096, max(400, 2 x estimated transcript tokens))`. Every request sends a normal User-Agent (`Utter/<version> (macOS)`), because Groq's Cloudflare front blocks some default client User-Agents.
+`POST https://api.groq.com/openai/v1/chat/completions` with `model: qwen/qwen3.8-27b`, `temperature: 0`, `reasoning_effort: "none"`, `stream: false` and `max_completion_tokens = min(4096, max(400, 2 x estimated transcript tokens))`. Every request sends a normal User-Agent (`Yapnip/<version> (macOS)`), because Groq's Cloudflare front blocks some default client User-Agents.
 
-Utter budgets Qwen cleanup against the configured request and token limits. The free-plan defaults are 10 requests and 8,000 tokens per minute, and 100 requests and 200,000 tokens per day. The provider can also enforce an input-token limit. On HTTP 429 the dictation pipeline inserts the rules-pass fallback.
+Yapnip budgets Qwen cleanup against the configured request and token limits. The free-plan defaults are 10 requests and 8,000 tokens per minute, and 100 requests and 200,000 tokens per day. The provider can also enforce an input-token limit. On HTTP 429 the dictation pipeline inserts the rules-pass fallback.
 
 ## What the app does around the prompts
 
@@ -64,7 +64,7 @@ Utter budgets Qwen cleanup against the configured request and token limits. The 
 
 ## Meeting prompts
 
-Notetaker's prompts (`docs/SPEC.md` section 14). They are written for Utter. `MeetingPrompts.load` reads a file from `meeting/`, trims it and sends it as the system message; each artifact records the file's version (`MeetingPrompts.version`, a hash of the text). `meeting/README.md` has the summary prompts' user messages, answer shapes and follow-ups in full.
+Notetaker's prompts (`docs/SPEC.md` section 14). They are written for Yapnip. `MeetingPrompts.load` reads a file from `meeting/`, trims it and sends it as the system message; each artifact records the file's version (`MeetingPrompts.version`, a hash of the text). `meeting/README.md` has the summary prompts' user messages, answer shapes and follow-ups in full.
 
 What every meeting prompt shares:
 

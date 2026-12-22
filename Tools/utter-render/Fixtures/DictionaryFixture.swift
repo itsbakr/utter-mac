@@ -3,7 +3,7 @@ import UtterCore
 import UtterUI
 
 extension RenderFixture {
-    /// Dictionary: Synthetic words (the sidebar's count), two Teach Utter suggestions, the fix count read from
+    /// Dictionary: Synthetic words (the sidebar's count), two Teach Yapnip suggestions, the fix count read from
     /// the fixture history through `HistoryStore.insights`, as the app does. One word is selected.
     func dictionaryPage() async -> AnyView {
         AnyView(DictionaryPage(data: await dictionaryData(), search: HubPageSearch(text: .constant(""), prompt: "Search words"),

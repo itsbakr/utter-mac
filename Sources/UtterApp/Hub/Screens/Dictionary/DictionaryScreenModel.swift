@@ -120,7 +120,7 @@ final class DictionaryScreenModel {
                 entries.append(DictionaryEntry(term: term, heardAs: variants, starred: draft.starred, source: .manual))
             }
         }
-        guard saved else { return "Could not save the dictionary. Check that Utter's folder can be written." }
+        guard saved else { return "Could not save the dictionary. Check that \(AppIdentity.name)'s folder can be written." }
         show(DictionaryNotice(draft.isNew ? "Added \u{201C}\(term)\u{201D}" : "Saved \u{201C}\(term)\u{201D}"))
         if draft.isNew { context.hub.refresh() }
         return nil
@@ -164,7 +164,7 @@ final class DictionaryScreenModel {
         }
     }
 
-    // MARK: Teach Utter
+    // MARK: Teach Yapnip
 
     func accept(_ suggestion: LearnSuggestion, context: HubContext) -> Bool {
         guard problem == nil else { return false }

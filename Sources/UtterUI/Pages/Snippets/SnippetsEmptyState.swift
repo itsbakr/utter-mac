@@ -13,7 +13,7 @@ struct SnippetsEmptyState: View {
     var body: some View {
         HubEmptyState(
             "The stuff you shouldn't have to re-type",
-            message: "Say a short trigger in any app and Utter types the whole text, word for word. Bring yours from Wispr Flow, a CSV or a JSON file.",
+            message: "Say a short trigger in any app and \(AppIdentity.name) types the whole text, word for word. Bring yours from Wispr Flow, a CSV or a JSON file.",
             primary: primary, secondary: secondary, startersTitle: "Try a sample snippet", starters: starters
         ) {
             SnippetEmptyArt()

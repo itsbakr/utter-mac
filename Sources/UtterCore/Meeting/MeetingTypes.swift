@@ -463,7 +463,7 @@ public struct LineStamp: Codable, Sendable, Equatable {
     }
 }
 
-/// One row of `notes`: the user's own text, never rewritten by Utter.
+/// One row of `notes`: the user's own text, never rewritten by Yapnip.
 public struct MeetingNotes: Codable, Sendable, Equatable {
     public var meetingID: MeetingID
     /// Markdown as typed.
@@ -964,7 +964,7 @@ public struct AudioProcessInfo: Sendable, Equatable, Hashable {
     }
 }
 
-/// The HAL process list at one moment (`CallMonitor`), Utter's own process already removed.
+/// The HAL process list at one moment (`CallMonitor`), Yapnip's own process already removed.
 public struct AudioProcessSnapshot: Sendable, Equatable {
     public var at: Date
     public var processes: [AudioProcessInfo]

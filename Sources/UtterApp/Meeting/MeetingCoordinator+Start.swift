@@ -263,24 +263,24 @@ extension MeetingCoordinator {
                                    for live: LiveMeeting) {
         let storage: String? = switch health.storage {
         case .filesRemoved: "The meeting’s audio files are missing"
-        case .syncFailed: "Utter couldn’t confirm that the meeting audio reached your disk"
-        case .finalSizeFailed: "Utter couldn’t finish saving the meeting’s audio files"
+        case .syncFailed: "\(AppIdentity.name) couldn’t confirm that the meeting audio reached your disk"
+        case .finalSizeFailed: "\(AppIdentity.name) couldn’t finish saving the meeting’s audio files"
         case .writeFailing: "Some meeting audio couldn’t be saved"
         case let .low(minutes): "Disk space is low. About \(minutes) min of recording fits"
         case nil: nil
         }
         let mic: String? = switch health.mic {
         case .notAllowed: "Microphone access is off. Your voice isn’t being recorded"
-        case .notRunning, .silent: "Utter isn’t hearing your microphone"
+        case .notRunning, .silent: "\(AppIdentity.name) isn’t hearing your microphone"
         case nil: nil
         }
         let system: String? = switch health.systemAudio {
         case .denied: "System Audio Recording is off. Only your microphone is recorded"
-        case .silent: "Utter isn’t hearing the call audio"
+        case .silent: "\(AppIdentity.name) isn’t hearing the call audio"
         case .ok, .off: nil
         }
         let lostAudio = health.dropouts > (previous?.dropouts ?? 0) ? "Some meeting audio was missed" : nil
-        let restored = health.restoredFiles > (previous?.restoredFiles ?? 0) ? "Utter restored the meeting’s audio files" : nil
+        let restored = health.restoredFiles > (previous?.restoredFiles ?? 0) ? "\(AppIdentity.name) restored the meeting’s audio files" : nil
         if storage == nil, mic == nil, system == nil, lostAudio == nil, restored == nil {
             if model.notice?.id == live.captureNotice { model.notice = nil }
             return

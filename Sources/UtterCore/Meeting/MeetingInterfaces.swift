@@ -268,8 +268,8 @@ public struct MeetingPrompt: Sendable, Equatable {
     }
 }
 
-/// Loads `Resources/Prompts/meeting/<name>.md` and the built-in skills in `meeting/skills/`. Utter's own prompts:
-/// written for Utter, never copied from another project.
+/// Loads `Resources/Prompts/meeting/<name>.md` and the built-in skills in `meeting/skills/`. Yapnip's own prompts:
+/// written for Yapnip, never copied from another project.
 public enum MeetingPrompts {
     public static let partSummary = "part_summary"
     public static let groupSummary = "group_summary"
@@ -286,7 +286,7 @@ public enum MeetingPrompts {
         return try load(name, directory: root.appending(path: "meeting"))
     }
 
-    /// The prompt `name` from a folder laid out like `Prompts/meeting` (utter-cli tries prompt revisions with it).
+    /// The prompt `name` from a folder laid out like `Prompts/meeting` (yapnip-cli tries prompt revisions with it).
     public static func load(_ name: String, directory: URL) throws -> MeetingPrompt {
         let file = name.hasSuffix(".md") ? name : name + ".md"
         guard let text = try? String(contentsOf: directory.appending(path: file), encoding: .utf8) else {

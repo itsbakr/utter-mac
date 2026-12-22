@@ -9,7 +9,7 @@ public struct StylesPageData: Sendable {
     public var installed: Set<String>
     /// Display names of apps in rules, by bundle ID.
     public var appNames: [String: String]
-    /// The app in front before Utter: "Add Conductor".
+    /// The app in front before Yapnip: "Add Conductor".
     public var lastApp: LastApp?
     /// The browser whose icon stands for sites.
     public var browserBundleID: String?
@@ -191,7 +191,7 @@ private struct StylesContent: View {
         VStack(spacing: 8) {
             Image(systemName: "magnifyingglass").font(.system(size: 22, weight: .semibold)).foregroundStyle(p.text3)
             Text("No apps or sites match \u{201C}\(query)\u{201D}").font(HubFont.title3).foregroundStyle(p.text)
-            Text("Add a rule for it, and Utter writes there in the style you pick.").font(HubFont.callout)
+            Text("Add a rule for it, and \(AppIdentity.name) writes there in the style you pick.").font(HubFont.callout)
                 .foregroundStyle(p.text2)
         }
         .frame(maxWidth: .infinity)
@@ -470,7 +470,7 @@ private struct AddSiteSheet: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Add a site").font(HubFont.title3).foregroundStyle(p.text)
-                Text("The rule applies in every browser, subdomains included. Utter reads the site only to pick the style.")
+                Text("The rule applies in every browser, subdomains included. \(AppIdentity.name) reads the site only to pick the style.")
                     .font(HubFont.callout).foregroundStyle(p.text2)
                     .fixedSize(horizontal: false, vertical: true)
             }

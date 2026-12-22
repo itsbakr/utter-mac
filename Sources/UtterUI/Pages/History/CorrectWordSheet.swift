@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import UtterCore
 
-/// Correct a word of one take (Teach Utter, SPEC 9.6): the take's words as heard and as cleaned, and the
+/// Correct a word of one take (Teach Yapnip, SPEC 9.6): the take's words as heard and as cleaned, and the
 /// heard-as spelling and the word it should be, prefilled from the first replacement that looks like a misheard
 /// word.
 public struct TeachDraft: Identifiable, Sendable, Equatable {
@@ -118,7 +118,7 @@ struct CorrectWordSheet: View {
             HStack(spacing: 12) {
                 IconTile("character.book.closed.fill", tile: .mint, size: 32, glyph: 15)
                 VStack(alignment: .leading, spacing: 2) {
-                    Eyebrow("Teach Utter", color: p.goodText)
+                    Eyebrow("Teach \(AppIdentity.name)", color: p.goodText)
                     Text(saved == nil ? "Correct a word" : "Added to your dictionary").font(HubFont.title3).foregroundStyle(p.text)
                 }
             }
@@ -139,7 +139,7 @@ struct CorrectWordSheet: View {
     private var form: some View {
         let check = TeachCheck.check(heard: heard, term: term, terms: terms, owners: owners)
         return VStack(alignment: .leading, spacing: 14) {
-            Text("Click what Utter heard. Shift-click adds the next word of a phrase.")
+            Text("Click what \(AppIdentity.name) heard. Shift-click adds the next word of a phrase.")
                 .font(HubFont.callout).foregroundStyle(p.text2)
             HubSegmented("Words", selection: $source, segments: [
                 HubSegment(.heard, "As heard"), HubSegment(.cleaned, "Cleaned"),
@@ -244,7 +244,7 @@ struct CorrectWordSheet: View {
         switch note {
         case .everydayWord(let word):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                line("\u{201C}\(word)\u{201D} is an everyday word, so Utter would change it everywhere.",
+                line("\u{201C}\(word)\u{201D} is an everyday word, so \(AppIdentity.name) would change it everywhere.",
                      symbol: "exclamationmark.triangle.fill", color: p.warnText)
                 if let next = TeachDraft.nextWord(after: heard, in: draft.heardSequence) {
                     Button("Use the phrase") {

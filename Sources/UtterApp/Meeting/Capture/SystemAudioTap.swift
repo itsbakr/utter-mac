@@ -12,7 +12,7 @@ import Foundation
 import os
 import UtterCore
 
-/// The Them source: one Core Audio process tap of everything the Mac plays except Utter and a few media players, read
+/// The Them source: one Core Audio process tap of everything the Mac plays except Yapnip and a few media players, read
 /// through a private aggregate device (NOTETAKER.md 2.2, SPEC 14.6). Confined to the queue it is given; only the
 /// IOProc runs elsewhere, on the HAL's real-time thread, where it copies into `ring` and returns.
 ///
@@ -22,7 +22,7 @@ import UtterCore
 /// after the last; the owner drains the old ring and calls `build` again (never pin device IDs: an AirPods switch
 /// left a pinned chain silent for 38 minutes in audiotap's notes). After `stop` nothing fires.
 final class SystemAudioTap: @unchecked Sendable {
-    /// Bundle IDs left out besides Utter: music and video in the background is not the call.
+    /// Bundle IDs left out besides Yapnip: music and video in the background is not the call.
     static let excludedBundleIDs = ["com.apple.Music", "com.spotify.client", "com.apple.podcasts", "com.apple.TV"]
 
     /// What the tap delivers, as the ring is labelled.
@@ -103,7 +103,7 @@ final class SystemAudioTap: @unchecked Sendable {
     }
 
     /// Creates the tap, its aggregate and the IOProc and starts the device. `excludingUtter` false is the "Test both
-    /// sides" probe, which must hear Utter's own chime. Throws the step that failed and leaves nothing behind.
+    /// sides" probe, which must hear Yapnip's own chime. Throws the step that failed and leaves nothing behind.
     @discardableResult
     func build(excludingUtter: Bool = true) throws -> Format {
         teardown()
@@ -264,7 +264,7 @@ final class SystemAudioTap: @unchecked Sendable {
 
     // MARK: Building blocks
 
-    /// A mono global tap that leaves out Utter (its process object and bundle ID) and the media players, private to
+    /// A mono global tap that leaves out Yapnip (its process object and bundle ID) and the media players, private to
     /// this process and never muted. On macOS 26 a process left out by bundle ID stays out across its relaunches.
     static func makeDescription(excludingUtter: Bool) -> CATapDescription {
         let own = excludingUtter ? HAL.processObject(pid: getpid()).map { [$0] } ?? [] : []
@@ -309,7 +309,7 @@ final class SystemAudioTap: @unchecked Sendable {
         }
     }
 
-    /// Whether a process the tap hears reports output now: any process but Utter and the left-out media players.
+    /// Whether a process the tap hears reports output now: any process but Yapnip and the left-out media players.
     /// Reads the HAL process list (no permission needed); for the zero watchdog.
     static func othersPlaying() -> Bool {
         let own = getpid()

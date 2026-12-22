@@ -257,7 +257,7 @@ struct AudioCodecTests {
     @Test func flacRoundTripIsBitExactAndSmallerThanWav() throws {
         let flac = try AudioCodec.encode(speechLike, as: .flac)
         let wav = try AudioCodec.encode(speechLike, as: .wav)
-        #expect(flac.format == .flac && flac.filename == "utter.flac")
+        #expect(flac.format == .flac && flac.filename == "yapnip.flac")
         #expect(flac.duration == speechLike.duration)
         #expect(flac.data.count < wav.data.count)
         #expect(try decoded(flac) == speechLike.samples)

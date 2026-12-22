@@ -1,6 +1,6 @@
 # Meeting summary prompts
 
-The prompts `SummaryEngine` sends to Groq's gpt-oss models for a meeting's summary (SPEC 14.12 and 14.14). Written for Utter. `MeetingPrompts.load` reads each file, trims it and sends it as the system message; artifacts record the file's version (`MeetingPrompts.version`, a hash of the text), so a changed prompt maps parts again. This README is not a prompt.
+The prompts `SummaryEngine` sends to Groq's gpt-oss models for a meeting's summary (SPEC 14.12 and 14.14). Written for Yapnip. `MeetingPrompts.load` reads each file, trims it and sends it as the system message; artifacts record the file's version (`MeetingPrompts.version`, a hash of the text), so a changed prompt maps parts again. This README is not a prompt.
 
 Every call is `ChatRequest.meeting`: `reasoning_effort: "low"`, `response_format: json_object` (but for the retry after Groq refuses JSON mode, below), `include_reasoning: false`, through `LLMScheduler`, with input at most 6,000 estimated tokens and input plus `max_completion_tokens` at most 7,200. Estimates are `PromptBuilder.estimateTokens` (UTF-8 bytes x 2 / 7). Meetings never use the dictation cleanup model.
 

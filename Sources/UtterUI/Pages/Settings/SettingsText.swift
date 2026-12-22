@@ -10,8 +10,8 @@ public enum SettingsText {
         case .shortcuts: "The trigger key, and shortcuts that work in every app"
         case .models: "Your Groq key, speech and cleanup models"
         case .notetaker: "Meeting notes: the shortcut, call offers, consent and what Notetaker keeps"
-        case .privacy: "What Utter keeps, for how long, and what leaves your Mac"
-        case .permissions: "What macOS lets Utter do"
+        case .privacy: "What \(AppIdentity.name) keeps, for how long, and what leaves your Mac"
+        case .permissions: "What macOS lets \(AppIdentity.name) do"
         }
     }
 
@@ -117,7 +117,7 @@ public enum SettingsText {
         }
     }
 
-    /// Why Utter needs the permission, in one sentence.
+    /// Why Yapnip needs the permission, in one sentence.
     static func permissionWhy(_ permission: SettingsPermission) -> String {
         switch permission {
         case .microphone: "Records while you hold the trigger key, and never at any other time."
@@ -249,14 +249,14 @@ public struct SettingsSearchEntry: Identifiable, Sendable, Equatable {
     /// Every row of every pane, in pane order.
     public static let all: [SettingsSearchEntry] = [
         .init("Launch at login", "startup open login item", pane: .general, symbol: "power", tile: .mint),
-        .init("Pause Utter", "ignore trigger key off", pane: .general, symbol: "pause.fill", tile: .amber),
+        .init("Pause \(AppIdentity.name)", "ignore trigger key off", pane: .general, symbol: "pause.fill", tile: .amber),
         .init("Start, stop and cancel sounds", "cues audio feedback", pane: .general, symbol: "speaker.wave.2.fill", tile: .rose),
         .init("Volume", "sounds loudness play", pane: .general, symbol: "slider.horizontal.3", tile: .slate),
         .init("Microphone", "input device airpods headset built-in recording", pane: .general, symbol: "mic.fill", tile: .coral),
         .init("Longest take", "cap minutes length recording", pane: .general, symbol: "timer", tile: .blue),
         .init("Start the mic after the minimum hold", "first syllable recording", pane: .general, symbol: "hand.tap.fill", tile: .violet),
         .init("Show the pill while dictating", "pill overlay", pane: .general, symbol: "capsule.fill", tile: .violet),
-        .init("Show the Utter bar when idle", "resting bar flow bar hover click", pane: .general, symbol: "rectangle.bottomhalf.inset.filled", tile: .slate),
+        .init("Show the \(AppIdentity.name) bar when idle", "resting bar flow bar hover click", pane: .general, symbol: "rectangle.bottomhalf.inset.filled", tile: .slate),
         .init("Hide both for a while", "pill bar hide hour", pane: .general, symbol: "eye.slash.fill", tile: .amber),
         .init("Typing speed", "words per minute insights time saved pace", pane: .general, symbol: "keyboard.fill", tile: .coral),
         .init("Trigger key", "option right left hold talk", pane: .shortcuts, symbol: "option", tile: .violet),
@@ -284,7 +284,7 @@ public struct SettingsSearchEntry: Identifiable, Sendable, Equatable {
         .init("Never offer for these apps", "call apps detection", pane: .notetaker, symbol: "hand.raised.fill", tile: .slate),
         .init("Remind me every time", "consent tell people card", pane: .notetaker, symbol: "person.wave.2.fill", tile: .amber),
         .init("Consent message", "heads up copy tell people", pane: .notetaker, symbol: "text.bubble.fill", tile: .amber),
-        .init("Footer on copies and exports", "notes taken with utter markdown signature", pane: .notetaker,
+        .init("Footer on copies and exports", "notes taken with \(AppIdentity.name) markdown signature", pane: .notetaker,
               symbol: "signature", tile: .slate),
         .init("Prefer on-device transcription", "Apple Speech English download local Whisper Groq fallback",
               pane: .notetaker, symbol: "laptopcomputer", tile: .mint),
@@ -302,7 +302,7 @@ public struct SettingsSearchEntry: Identifiable, Sendable, Equatable {
         .init("Delete all meetings", "erase notes transcripts audio", pane: .notetaker, symbol: "trash.fill", tile: .rose),
         .init("Audio of each take", "retention keep days replay", pane: .privacy, symbol: "waveform", tile: .blue),
         .init("Text of each take", "retention keep days history", pane: .privacy, symbol: "text.alignleft", tile: .violet),
-        .init("Suggest spellings from my history", "teach utter dictionary learning", pane: .privacy, symbol: "sparkles", tile: .mint),
+        .init("Suggest spellings from my history", "teach \(AppIdentity.name) dictionary learning", pane: .privacy, symbol: "sparkles", tile: .mint),
         .init("Never dictate into", "denylist password managers apps", pane: .privacy, symbol: "hand.raised.fill", tile: .indigo),
         .init("What leaves your Mac", "groq data sent privacy", pane: .privacy, symbol: "bolt.fill", tile: .amber),
         .init("Delete all history", "erase takes audio", pane: .privacy, symbol: "clock.fill", tile: .blue),

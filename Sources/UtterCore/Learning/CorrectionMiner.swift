@@ -1,6 +1,6 @@
 import Foundation
 
-/// Teach Utter (SPEC 9.11): finds heard-as spellings worth adding to the dictionary in the user's own history.
+/// Teach Yapnip (SPEC 9.11): finds heard-as spellings worth adding to the dictionary in the user's own history.
 /// Pure and deterministic; precision over recall, because a wrong heard-as variant rewrites every later take.
 ///
 /// Two kinds of evidence:

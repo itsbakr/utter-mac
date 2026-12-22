@@ -2,7 +2,7 @@ import SwiftUI
 import UtterCore
 
 /// My thoughts with Enhanced on (NOTETAKER.md 4.2, SPEC 14.11): the user's lines in ink, as typed, each followed
-/// by Utter's addition in secondary ink with the times it cites; an addition whose line changed since is faded
+/// by Yapnip's addition in secondary ink with the times it cites; an addition whose line changed since is faded
 /// with "Line changed". Topics the notes never mention follow under "Topics you didn't note". The user's text is
 /// never rewritten: with Enhanced off the window shows the app's editor instead.
 struct MeetingWindowThoughtsEnhanced: View {
@@ -40,7 +40,7 @@ struct MeetingWindowThoughtsEnhanced: View {
         HStack(spacing: 6) {
             Image(systemName: "sparkles").font(.system(size: 10, weight: .bold)).foregroundStyle(p.peachMark)
                 .accessibilityHidden(true)
-            Text("Your notes stay as you wrote them. Utter's additions are in grey, each with the time it comes from.")
+            Text("Your notes stay as you wrote them. \(AppIdentity.name)'s additions are in grey, each with the time it comes from.")
                 .font(HubFont.subheadline)
                 .foregroundStyle(p.text3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -109,7 +109,7 @@ struct MeetingWindowThoughtsEnhanced: View {
             if enhancement.stale {
                 HubTag("Line changed", symbol: "pencil", tone: .neutral)
                     .padding(.leading, 17)
-                    .help("You edited this line after Utter filled it in; the next update writes the addition again")
+                    .help("You edited this line after \(AppIdentity.name) filled it in; the next update writes the addition again")
             }
         }
         .opacity(enhancement.stale ? 0.6 : 1)

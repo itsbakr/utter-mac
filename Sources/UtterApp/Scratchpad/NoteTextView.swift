@@ -5,7 +5,7 @@ import UtterUI
 
 /// The note body: a plain AppKit text view, so dictation pastes into it like any app and the Edit menu, Find,
 /// spelling and Undo work. Note body type (14 regular, line spacing 5, paragraphs 10 apart), the insertion point in
-/// the accent, no dash or quote substitution (Utter never writes em or en dashes). A text change from outside,
+/// the accent, no dash or quote substitution (Yapnip never writes em or en dashes). A text change from outside,
 /// such as a kept polish, lands as one undoable edit. It takes focus when its window opens.
 struct NoteTextView: NSViewRepresentable {
     @Environment(\.hubPalette) private var p
@@ -96,7 +96,7 @@ struct NoteTextView: NSViewRepresentable {
             self.parent = parent
         }
 
-        /// Dictation pastes with Utter's own Cmd+V, which carries `AppIdentity.syntheticEventTag`; one that lands in
+        /// Dictation pastes with Yapnip's own Cmd+V, which carries `AppIdentity.syntheticEventTag`; one that lands in
         /// the empty note makes it a dictated note.
         func textView(_ textView: NSTextView, shouldChangeTextIn range: NSRange, replacementString text: String?) -> Bool {
             if let text, !text.isEmpty, textView.string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,

@@ -171,7 +171,7 @@ public struct HistoryFact: Sendable, Equatable, Identifiable {
     }
 }
 
-/// A heard-as spelling and the word it should be, to prefill Teach Utter.
+/// A heard-as spelling and the word it should be, to prefill Teach Yapnip.
 public struct TeachPair: Sendable, Equatable {
     public var heard: String
     public var term: String
@@ -351,7 +351,7 @@ public struct HistoryDetailData: Identifiable, Sendable, Equatable {
         case .styleRaw: return "The Raw style goes in as you said it, with only the rules pass."
         case .cleanupDisabled: return "Cleanup is off in Settings, so only the rules pass ran."
         case .wholeTakeSnippet: return "The whole take was a snippet trigger, so the snippet went in as saved."
-        case .pressEnterOnly: return "Only \u{201C}press enter\u{201D} was heard, so Utter pressed Return."
+        case .pressEnterOnly: return "Only \u{201C}press enter\u{201D} was heard, so \(AppIdentity.name) pressed Return."
         case .leanMode: return "Lean mode skipped cleanup to save Groq tokens."
         case nil: return nil
         }

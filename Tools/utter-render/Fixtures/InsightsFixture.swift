@@ -23,7 +23,7 @@ extension RenderFixture {
     /// 13-week grid with day one ringed, folded categories, the snippets row and the progressive cleanup link.
     /// With `[-21, -35]` day one sits far enough right for the "Day one" pin.
     func longHistoryInsightsPage(weeksBack shifts: [Int] = [-21, -42, -56]) async -> AnyView {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("utter-render-insights-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("yapnip-render-insights-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         guard let longStore = try? HistoryStore(url: folder.appendingPathComponent("history.sqlite"), calendar: calendar) else {
             return AnyView(EmptyView())

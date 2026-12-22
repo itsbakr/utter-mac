@@ -7,7 +7,7 @@ import UtterUI
 /// when a take settles, and exports the range's timings and counts as CSV.
 struct InsightsScreen: View {
     let context: HubContext
-    /// The range picked last, kept while Utter runs.
+    /// The range picked last, kept while Yapnip runs.
     @MainActor private static var lastRange: InsightsRange = .month
     @State private var range: InsightsRange = InsightsScreen.lastRange
     @State private var data: InsightsPageData?

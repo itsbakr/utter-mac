@@ -1,6 +1,6 @@
 import Foundation
 
-// What `utter-cli meeting summarize` reads and prints, and the summary as both meeting commands show it.
+// What `yapnip-cli meeting summarize` reads and prints, and the summary as both meeting commands show it.
 
 /// A written summary as the meeting commands print it.
 public struct MeetingCliSummary: Codable, Sendable, Equatable {

@@ -56,7 +56,7 @@ public enum MeetingAppDetection {
     // MARK: Private symbols
 
     /// A private function's address, looked up at run time in every loaded image (`RTLD_DEFAULT`), so a macOS that
-    /// drops it leaves the feature without it instead of keeping Utter from launching. Nil when it is missing.
+    /// drops it leaves the feature without it instead of keeping Yapnip from launching. Nil when it is missing.
     public static func symbol(_ name: String) -> UnsafeMutableRawPointer? {
         dlsym(UnsafeMutableRawPointer(bitPattern: -2), name)
     }

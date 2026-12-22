@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 /// The Snippets page's value logic: filters, counts, sort and search, the copy, the add and edit checks, the live
-/// preview and the import review. Snippets are invented. The views are checked by utter-render.
+/// preview and the import review. Snippets are invented. The views are checked by yapnip-render.
 @Suite struct SnippetsPageTests {
     static let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)

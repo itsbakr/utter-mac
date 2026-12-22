@@ -1,6 +1,6 @@
 // Adapted from Yogurt `app/native/yogurt-audio/main.swift` at e48167c (`Mic`, `matchRate`, `restart`; MIT,
 // Copyright (c) 2026 Frigade): a microphone next to a call app without voice processing, the input unit's client
-// rate set to the hardware rate, and a restart of the same engine after a configuration change. Changed to Utter's
+// rate set to the hardware rate, and a restart of the same engine after a configuration change. Changed to Yapnip's
 // sink-node path (dictation's `AudioCapture`) with a preallocated ring and host times.
 
 import AudioToolbox

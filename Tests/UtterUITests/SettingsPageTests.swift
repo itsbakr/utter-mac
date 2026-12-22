@@ -177,9 +177,9 @@ import UtterCore
     }
 
     @Test func restingBarSaysWhatAClickDoes() {
-        #expect(RestingBarState().accessibilityLabel == "Utter. Click to dictate hands-free")
-        #expect(RestingBarState(clickToDictate: false).accessibilityLabel == "Utter. Hold the trigger key to dictate")
-        #expect(RestingBarState(paused: true).accessibilityLabel == "Utter is paused")
+        #expect(RestingBarState().accessibilityLabel == "Yapnip. Click to dictate hands-free")
+        #expect(RestingBarState(clickToDictate: false).accessibilityLabel == "Yapnip. Hold the trigger key to dictate")
+        #expect(RestingBarState(paused: true).accessibilityLabel == "Yapnip is paused")
         #expect(PillCapsule.clock(84) == "1:24")
         #expect(PillCapsule.clock(-3) == "0:00")
         #expect(PillCapsule.workTitle(.cleaning, command: true) == "Working")

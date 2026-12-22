@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 /// History's value logic: day sections and their counts, scopes, the status filter, search, the inline diff,
-/// the detail facts and stages, Teach Utter's prefill and checks, and the waterfall note placement. Take text
+/// the detail facts and stages, Teach Yapnip's prefill and checks, and the waterfall note placement. Take text
 /// is synthetic developer prompts.
 @Suite struct HistoryLogicTests {
     static let calendar: Calendar = {
@@ -229,7 +229,7 @@ import UtterCore
         #expect(!detail.canCleanAgain)
     }
 
-    // MARK: Teach Utter
+    // MARK: Teach Yapnip
 
     @Test func teachChecksEverydayWordsTermsAndMoves() {
         let common = TeachCheck.check(heard: "the", term: "Thea", terms: [], owners: [:])

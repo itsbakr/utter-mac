@@ -347,7 +347,7 @@ public actor HistoryStore {
         while passes < 10_000, backfillMetrics(limit: batch) > 0 { passes += 1 }
     }
 
-    /// Delivered dictation takes that still have both texts, newest first, for Teach Utter (SPEC 9.11).
+    /// Delivered dictation takes that still have both texts, newest first, for Teach Yapnip (SPEC 9.11).
     /// Columns only; whole-take snippets are left out.
     public func learningSamples(since: Date? = nil, limit: Int = 1_000) -> [LearnSample] {
         var sql = """

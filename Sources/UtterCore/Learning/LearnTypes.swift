@@ -17,7 +17,7 @@ public struct LearnSample: Sendable, Equatable {
     }
 }
 
-/// "Utter noticed": a heard-as spelling worth adding to the dictionary. Never applied without a click.
+/// "Yapnip noticed": a heard-as spelling worth adding to the dictionary. Never applied without a click.
 public struct LearnSuggestion: Sendable, Equatable, Identifiable, Codable {
     public enum Kind: String, Sendable, Codable {
         /// The term is in the dictionary: add the heard-as spelling to it.

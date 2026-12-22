@@ -46,8 +46,8 @@ struct MeetingWindowSummaryTab: View {
     @ViewBuilder
     private func notStarted(canSummarizeNow: Bool) -> some View {
         let detail = switch (live, canSummarizeNow) {
-        case (true, true): "Utter writes it when you stop. Summarize now reads what is transcribed so far."
-        case (true, false): "Utter writes it when you stop, from the transcript and your notes."
+        case (true, true): "\(AppIdentity.name) writes it when you stop. Summarize now reads what is transcribed so far."
+        case (true, false): "\(AppIdentity.name) writes it when you stop, from the transcript and your notes."
         case (false, true): "It waits for the rest of the transcript. Summarize now uses the lines transcribed so far."
         case (false, false): "There isn't enough transcript to summarize yet."
         }
@@ -333,7 +333,7 @@ struct MeetingWindowSummaryTab: View {
                 }
                 if unverified {
                     HubTag("Unverified", symbol: "exclamationmark.triangle.fill", tone: .warn)
-                        .help("Utter couldn't find these words near the cited time. Check the transcript")
+                        .help("\(AppIdentity.name) couldn't find these words near the cited time. Check the transcript")
                 }
                 if item.stale {
                     HubTag("Not in the latest summary", tone: .neutral)

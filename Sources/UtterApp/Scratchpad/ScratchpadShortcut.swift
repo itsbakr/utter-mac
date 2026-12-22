@@ -36,7 +36,7 @@ final class GlobalShortcut {
         let hotKeyID = EventHotKeyID(signature: Self.signature, id: id)
         var newRef: EventHotKeyRef?
         // Exclusive, so keys another app already registered are reported as taken instead of firing in both
-        // apps or never reaching Utter
+        // apps or never reaching Yapnip
         let status = RegisterEventHotKey(UInt32(chord.keyCode), Self.carbonModifiers(chord.modifiers), hotKeyID,
                                          GetApplicationEventTarget(), OptionBits(kEventHotKeyExclusive), &newRef)
         guard status == noErr, let newRef else {
@@ -112,7 +112,7 @@ final class ScratchpadChordRecorder {
             done(KeyChord(keyCode: event.keyCode, modifiers: modifiers))
             return nil
         }
-        // Keys typed in a note or another app go there, and Utter's chords come back
+        // Keys typed in a note or another app go there, and Yapnip's chords come back
         resignObserver = NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification,
                                                                 object: window, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -182,7 +182,7 @@ enum ScratchpadShortcuts {
         return nil
     }
 
-    /// A key press a chord recorder takes: typed in the window the recording started in, and not one of Utter's
+    /// A key press a chord recorder takes: typed in the window the recording started in, and not one of Yapnip's
     /// own synthetic keys (a dictation's Cmd+V). Every other press goes on to its window.
     static func recorderTakes(_ event: NSEvent, in window: NSWindow?) -> Bool {
         if let window, event.window !== window { return false }

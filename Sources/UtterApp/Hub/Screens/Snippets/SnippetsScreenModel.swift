@@ -89,7 +89,7 @@ final class SnippetsScreenModel {
                 snippets.append(snippet)
             }
         }
-        guard saved else { return "Could not save the snippets. Check that Utter's folder can be written." }
+        guard saved else { return "Could not save the snippets. Check that \(AppIdentity.name)'s folder can be written." }
         let quoted = "\u{201C}\(trigger)\u{201D}"
         show(SnippetsNotice(draft.isNew ? "Added \(quoted)" : "Saved \(quoted)"))
         if draft.isNew {

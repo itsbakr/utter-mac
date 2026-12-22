@@ -250,7 +250,7 @@ struct DictionaryWordListCard: View {
                             detail: "Star a word to put it first in the Whisper prompt.")
             case .heardAs:
                 CardMessage("No heard-as spellings yet", symbol: "arrow.triangle.swap",
-                            detail: "Add the spellings Whisper writes for a word, and Utter fixes them before cleanup runs.")
+                            detail: "Add the spellings Whisper writes for a word, and \(AppIdentity.name) fixes them before cleanup runs.")
             case .addedThisWeek:
                 CardMessage("Nothing added this week", symbol: "calendar",
                             detail: "Words you add or import show here for seven days.")

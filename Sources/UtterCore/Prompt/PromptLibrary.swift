@@ -23,7 +23,7 @@ public struct PromptLibrary: Sendable, Equatable {
     /// No prompts: the pipeline then skips cleanup (rules text only) and Command Mode fails quietly.
     public static let empty = PromptLibrary(base: "", styles: [:], command: "", commandWrite: "")
 
-    /// Loads Resources/Prompts from the UtterCore resource bundle (works in the app, utter-cli and tests).
+    /// Loads Resources/Prompts from the UtterCore resource bundle (works in the app, yapnip-cli and tests).
     /// An overload instead of `from bundle: Bundle = .module`: a public default argument
     /// cannot reference the internal, SwiftPM-generated `Bundle.module`.
     public static func load() throws -> PromptLibrary { try load(from: .module) }
@@ -48,7 +48,7 @@ public struct PromptLibrary: Sendable, Equatable {
     }
 
     /// This library with every prompt file found in `directory` (same layout as Resources/Prompts) read in its
-    /// place; files the directory lacks keep their current text. For trying prompt revisions (utter-cli --prompts).
+    /// place; files the directory lacks keep their current text. For trying prompt revisions (yapnip-cli --prompts).
     public func overridden(by directory: URL) throws -> PromptLibrary {
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory), isDirectory.boolValue else {

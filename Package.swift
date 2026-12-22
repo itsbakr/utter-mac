@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Utter",
+    name: "Yapnip",
     platforms: [.macOS(.v26)],
     products: [
-        .executable(name: "Utter", targets: ["UtterApp"]),
-        .executable(name: "utter-cli", targets: ["utter-cli"]),
-        .executable(name: "utter-render", targets: ["utter-render"]),
+        .executable(name: "Yapnip", targets: ["UtterApp"]),
+        .executable(name: "yapnip-cli", targets: ["utter-cli"]),
+        .executable(name: "yapnip-render", targets: ["utter-render"]),
     ],
     targets: [
         .target(
@@ -15,7 +15,7 @@ let package = Package(
             resources: [.copy("Resources/Prompts"), .copy("Resources/Seeds")],
             linkerSettings: [.linkedLibrary("sqlite3")]
         ),
-        // The Hub's views, theme and components, driven by plain values so utter-render can draw them.
+        // The Hub's views, theme and components, driven by plain values so yapnip-render can draw them.
         .target(name: "UtterUI", dependencies: ["UtterCore"]),
         .executableTarget(
             name: "UtterApp",

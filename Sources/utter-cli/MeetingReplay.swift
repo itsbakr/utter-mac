@@ -2,7 +2,7 @@ import Foundation
 import Synchronization
 import UtterCore
 
-// `utter-cli meeting replay`: two aligned tracks through the Notetaker's pipeline as a recording feeds it.
+// `yapnip-cli meeting replay`: two aligned tracks through the Notetaker's pipeline as a recording feeds it.
 // MeetingCliReplayPlan runs the meeting VAD and MeetingChunker over the files in the recorder's 100 ms batches;
 // a MeetingStore in a private temporary folder holds the meeting, both tracks' PCM and the chunk queue;
 // MeetingTranscriber routes each chunk through WhisperBudget and sends it through MeetingCallGate; the transcript

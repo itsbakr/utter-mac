@@ -26,7 +26,7 @@ public enum NotePolishState: Equatable, Sendable {
     }
 }
 
-/// The app Insert pastes into: the last app in front before Utter.
+/// The app Insert pastes into: the last app in front before Yapnip.
 public struct NoteInsertTarget: Equatable, Sendable {
     public var name: String
     public var bundleID: String

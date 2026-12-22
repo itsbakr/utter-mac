@@ -92,7 +92,7 @@ extension Lexicon {
         return entries.filter { index.hasNearMiss(for: $0.term) }
     }
 
-    /// The bundled seed dictionary (Resources/Seeds/dictionary_seed.txt), for utter-cli and tests.
+    /// The bundled seed dictionary (Resources/Seeds/dictionary_seed.txt), for yapnip-cli and tests.
     public static func bundledSeed() -> Lexicon {
         guard let url = Bundle.module.url(forResource: "dictionary_seed", withExtension: "txt", subdirectory: "Seeds"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return .empty }

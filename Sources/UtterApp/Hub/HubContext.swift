@@ -13,9 +13,9 @@ final class HubContext {
     let lexicon: LexiconStore
     let scratchpad: ScratchpadStore
     let frontmost: FrontmostAppTracker
-    /// Navigation state, kept while Utter runs so a reopened Hub returns to the last page.
+    /// Navigation state, kept while Yapnip runs so a reopened Hub returns to the last page.
     let hub: HubModel
-    /// Hands focus back to the app that was in front before Utter, then inserts the take there.
+    /// Hands focus back to the app that was in front before Yapnip, then inserts the take there.
     let insertAtCaret: (TakeID) -> Void
 
     /// The Notetaker (SPEC 14.16): the meeting being recorded, the backlogs and the setup rows.

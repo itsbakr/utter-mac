@@ -47,7 +47,7 @@ import Testing
     }
 
     @Test func editedTextIsNeverReplaced() {
-        // AX can read the field but it no longer ends with Utter's text: copy, and never Cmd+Z.
+        // AX can read the field but it no longer ends with Yapnip's text: copy, and never Cmd+Z.
         let edited = UndoCleanupPlanner.plan(input { $0.field = caretAfter(inserted + " And more") })
         #expect(edited == .copyOnly(.unverified))
         let otherSelection = UndoCleanupPlanner.plan(input {

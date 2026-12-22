@@ -1,10 +1,10 @@
 import Foundation
 
-// The arguments of `utter-cli meeting` (SPEC 11.3, 14): replay two recorded tracks through the meeting pipeline,
+// The arguments of `yapnip-cli meeting` (SPEC 11.3, 14): replay two recorded tracks through the meeting pipeline,
 // print the Whisper budget tables, or summarize a saved transcript. Parsing lives here so it can be tested; the
 // command line tool runs the commands.
 
-/// A `utter-cli meeting` command line that cannot run: the message says why.
+/// A `yapnip-cli meeting` command line that cannot run: the message says why.
 public struct MeetingCliUsageError: Error, Sendable, Equatable, CustomStringConvertible {
     public var message: String
 
@@ -99,12 +99,12 @@ public enum MeetingCliCommand: Sendable, Equatable {
     /// The longest meeting `budget` takes, a full day.
     static let longestMinutes = 24 * 60
 
-    /// The meeting lines of `utter-cli`'s usage.
+    /// The meeting lines of `yapnip-cli`'s usage.
     public static let usage = [
-        "utter-cli meeting replay --me <wav> --them <wav> [--realtime] [--json] [--summarize] [--max-calls N]",
+        "yapnip-cli meeting replay --me <wav> --them <wav> [--realtime] [--json] [--summarize] [--max-calls N]",
         "                         [--expect turns.json] [--save transcript.json] [--answers answers.json]",
-        "utter-cli meeting budget --minutes N [--me 0.4] [--them 0.55] [--dictation-hour 1400]",
-        "utter-cli meeting summarize <transcript.json> [--prompts DIR] [--json] [--max-calls N]",
+        "yapnip-cli meeting budget --minutes N [--me 0.4] [--them 0.55] [--dictation-hour 1400]",
+        "yapnip-cli meeting summarize <transcript.json> [--prompts DIR] [--json] [--max-calls N]",
         "(replay and summarize send at most --max-calls Groq calls, \(defaultMaxCalls) by default; budget is offline)",
     ]
 

@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 /// The Dictionary page's value logic: filters, counts, sort and search, the copy, the add and edit checks, the
-/// import review and the export files. Words are invented. The views are checked by utter-render.
+/// import review and the export files. Words are invented. The views are checked by yapnip-render.
 @Suite struct DictionaryPageTests {
     static let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -106,7 +106,7 @@ import UtterCore
         #expect(DictionaryText.subtitle(DictionaryCounts(words: 147, spellings: 14)) == "147 words · 14 heard-as spellings")
         #expect(DictionaryText.subtitle(DictionaryCounts(words: 1, spellings: 1)) == "1 word · 1 heard-as spelling")
         #expect(DictionaryText.subtitle(DictionaryCounts(words: 3)) == "3 words")
-        #expect(DictionaryText.subtitle(DictionaryCounts()) == "Words Utter spells your way")
+        #expect(DictionaryText.subtitle(DictionaryCounts()) == "Words Yapnip spells your way")
     }
 
     @Test func lastUsedReadsInLocalDays() {
@@ -254,8 +254,8 @@ import UtterCore
         let back = try LexiconImport.json(json)
         #expect(back.map(\.term) == Self.words.map(\.term))
         #expect(back.map(\.starred) == Self.words.map(\.starred))
-        #expect(DictionaryExport.fileName(.csv) == "utter-dictionary.csv")
-        #expect(DictionaryExport.fileName(.text, appName: "Utter Dev") == "utter dev-dictionary.txt")
+        #expect(DictionaryExport.fileName(.csv) == "yapnip-dictionary.csv")
+        #expect(DictionaryExport.fileName(.text, appName: "Yapnip Dev") == "yapnip dev-dictionary.txt")
     }
 
     @Test func whisperPromptFigureUsesThePipelinePrompt() {

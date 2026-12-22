@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import UtterCore
 
-/// The arguments of `utter-cli meeting` (replay, budget, summarize): flags, defaults and the usage errors.
+/// The arguments of `yapnip-cli meeting` (replay, budget, summarize): flags, defaults and the usage errors.
 @Suite struct MeetingCliArgumentsTests {
     private func parse(_ line: String) throws(MeetingCliUsageError) -> MeetingCliCommand {
         try MeetingCliCommand.parse(line.split(separator: " ").map(String.init))
@@ -116,9 +116,9 @@ import Testing
 
     @Test func noCommandShowsTheMeetingUsage() throws {
         let message = try #require(failure(""))
-        #expect(message.hasPrefix("usage: utter-cli meeting replay --me <wav> --them <wav>"))
-        #expect(message.contains("\n       utter-cli meeting budget --minutes N"))
-        #expect(message.contains("\n       utter-cli meeting summarize <transcript.json>"))
+        #expect(message.hasPrefix("usage: yapnip-cli meeting replay --me <wav> --them <wav>"))
+        #expect(message.contains("\n       yapnip-cli meeting budget --minutes N"))
+        #expect(message.contains("\n       yapnip-cli meeting summarize <transcript.json>"))
         #expect(message.contains("20 by default"))
         #expect(MeetingCliCommand.usage.count == 5)
     }

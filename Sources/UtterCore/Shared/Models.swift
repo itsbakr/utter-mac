@@ -140,14 +140,14 @@ public enum NoticeKind: String, Codable, Sendable {
     case noTextField        // "No text field, copied"
     case secureInputCopied  // "Secure input is on in <App>, text copied. Press Cmd+V"
     case passwordField      // "Password field, dictation off"
-    case appDenylisted      // "Utter is off in <App>"
+    case appDenylisted      // "Yapnip is off in <App>"
     case offlineSaved       // "Offline, saved for retry"
     case failed             // "Could not transcribe, saved in History"
     case copied             // "Copied"
     case selectionTooLong   // "Selection too long"
     case capWarning         // "1 min left"
     case missingKey         // "Add your Groq key in Settings"
-    case needsPermission    // "Utter needs Accessibility" (or Microphone)
+    case needsPermission    // "Yapnip needs Accessibility" (or Microphone)
     case recovered          // "Recovered text copied"
     case commandFailed      // "Command failed, selection unchanged"
     case micSwitched        // "Mic disconnected, using <name>"

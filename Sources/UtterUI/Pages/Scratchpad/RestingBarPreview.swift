@@ -1,4 +1,5 @@
 import SwiftUI
+import UtterCore
 
 /// The resting bar as it shows on hover, in the compact form used inside Hub cards (DESIGN 8.20): a plate disc
 /// with a white microphone, "Click to dictate", and with "Add to resting bar" on, a hairline and the New note
@@ -33,7 +34,7 @@ public struct RestingBarPreview: View {
         .hubPill()
         .animation(.easeOut(duration: 0.18), value: newNote)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(newNote ? "Utter bar with Click to dictate and New note" : "Utter bar with Click to dictate")
+        .accessibilityLabel(newNote ? "\(AppIdentity.name) bar with Click to dictate and New note" : "\(AppIdentity.name) bar with Click to dictate")
     }
 }
 

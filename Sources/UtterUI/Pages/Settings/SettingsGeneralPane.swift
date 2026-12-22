@@ -48,26 +48,26 @@ struct SettingsGeneralPane: View {
                     HubSwitch("Launch at login", isOn: Binding(get: { settings.launchAtLogin }, set: actions.setLaunchAtLogin))
                 }
             }
-            SettingsRow("pause.fill", tile: .amber, title: "Pause Utter", detail: "Ignore the trigger key until you turn this off",
+            SettingsRow("pause.fill", tile: .amber, title: "Pause \(AppIdentity.name)", detail: "Ignore the trigger key until you turn this off",
                         divider: false) {
-                HubSwitch("Pause Utter", isOn: Binding(get: { settings.paused }, set: actions.setPaused))
+                HubSwitch("Pause \(AppIdentity.name)", isOn: Binding(get: { settings.paused }, set: actions.setPaused))
             }
         }
     }
 
     private var loginDetail: String {
-        guard settings.launchAtLogin else { return "Utter starts quietly in the menu bar" }
+        guard settings.launchAtLogin else { return "\(AppIdentity.name) starts quietly in the menu bar" }
         switch data.loginNote {
-        case .notInstalled: return "Starts at login once Utter runs from Applications"
+        case .notInstalled: return "Starts at login once \(AppIdentity.name) runs from Applications"
         case .needsApproval: return "Waiting for your approval in System Settings"
-        case nil: return "Utter starts quietly in the menu bar"
+        case nil: return "\(AppIdentity.name) starts quietly in the menu bar"
         }
     }
 
     private var sounds: some View {
         SettingsFormCard("Sounds") {
             SettingsRow("speaker.wave.2.fill", tile: .rose, title: "Start, stop and cancel sounds",
-                        detail: "Short cues so you know when Utter is listening") {
+                        detail: "Short cues so you know when \(AppIdentity.name) is listening") {
                 HubSwitch("Start, stop and cancel sounds", isOn: $settings.soundsEnabled)
             }
             SettingsRow("slider.horizontal.3", tile: .slate, title: "Volume", divider: false) {
@@ -112,11 +112,11 @@ struct SettingsGeneralPane: View {
             SettingsRow("capsule.fill", tile: .violet, title: "Show the pill while dictating") {
                 HubSwitch("Show the pill while dictating", isOn: $settings.pillEnabled)
             }
-            SettingsRow("rectangle.bottomhalf.inset.filled", tile: .slate, title: "Show the Utter bar when idle",
+            SettingsRow("rectangle.bottomhalf.inset.filled", tile: .slate, title: "Show the \(AppIdentity.name) bar when idle",
                         detail: data.restingBarClicks
                             ? "A small bar at the bottom of the screen. Hover to see it, click to dictate hands-free."
                             : "A small bar at the bottom of the screen. Hover to see it and what you can do.") {
-                HubSwitch("Show the Utter bar when idle", isOn: $settings.pillRestingVisible)
+                HubSwitch("Show the \(AppIdentity.name) bar when idle", isOn: $settings.pillRestingVisible)
                     .disabled(!settings.pillEnabled)
             }
             SettingsRow("eye.slash.fill", tile: .amber, title: "Hide both for a while", divider: settings.pillOffsetX != nil) {

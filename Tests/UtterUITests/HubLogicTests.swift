@@ -4,7 +4,7 @@ import UtterCore
 @testable import UtterUI
 
 /// The Hub's value logic: navigation and deep links, sidebar badges, the Groq card figures, units and layout
-/// thresholds. The views themselves are checked by utter-render.
+/// thresholds. The views themselves are checked by yapnip-render.
 @MainActor
 @Suite struct HubModelTests {
     @Test func historyDeepLinkSelectsTheTakeOnceAndClearsItsSearch() {

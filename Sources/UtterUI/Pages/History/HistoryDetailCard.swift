@@ -422,7 +422,7 @@ struct HistoryActionTiles: View {
             .help("Clean what you said again, in this take\u{2019}s style. No new transcription.")
             Button(action: correct) {
                 HistoryActionTile(symbol: "character.book.closed.fill", tile: .mint, title: "Correct a word",
-                                  subtitle: "Teach Utter", form: form)
+                                  subtitle: "Teach \(AppIdentity.name)", form: form)
             }
             .disabled(!detail.hasText || detail.mode != .dictation)
             .help("Teach the dictionary the right spelling of a word in this take")

@@ -17,7 +17,7 @@ public enum MeetingExport {
         public var segments: [TranscriptSegment]
         /// False leaves My thoughts out ("Copy summary").
         public var includeNotes: Bool
-        /// "Notes taken with Utter" at the end (`NotetakerSettings.exportFooter`).
+        /// "Notes taken with Yapnip" at the end (`NotetakerSettings.exportFooter`).
         public var footer: Bool
         /// The YAML header (title, date, length, app, people, meeting ID). False puts one info line under the
         /// title instead, for pasting into a document.
@@ -38,7 +38,7 @@ public enum MeetingExport {
     }
 
     /// The optional footer of copies and exports (NOTETAKER.md 1.4: no watermark by default).
-    public static let footerText = "Notes taken with Utter"
+    public static let footerText = "Notes taken with Yapnip"
 
     /// The meeting as Markdown, ending in a newline. Times in the transcript and action items are meeting time,
     /// "00:04" below an hour and "1:02:05" above; the date is local time in `timeZone`.

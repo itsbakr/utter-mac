@@ -1,7 +1,7 @@
 import SwiftUI
 import UtterCore
 
-/// "How Utter uses them" (DESIGN 10.4): the three places a word goes, with live figures. The Whisper prompt meter
+/// "How Yapnip uses them" (DESIGN 10.4): the three places a word goes, with live figures. The Whisper prompt meter
 /// counts the characters the prompt uses now, from the pipeline's own code. Short cards drop the second lines.
 struct DictionaryPathsCard: View {
     @Environment(\.hubPalette) private var p
@@ -15,7 +15,7 @@ struct DictionaryPathsCard: View {
         ViewThatFits(in: .vertical) {
             content(compact: false)
             content(compact: true)
-            CardHeader("How Utter uses them", symbol: "point.3.connected.trianglepath.dotted", tile: .violet)
+            CardHeader("How \(AppIdentity.name) uses them", symbol: "point.3.connected.trianglepath.dotted", tile: .violet)
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -25,7 +25,7 @@ struct DictionaryPathsCard: View {
 
     private func content(compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            CardHeader("How Utter uses them", symbol: "point.3.connected.trianglepath.dotted", tile: .violet)
+            CardHeader("How \(AppIdentity.name) uses them", symbol: "point.3.connected.trianglepath.dotted", tile: .violet)
             VStack(alignment: .leading, spacing: compact ? 10 : 12) {
                 path("waveform", .blue, "Whisper prompt", "Top words, starred first", compact: compact) {
                     VStack(alignment: .leading, spacing: 4) {

@@ -74,7 +74,7 @@ public struct ChunkPlanner: Sendable {
         return firstIndex + bestStart + window / 2
     }
 
-    /// Offline planning for retries and utter-cli: sample offsets of the cuts.
+    /// Offline planning for retries and yapnip-cli: sample offsets of the cuts.
     public static func plan(_ audio: PCMAudio) -> [Int] {
         var planner = ChunkPlanner()
         return planner.feed(VoiceActivityDetector.analyze(audio)).map { $0 * VoiceActivityDetector.frameSamples }

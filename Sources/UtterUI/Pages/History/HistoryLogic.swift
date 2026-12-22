@@ -375,7 +375,7 @@ enum HistoryText {
         case .unauthorized: "Groq rejected the key"
         case .missingKey: "there was no Groq key"
         case .server: "Groq had a server error"
-        case .interrupted: "Utter quit during the take"
+        case .interrupted: "\(AppIdentity.name) quit during the take"
         case .audio: "the recording could not be read"
         }
     }

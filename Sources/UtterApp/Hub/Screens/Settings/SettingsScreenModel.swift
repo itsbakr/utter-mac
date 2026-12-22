@@ -309,7 +309,7 @@ final class SettingsScreenModel {
         }
     }
 
-    /// Takes, their text and audio, and the Teach Utter decisions (dictated words). A take still recording keeps
+    /// Takes, their text and audio, and the Teach Yapnip decisions (dictated words). A take still recording keeps
     /// its PCM file.
     private func deleteHistory(_ context: HubContext) async {
         do {
@@ -359,7 +359,7 @@ final class SettingsScreenModel {
     }
 
     /// Click on the keycaps: listen for the next key with Control, Option or Command. Escape alone cancels; a
-    /// second click, or another window or app coming to the front, keeps the current keys. Utter's own chords are
+    /// second click, or another window or app coming to the front, keeps the current keys. Yapnip's own chords are
     /// paused meanwhile, so pressing one is refused here instead of running. The new note keys are recorded by
     /// `ScratchpadController`.
     private func record(_ slot: ShortcutSlot, _ context: HubContext) {
@@ -383,7 +383,7 @@ final class SettingsScreenModel {
             MainActor.assumeIsolated { self?.received(event, slot: slot, context: context) }
             return nil
         }
-        // Keys typed in a note or another app go there, and Utter's chords come back
+        // Keys typed in a note or another app go there, and Yapnip's chords come back
         resignObserver = NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification,
                                                                 object: window, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.stopRecording() }

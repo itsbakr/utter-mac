@@ -80,7 +80,7 @@ public enum UndoCleanupPlan: Sendable, Equatable {
     public enum CopyReason: Sendable, Equatable {
         /// Return was pressed after the paste: the text is already sent.
         case sent
-        /// Utter cannot verify what the field holds now.
+        /// Yapnip cannot verify what the field holds now.
         case unverified
     }
 
@@ -108,7 +108,7 @@ public enum UndoCleanupPlanner {
         if input.secureInput || !input.sameTarget { return .copyOnly(.unverified) }
 
         if let field = input.field {
-            // AX can read the field: replace only what is exactly Utter's text, and never fall back to Cmd+Z.
+            // AX can read the field: replace only what is exactly Yapnip's text, and never fall back to Cmd+Z.
             guard let range = replaceRange(inserted: input.insertedText, field: field) else { return .copyOnly(.unverified) }
             return .axReplace(range: range)
         }

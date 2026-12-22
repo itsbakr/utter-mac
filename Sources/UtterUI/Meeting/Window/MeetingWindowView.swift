@@ -76,7 +76,7 @@ public struct MeetingWindowView<Editor: View>: View {
                     .id(banner.id)
             }
             if state.thoughts.saveFailed {
-                Label("My thoughts couldn’t be saved. Utter will try again.", systemImage: "exclamationmark.triangle.fill")
+                Label("My thoughts couldn’t be saved. \(AppIdentity.name) will try again.", systemImage: "exclamationmark.triangle.fill")
                     .font(HubFont.callout)
                     .foregroundStyle(p.warn)
                     .padding(.top, 8)
@@ -147,7 +147,7 @@ public struct MeetingWindowView<Editor: View>: View {
                                                         set: { actions.setShowEnhanced($0) }))
                 }
                 .fixedSize()
-                .help("Shows Utter's additions under your lines, each with the time it comes from")
+                .help("Shows \(AppIdentity.name)'s additions under your lines, each with the time it comes from")
             }
         case .transcript:
             EmptyView()

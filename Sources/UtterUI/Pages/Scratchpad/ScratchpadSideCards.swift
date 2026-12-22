@@ -12,9 +12,9 @@ struct ScratchpadRestingBarCard: View {
         VStack(alignment: .leading, spacing: 0) {
             CardHeader("On the resting bar", symbol: "capsule.fill", tile: .violet) {
                 HubSwitch("Add to resting bar", isOn: Binding(get: { data.inRestingBar }, set: { actions.setInRestingBar($0) }))
-                    .help("Adds a New note button to the Utter bar")
+                    .help("Adds a New note button to the \(AppIdentity.name) bar")
             }
-            Text("Adds a New note button to the Utter bar, so a note is one click away in any app.")
+            Text("Adds a New note button to the \(AppIdentity.name) bar, so a note is one click away in any app.")
                 .font(HubFont.subheadline)
                 .foregroundStyle(p.text3)
                 .lineSpacing(1.5)
@@ -38,14 +38,14 @@ struct ScratchpadRestingBarCard: View {
                 .padding(.bottom, 11)
                 .opacity(data.restingBarShown ? 1 : 0.35)
             if !data.restingBarShown {
-                Button(action: actions.showRestingBar) { HubButtonLabel("Show the Utter bar", symbol: "eye") }
+                Button(action: actions.showRestingBar) { HubButtonLabel("Show the \(AppIdentity.name) bar", symbol: "eye") }
                     .buttonStyle(.hub(.bordered, compact: true))
                     .frame(maxHeight: .infinity)
-                    .help("Turns on Show the Utter bar when idle, in Settings > General")
+                    .help("Turns on Show the \(AppIdentity.name) bar when idle, in Settings > General")
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(data.restingBarShown ? "Preview of the Utter bar" : "The Utter bar is hidden")
+        .accessibilityLabel(data.restingBarShown ? "Preview of the \(AppIdentity.name) bar" : "The \(AppIdentity.name) bar is hidden")
     }
 }
 

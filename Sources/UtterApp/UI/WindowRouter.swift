@@ -71,7 +71,8 @@ final class WindowRouter: NSObject, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.setContentSize(NSSize(width: 600, height: 520))
-        let autosave = "\(AppIdentity.name).onboarding"
+        // This frame preference predates the display name change.
+        let autosave = "Utter.onboarding"
         if !window.setFrameUsingName(autosave) { window.center() }
         window.setFrameAutosaveName(autosave)
         onboarding = window
@@ -82,7 +83,7 @@ final class WindowRouter: NSObject, NSWindowDelegate {
         }
     }
 
-    /// Hands focus back to the app that was in front before Utter, then inserts there.
+    /// Hands focus back to the app that was in front before Yapnip, then inserts there.
     func insertAtCaret(_ id: TakeID) {
         guard frontmost.activateLast() else {
             actions.insertAtCaret(id)
@@ -104,7 +105,7 @@ final class WindowRouter: NSObject, NSWindowDelegate {
     }
 }
 
-/// Remembers the last app in front that is not Utter: "Add the last app" in Styles and Privacy, insert at caret
+/// Remembers the last app in front that is not Yapnip: "Add the last app" in Styles and Privacy, insert at caret
 /// from Home and History, Insert into the app from a note, and focus handed back when the Dock icon goes away.
 @MainActor
 @Observable

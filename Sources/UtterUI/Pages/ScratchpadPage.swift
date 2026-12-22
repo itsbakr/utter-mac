@@ -65,7 +65,7 @@ public struct ScratchpadPageData: Equatable, Sendable {
     public var lastNoteID: UUID?
     /// "Add to resting bar": the resting bar shows a New note button.
     public var inRestingBar: Bool
-    /// "Show the Utter bar when idle" (Settings > General): the bar itself is on.
+    /// "Show the Yapnip bar when idle" (Settings > General): the bar itself is on.
     public var restingBarShown: Bool
     /// The anywhere shortcut for a new note as keycaps (["⌃", "⌥", "N"]); nil when it is off.
     public var shortcutKeys: [String]?
@@ -105,7 +105,7 @@ public struct ScratchpadActions {
     public var undoDelete: (UUID) -> Void
     public var dismissToast: () -> Void
     public var setInRestingBar: (Bool) -> Void
-    /// Turns on "Show the Utter bar when idle".
+    /// Turns on "Show the Yapnip bar when idle".
     public var showRestingBar: () -> Void
     public var setShortcutEnabled: (Bool) -> Void
     /// Starts or stops listening for new keys.

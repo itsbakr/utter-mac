@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import UtterCore
 
-/// Teach Utter (SPEC 9.11) on synthetic histories with invented words.
+/// Teach Yapnip (SPEC 9.11) on synthetic histories with invented words.
 @Suite struct CorrectionMinerTests {
     private static let t0 = Date(timeIntervalSince1970: 1_796_000_000)
 

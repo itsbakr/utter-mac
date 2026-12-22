@@ -45,7 +45,7 @@ extension RenderFixture {
         var refused = fresh
         refused.setup = NotetakerSetupState(systemAudio: .denied, microphone: .done, consentAcknowledged: false,
                                             test: NotetakerTestResult(you: .working,
-                                                                      them: .blocked("Turn on Utter under System Audio Recording Only")))
+                                                                      them: .blocked("Turn on \(AppIdentity.name) under System Audio Recording Only")))
         page("proof-notetaker-setup-min", refused, size: HubLayout.minimumWindow, bar: sidebar)
 
         // The test runs: the call's sound came through, the mic waits for a word

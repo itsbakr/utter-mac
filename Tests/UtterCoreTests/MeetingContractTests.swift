@@ -14,7 +14,7 @@ import Testing
         #expect(notetaker.shortcutEnabled && notetaker.shortcut == KeyChord(keyCode: 46, modifiers: [.control, .option]))
         #expect(notetaker.offerWhenCallStarts && notetaker.neverOfferBundleIDs.isEmpty && !notetaker.setupNudgeShown)
         #expect(!notetaker.consentAcknowledged && notetaker.remindEveryTime)
-        #expect(notetaker.consentMessage == "Heads up: I'm using Utter to take notes on this call. Tell me if you'd rather I didn't.")
+        #expect(notetaker.consentMessage == "Heads up: I'm using Yapnip to take notes on this call. Tell me if you'd rather I didn't.")
         #expect(notetaker.transcriptMode == .live && !notetaker.liveWords)
         #expect(notetaker.model(for: .them) == .v3 && notetaker.model(for: .me) == .turbo)
         #expect(notetaker.lengthCapMinutes == 120 && notetaker.stopAfterSilenceMinutes == 15)
@@ -22,6 +22,16 @@ import Testing
         #expect(notetaker.notesRetention == .keep && notetaker.notesRetention.days == nil)
         #expect(notetaker.microphoneUID == nil && notetaker.bothSidesVerifiedAt == nil && !notetaker.allowOnDeviceForMe)
         #expect(MeetingAudioRetention.afterTranscript.days == 0)
+    }
+
+    @Test func renameOnlyReplacesTheOldDefaultConsentMessage() throws {
+        var saved = NotetakerSettings()
+        saved.consentMessage = "Heads up: I'm using Utter to take notes on this call. Tell me if you'd rather I didn't."
+        let migrated = try JSONDecoder().decode(NotetakerSettings.self, from: JSONEncoder().encode(saved))
+        #expect(migrated.consentMessage == NotetakerSettings.defaultConsentMessage)
+        saved.consentMessage = "May I use Utter for notes?"
+        let custom = try JSONDecoder().decode(NotetakerSettings.self, from: JSONEncoder().encode(saved))
+        #expect(custom.consentMessage == saved.consentMessage)
     }
 
     @Test func storedNotetakerSettingsDecodeFieldByField() {

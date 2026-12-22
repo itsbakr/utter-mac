@@ -104,7 +104,7 @@ private struct SetupRow: View {
     }
 
     private var testDetail: String {
-        if setup.testing { return "Playing a short sound. Say hi so Utter hears you too." }
+        if setup.testing { return "Playing a short sound. Say hi so \(AppIdentity.name) hears you too." }
         if setup.systemAudio != .done || setup.microphone != .done { return "Turn on system audio and the microphone first" }
         return NotetakerPageText.stepDetail(.test)
     }
